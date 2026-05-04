@@ -1,0 +1,620 @@
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Ohm's Law Calculator | V = I · R</title>
+  <style>
+    
+
+    /* modern glassmorphic card */
+    .calculator-card {
+      max-width: 680px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(0px);
+      border-radius: 2.5rem;
+      box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.2), 0 1px 3px rgba(0, 0, 0, 0.05);
+      transition: all 0.2s ease;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.5);
+    }
+
+    /* header section */
+    .header {
+      background: #0b2b3b;
+      padding: 1.6rem 2rem;
+      color: white;
+    }
+
+    .header h1 {
+      font-size: 1.9rem;
+      font-weight: 600;
+      letter-spacing: -0.3px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .header h1 span {
+      background: #f4c542;
+      color: #0b2b3b;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 0.2rem 0.8rem;
+      border-radius: 40px;
+      letter-spacing: 0;
+    }
+
+    .sub {
+      font-size: 0.9rem;
+      opacity: 0.8;
+      margin-top: 8px;
+      font-weight: 400;
+    }
+
+    /* inputs area */
+    .form-container {
+      padding: 2rem 2rem 1.8rem;
+    }
+
+    .input-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 1.8rem;
+      background: #f9fafc;
+      border-radius: 1.8rem;
+      padding: 0.6rem 1.2rem;
+      transition: all 0.2s;
+      border: 1px solid #e2e8f0;
+    }
+
+    .input-group:focus-within {
+      border-color: #0b2b3b;
+      box-shadow: 0 0 0 3px rgba(11, 43, 59, 0.2);
+      background: white;
+    }
+
+    .input-label {
+      font-weight: 600;
+      min-width: 85px;
+      font-size: 1.2rem;
+      color: #1e2f3a;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .input-label .unit {
+      font-weight: 400;
+      font-size: 0.85rem;
+      color: #4a6272;
+      background: #eef2f6;
+      padding: 2px 8px;
+      border-radius: 20px;
+    }
+
+    .input-field {
+      flex: 1;
+      padding: 0.9rem 0.2rem 0.9rem 0;
+      font-size: 1.3rem;
+      font-weight: 500;
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: 'JetBrains Mono', monospace, 'Courier New';
+      color: #0f2c38;
+      min-width: 0;
+      width: 100%;
+    }
+
+    .input-field::placeholder {
+      color: #b9cad6;
+      font-weight: 400;
+      font-size: 1rem;
+    }
+
+    /* reset button */
+    .action-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .reset-btn {
+      background: none;
+      border: 1px solid #cbdbe0;
+      padding: 0.6rem 1.4rem;
+      border-radius: 2rem;
+      font-weight: 500;
+      font-size: 0.9rem;
+      color: #2c4b5e;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: white;
+    }
+
+    .reset-btn:hover {
+      background: #f0f4f9;
+      border-color: #8ba0ae;
+      transform: scale(0.97);
+    }
+
+    /* ohm law visual hint */
+    .law-hint {
+      background: #f0f4fa;
+      margin: 0 2rem 1.5rem 2rem;
+      padding: 0.8rem 1rem;
+      border-radius: 2rem;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #1f4e66;
+      font-weight: 500;
+      display: flex;
+      justify-content: center;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+    }
+
+    .law-hint code {
+      background: #e3eaf1;
+      padding: 0.2rem 0.6rem;
+      border-radius: 2rem;
+      font-family: monospace;
+      font-weight: 600;
+    }
+
+    footer {
+      font-size: 0.7rem;
+      text-align: center;
+      padding: 1rem 2rem 1.5rem;
+      color: #6c868e;
+      border-top: 1px solid #e9edf2;
+      margin-top: 0.5rem;
+    }
+
+    @media (max-width: 550px) {
+      body {
+        padding: 0.8rem;
+      }
+      .form-container {
+        padding: 1.5rem;
+      }
+      .input-group {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        padding: 0.9rem 1rem;
+      }
+      .input-label {
+        min-width: auto;
+      }
+      .input-field {
+        font-size: 1.2rem;
+        padding: 0.4rem 0;
+      }
+      .header h1 {
+        font-size: 1.5rem;
+      }
+      .law-hint {
+        margin: 0 1rem 1.2rem 1rem;
+      }
+    }
+
+    /* infinite / error styling */
+    .input-field[data-inf="true"] {
+      color: #c25d3a;
+      font-weight: 500;
+    }
+
+    /* autofocus effect subtle */
+    .input-field:focus {
+      caret-color: #0b2b3b;
+    }
+  </style>
+</head>
+<body>
+
+<div class="calculator-card">
+  <div class="header">
+    <h1>
+      ⚡ Ohm's Law 
+      <span>V = I · R</span>
+    </h1>
+    <div class="sub">Calculate voltage, current or resistance — any two values give the third</div>
+  </div>
+
+  <div class="form-container">
+    <!-- Voltage input (first field with autofocus) -->
+    <div class="input-group">
+      <div class="input-label">
+        Voltage <span class="unit">V</span>
+      </div>
+      <input type="text" id="voltageInput" class="input-field" placeholder="e.g., 12" inputmode="decimal" autofocus>
+    </div>
+
+    <!-- Current input -->
+    <div class="input-group">
+      <div class="input-label">
+        Current <span class="unit">A</span>
+      </div>
+      <input type="text" id="currentInput" class="input-field" placeholder="e.g., 2" inputmode="decimal">
+    </div>
+
+    <!-- Resistance input -->
+    <div class="input-group">
+      <div class="input-label">
+        Resistance <span class="unit">Ω</span>
+      </div>
+      <input type="text" id="resistanceInput" class="input-field" placeholder="e.g., 6" inputmode="decimal">
+    </div>
+
+    <div class="action-row">
+      <button class="reset-btn" id="resetBtn">⟳ Clear all fields</button>
+    </div>
+  </div>
+
+  <div class="law-hint">
+    <span>🔁 <code>V = I × R</code></span>
+    <span>⚡ <code>I = V / R</code></span>
+    <span>🔌 <code>R = V / I</code></span>
+  </div>
+  <footer>
+    Enter any two values — the third updates automatically. ∞ appears for division by zero.
+  </footer>
+</div>
+
+<script>
+  (function() {
+    // DOM elements
+    const voltageEl = document.getElementById('voltageInput');
+    const currentEl = document.getElementById('currentInput');
+    const resistanceEl = document.getElementById('resistanceInput');
+    const resetBtn = document.getElementById('resetBtn');
+
+    // Track last changed field to resolve conflicts when all three fields are filled
+    let lastChangedField = 'voltage';   // default, but will be set on focus/input
+
+    // Helper: clean and parse a value from input string, handle "∞" and invalid numbers
+    function parseNumericValue(valueStr) {
+      if (valueStr === null || valueStr === undefined) return NaN;
+      const trimmed = valueStr.trim();
+      if (trimmed === '' || trimmed.toLowerCase() === 'infinity' || trimmed === '∞') {
+        return NaN;
+      }
+      // replace comma with dot for european notation?
+      let normalized = trimmed.replace(/,/g, '.');
+      // allow only one dot and optional minus
+      const num = parseFloat(normalized);
+      if (isNaN(num)) return NaN;
+      return num;
+    }
+
+    // Format number nicely: avoid scientific notation, max 6 decimals, trim trailing zeros
+    function formatNumber(value) {
+      if (!isFinite(value)) return null;
+      // round to 8 decimals but show up to 6 meaningful
+      let rounded = Math.round(value * 1e8) / 1e8;
+      if (Math.abs(rounded) < 1e-9) return "0";
+      let str = rounded.toFixed(7).replace(/\.?0+$/, '');
+      if (str.endsWith('.')) str = str.slice(0, -1);
+      // limit length, but keep precision
+      if (str.length > 16) {
+        return rounded.toExponential(5);
+      }
+      return str;
+    }
+
+    // Set field value and handle "infinite" string specially
+    function setFieldValue(fieldElement, numericValue, isInfinite = false) {
+      if (isInfinite || !isFinite(numericValue)) {
+        fieldElement.value = '∞';
+        fieldElement.setAttribute('data-inf', 'true');
+        return;
+      }
+      if (isNaN(numericValue)) {
+        fieldElement.value = '';
+        fieldElement.removeAttribute('data-inf');
+        return;
+      }
+      const formatted = formatNumber(numericValue);
+      if (formatted === null || formatted === undefined) {
+        fieldElement.value = '';
+      } else {
+        fieldElement.value = formatted;
+      }
+      fieldElement.removeAttribute('data-inf');
+    }
+
+    // Get current numeric value from field (handles '∞' as NaN)
+    function getFieldNumeric(fieldElement) {
+      const raw = fieldElement.value;
+      if (raw === '∞') return NaN;
+      return parseNumericValue(raw);
+    }
+
+    // Core update logic based on last changed field.
+    // Always maintains Ohm's law V = I * R by recomputing appropriate fields.
+    function updateCalculator() {
+      const voltageRaw = getFieldNumeric(voltageEl);
+      const currentRaw = getFieldNumeric(currentEl);
+      const resistanceRaw = getFieldNumeric(resistanceEl);
+
+      const V = isNaN(voltageRaw) ? NaN : voltageRaw;
+      const I = isNaN(currentRaw) ? NaN : currentRaw;
+      const R = isNaN(resistanceRaw) ? NaN : resistanceRaw;
+
+      // helper to detect exactly one valid value among two
+      const isValid = (v) => !isNaN(v) && isFinite(v);
+
+      // Last changed field determines which variable should be considered "authoritative"
+      // to avoid conflicts when 3 values exist.
+      const last = lastChangedField;
+
+      // ----- CASE: VOLTAGE was the last edited -----
+      if (last === 'voltage') {
+        // If we have at least one other valid value (I or R), we can compute the missing third.
+        // But if both I and R are valid, we must decide which one to adjust.
+        // Preference: keep resistance constant (typical user expectation) => compute I = V / R
+        // But also if current is the only other, compute R; if resistance only, compute I.
+        if (isValid(V)) {
+          if (isValid(I) && isValid(R)) {
+            // Both I and R exist -> recalc current based on V and R (preserve R)
+            const newI = V / R;
+            if (isFinite(newI) && !isNaN(newI)) {
+              setFieldValue(currentEl, newI, false);
+            } else if (R === 0 && V !== 0) {
+              setFieldValue(currentEl, Infinity, true);
+            } else {
+              setFieldValue(currentEl, NaN, false);
+            }
+          } 
+          else if (isValid(I) && !isValid(R)) {
+            // only I valid -> compute R = V / I
+            if (I !== 0) {
+              const newR = V / I;
+              if (isFinite(newR)) setFieldValue(resistanceEl, newR, false);
+              else setFieldValue(resistanceEl, Infinity, true);
+            } else {
+              if (V === 0) setFieldValue(resistanceEl, 0, false);
+              else setFieldValue(resistanceEl, Infinity, true);
+            }
+          }
+          else if (isValid(R) && !isValid(I)) {
+            // only R valid -> compute I = V / R
+            if (R !== 0) {
+              const newI = V / R;
+              if (isFinite(newI)) setFieldValue(currentEl, newI, false);
+              else setFieldValue(currentEl, Infinity, true);
+            } else {
+              if (V === 0) setFieldValue(currentEl, 0, false);
+              else setFieldValue(currentEl, Infinity, true);
+            }
+          }
+          // else only voltage valid -> nothing to compute
+        } else {
+          // voltage is invalid (NaN or empty): if both I and R valid, compute V = I * R
+          if (isValid(I) && isValid(R)) {
+            const newV = I * R;
+            setFieldValue(voltageEl, newV, false);
+          }
+          // else insufficient data -> do nothing
+        }
+      }
+
+      // ----- CASE: CURRENT was last edited -----
+      else if (last === 'current') {
+        if (isValid(I)) {
+          if (isValid(V) && isValid(R)) {
+            // V and R exist: recompute voltage = I * R (keep R stable)
+            const newV = I * R;
+            setFieldValue(voltageEl, newV, false);
+          }
+          else if (isValid(V) && !isValid(R)) {
+            // only V valid -> compute R = V / I
+            if (I !== 0) {
+              const newR = V / I;
+              if (isFinite(newR)) setFieldValue(resistanceEl, newR, false);
+              else setFieldValue(resistanceEl, Infinity, true);
+            } else {
+              if (V === 0) setFieldValue(resistanceEl, 0, false);
+              else setFieldValue(resistanceEl, Infinity, true);
+            }
+          }
+          else if (isValid(R) && !isValid(V)) {
+            // only R valid -> compute V = I * R
+            const newV = I * R;
+            setFieldValue(voltageEl, newV, false);
+          }
+        } else {
+          // current invalid: if V and R valid compute I = V / R
+          if (isValid(V) && isValid(R)) {
+            if (R !== 0) {
+              const newI = V / R;
+              if (isFinite(newI)) setFieldValue(currentEl, newI, false);
+              else setFieldValue(currentEl, Infinity, true);
+            } else {
+              if (V === 0) setFieldValue(currentEl, 0, false);
+              else setFieldValue(currentEl, Infinity, true);
+            }
+          }
+        }
+      }
+
+      // ----- CASE: RESISTANCE was last edited -----
+      else if (last === 'resistance') {
+        if (isValid(R)) {
+          if (isValid(V) && isValid(I)) {
+            // V and I both present: recompute voltage = I * R (keep I constant)
+            const newV = I * R;
+            setFieldValue(voltageEl, newV, false);
+          }
+          else if (isValid(V) && !isValid(I)) {
+            // only V valid -> compute I = V / R
+            if (R !== 0) {
+              const newI = V / R;
+              if (isFinite(newI)) setFieldValue(currentEl, newI, false);
+              else setFieldValue(currentEl, Infinity, true);
+            } else {
+              if (V === 0) setFieldValue(currentEl, 0, false);
+              else setFieldValue(currentEl, Infinity, true);
+            }
+          }
+          else if (isValid(I) && !isValid(V)) {
+            // only I valid -> compute V = I * R
+            const newV = I * R;
+            setFieldValue(voltageEl, newV, false);
+          }
+        } else {
+          // resistance invalid: if V and I valid -> compute R = V / I
+          if (isValid(V) && isValid(I)) {
+            if (I !== 0) {
+              const newR = V / I;
+              if (isFinite(newR)) setFieldValue(resistanceEl, newR, false);
+              else setFieldValue(resistanceEl, Infinity, true);
+            } else {
+              if (V === 0) setFieldValue(resistanceEl, 0, false);
+              else setFieldValue(resistanceEl, Infinity, true);
+            }
+          }
+        }
+      }
+
+      // POST-PROCESS: edge cases where after calculation we may still have inconsistent
+      // single invalid scenario but two valid entries? Actually the logic covers all.
+      // Also handle the situation where all three are valid but equation not satisfied due to rounding?
+      // The above branch with lastChanged resolves the potential inconsistency because one field is recomputed.
+      // However extra check: if exactly two fields valid and third still empty, recompute any missing fallback.
+      // This ensures after setFieldValue we have consistent state.
+      const newV = getFieldNumeric(voltageEl);
+      const newI = getFieldNumeric(currentEl);
+      const newR = getFieldNumeric(resistanceEl);
+      const vOk = !isNaN(newV) && isFinite(newV);
+      const iOk = !isNaN(newI) && isFinite(newI);
+      const rOk = !isNaN(newR) && isFinite(newR);
+      
+      // if exactly 2 valid but the third is empty or '∞' (NaN) -> compute it directly
+      let validCount = (vOk ? 1 : 0) + (iOk ? 1 : 0) + (rOk ? 1 : 0);
+      if (validCount === 2) {
+        if (!vOk && iOk && rOk) {
+          const computedV = newI * newR;
+          setFieldValue(voltageEl, computedV, !isFinite(computedV));
+        }
+        else if (!iOk && vOk && rOk) {
+          if (newR !== 0) {
+            const computedI = newV / newR;
+            setFieldValue(currentEl, computedI, !isFinite(computedI));
+          } else {
+            setFieldValue(currentEl, newV === 0 ? 0 : Infinity, true);
+          }
+        }
+        else if (!rOk && vOk && iOk) {
+          if (newI !== 0) {
+            const computedR = newV / newI;
+            setFieldValue(resistanceEl, computedR, !isFinite(computedR));
+          } else {
+            setFieldValue(resistanceEl, newV === 0 ? 0 : Infinity, true);
+          }
+        }
+      }
+    }
+
+    // event handlers for input changes: update lastChanged and run calculator
+    function onVoltageInput() {
+      lastChangedField = 'voltage';
+      updateCalculator();
+    }
+    function onCurrentInput() {
+      lastChangedField = 'current';
+      updateCalculator();
+    }
+    function onResistanceInput() {
+      lastChangedField = 'resistance';
+      updateCalculator();
+    }
+
+    // also handle focus to keep track (in case user tabs and then types)
+    function onVoltageFocus() { lastChangedField = 'voltage'; }
+    function onCurrentFocus() { lastChangedField = 'current'; }
+    function onResistanceFocus() { lastChangedField = 'resistance'; }
+
+    // reset all fields and set autofocus to voltage again
+    function resetCalculator() {
+      voltageEl.value = '';
+      currentEl.value = '';
+      resistanceEl.value = '';
+      voltageEl.removeAttribute('data-inf');
+      currentEl.removeAttribute('data-inf');
+      resistanceEl.removeAttribute('data-inf');
+      // reset last changed reference
+      lastChangedField = 'voltage';
+      // clear any visual artifacts
+      updateCalculator();  // after clear, all empty, nothing computed
+      // ensure autofocus on voltage
+      voltageEl.focus();
+    }
+
+    // Attach event listeners
+    voltageEl.addEventListener('input', onVoltageInput);
+    currentEl.addEventListener('input', onCurrentInput);
+    resistanceEl.addEventListener('input', onResistanceInput);
+    
+    voltageEl.addEventListener('focus', onVoltageFocus);
+    currentEl.addEventListener('focus', onCurrentFocus);
+    resistanceEl.addEventListener('focus', onResistanceFocus);
+    
+    resetBtn.addEventListener('click', resetCalculator);
+    
+    // Additional: allow numeric-friendly filtering (allow digits, one minus, one dot)
+    function restrictNumericInput(e) {
+      const input = e.target;
+      // we don't block scientific but we can allow only valid decimal chars for better UX.
+      // But we just let user type anything, our parser handles. However to prevent weird chars:
+      // this is optional gentle filter: only numbers, dot, minus sign.
+      // But we won't override full copy/paste. Use non-intrusive.
+      let value = input.value;
+      // Avoid double dots, etc. But the parser will handle, but for better feel:
+      // This is just helper for cleanliness, not mandatory.
+    }
+    // attach gentle filtering (optional)
+    [voltageEl, currentEl, resistanceEl].forEach(inp => {
+      inp.addEventListener('keydown', (e) => {
+        // Allow backspace, delete, arrows, tab, etc.
+        const key = e.key;
+        if (key === 'Enter') {
+          e.preventDefault();
+          updateCalculator();
+        }
+      });
+      inp.addEventListener('blur', () => {
+        // On blur, reformat nicely to avoid trailing garbage
+        const raw = inp.value;
+        const num = parseNumericValue(raw);
+        if (!isNaN(num) && isFinite(num) && raw !== '∞') {
+          const formatted = formatNumber(num);
+          if (formatted !== undefined && formatted !== null) inp.value = formatted;
+        } else if (raw === '∞') {
+          // keep as is
+        } else if (raw.trim() !== '') {
+          const testNum = parseFloat(raw);
+          if (isNaN(testNum)) inp.value = '';
+        }
+        updateCalculator(); // sync after format
+      });
+    });
+
+    // initial call to set empty state (nothing computed)
+    updateCalculator();
+    // ensure autofocus works on page load (already autofocus attribute, but double-check)
+    setTimeout(() => {
+      voltageEl.focus();
+    }, 10);
+  })();
+</script>
+</body>

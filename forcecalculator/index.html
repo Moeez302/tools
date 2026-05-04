@@ -1,0 +1,517 @@
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>⚡ Force Calculator | Newton's Second Law</title>
+  <!-- Font Awesome 6 (free icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+   
+
+    /* main card */
+    .calculator-card {
+      max-width: 620px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(0px);
+      border-radius: 2.5rem;
+      box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.25), 0 4px 12px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      transition: all 0.2s ease;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+    }
+
+    /* header area */
+    .calc-header {
+      background: #1a2a3f;
+      padding: 1.8rem 1.8rem 1.2rem 1.8rem;
+      color: white;
+    }
+
+    .calc-header h1 {
+      font-size: 1.85rem;
+      font-weight: 600;
+      letter-spacing: -0.3px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .calc-header h1 i {
+      background: #ffb347;
+      background: linear-gradient(135deg, #ffb347, #ff8c1a);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: #ffb347;
+      font-size: 2rem;
+    }
+
+    .sub {
+      font-size: 0.9rem;
+      opacity: 0.8;
+      margin-top: 0.5rem;
+      font-weight: 400;
+      border-left: 3px solid #ffb347;
+      padding-left: 0.8rem;
+    }
+
+    /* formula badge */
+    .formula-badge {
+      background: rgba(255, 255, 255, 0.12);
+      display: inline-block;
+      border-radius: 40px;
+      padding: 0.3rem 0.9rem;
+      font-size: 0.8rem;
+      font-family: monospace;
+      margin-top: 0.8rem;
+      backdrop-filter: blur(2px);
+    }
+
+    /* content area */
+    .calc-content {
+      padding: 2rem 1.8rem 2rem 1.8rem;
+    }
+
+    /* input groups */
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 1.8rem;
+      position: relative;
+    }
+
+    .input-label {
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: #1e2f3f;
+      font-size: 0.95rem;
+      letter-spacing: -0.2px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .input-label i {
+      width: 1.6rem;
+      color: #ff8c1a;
+      font-size: 1.2rem;
+    }
+
+    .input-wrapper {
+      display: flex;
+      align-items: center;
+      background: #f2f5f9;
+      border-radius: 1.8rem;
+      border: 1.5px solid #e2e8f0;
+      transition: all 0.2s;
+      padding: 0.2rem 0.2rem 0.2rem 1.2rem;
+    }
+
+    .input-wrapper:focus-within {
+      border-color: #ff8c1a;
+      box-shadow: 0 0 0 3px rgba(255, 140, 26, 0.2);
+      background: #ffffff;
+    }
+
+    .input-wrapper input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      padding: 0.9rem 0.5rem 0.9rem 0;
+      font-size: 1.1rem;
+      font-weight: 500;
+      outline: none;
+      color: #0a1c2a;
+      width: 100%;
+    }
+
+    .input-wrapper input[type="number"] {
+      -moz-appearance: textfield;
+    }
+
+    .input-wrapper input[type="number"]::-webkit-inner-spin-button,
+    .input-wrapper input[type="number"]::-webkit-outer-spin-button {
+      opacity: 0.5;
+    }
+
+    .unit {
+      background: #e9edf2;
+      padding: 0.4rem 1rem;
+      border-radius: 2rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #2c3e4e;
+      margin-right: 0.5rem;
+      letter-spacing: 0.3px;
+    }
+
+    /* button row */
+    .action-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 1.8rem 0 1.4rem;
+    }
+
+    .btn {
+      flex: 1;
+      background: #f0f3f8;
+      border: none;
+      padding: 0.7rem 0.8rem;
+      border-radius: 2rem;
+      font-weight: 600;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: 0.2s;
+      color: #1e2f3f;
+      border: 1px solid #dce3ec;
+    }
+
+    .btn-primary {
+      background: #1a2a3f;
+      color: white;
+      border: none;
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .btn-primary:hover {
+      background: #0f1e2f;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: white;
+      border: 1px solid #ffb347;
+      color: #b45f1b;
+    }
+
+    .btn-outline:hover {
+      background: #fff2e6;
+      transform: translateY(-1px);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    /* result panel */
+    .result-panel {
+      background: linear-gradient(120deg, #fef9f0, #fff6ea);
+      border-radius: 2rem;
+      padding: 1.4rem 1.6rem;
+      margin-top: 1.2rem;
+      border: 1px solid #ffe0b5;
+      transition: all 0.2s;
+    }
+
+    .result-label {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 600;
+      color: #b45f1b;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .force-value {
+      font-size: 2.6rem;
+      font-weight: 800;
+      color: #1f2f3c;
+      word-break: break-word;
+      line-height: 1.2;
+      margin-top: 0.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .force-number {
+      font-size: 2.8rem;
+      background: linear-gradient(135deg, #1f2f3c, #2a3e50);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: #1f2f3c;
+      letter-spacing: -0.5px;
+    }
+
+    .force-unit {
+      font-size: 1.3rem;
+      font-weight: 500;
+      color: #5e7a93;
+    }
+
+    .error-message {
+      color: #c7362b;
+      background: #ffe9e7;
+      padding: 0.8rem 1rem;
+      border-radius: 1.5rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-top: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .info-note {
+      font-size: 0.7rem;
+      text-align: center;
+      color: #6c86a3;
+      margin-top: 1.6rem;
+      border-top: 1px solid #e9edf2;
+      padding-top: 1.2rem;
+    }
+
+    /* responsive tweaks */
+    @media (max-width: 520px) {
+      body {
+        padding: 1rem;
+      }
+      .calc-content {
+        padding: 1.5rem;
+      }
+      .force-value {
+        font-size: 2rem;
+      }
+      .force-number {
+        font-size: 2.2rem;
+      }
+      .btn {
+        padding: 0.65rem 0.6rem;
+        font-size: 0.8rem;
+      }
+      .input-wrapper input {
+        font-size: 1rem;
+        padding: 0.75rem 0.3rem;
+      }
+      .calc-header h1 {
+        font-size: 1.5rem;
+      }
+    }
+
+    /* remove arrows for cleaner look */
+    input:focus {
+      outline: none;
+    }
+  </style>
+</head>
+<body>
+
+<div class="calculator-card">
+  <div class="calc-header">
+    <h1>
+      <i class="fas fa-calculator"></i> 
+      Force Calculator
+    </h1>
+    <div class="sub">Newton's second law of motion · F = m × a</div>
+    <div class="formula-badge">
+      <i class="fas fa-charging-station"></i>  F (N) = mass (kg) × acceleration (m/s²)
+    </div>
+  </div>
+
+  <div class="calc-content">
+    <!-- MASS INPUT (first input, autofocus) -->
+    <div class="input-group">
+      <div class="input-label">
+        <i class="fas fa-weight-hanging"></i>
+        <span>Mass</span>
+      </div>
+      <div class="input-wrapper">
+        <input type="number" id="massInput" step="any" placeholder="0" value="1.00" autofocus>
+        <span class="unit">kg</span>
+      </div>
+    </div>
+
+    <!-- ACCELERATION INPUT -->
+    <div class="input-group">
+      <div class="input-label">
+        <i class="fas fa-tachometer-alt"></i>
+        <span>Acceleration</span>
+      </div>
+      <div class="input-wrapper">
+        <input type="number" id="accelInput" step="any" placeholder="0" value="9.81">
+        <span class="unit">m/s²</span>
+      </div>
+    </div>
+
+    <!-- quick action buttons (enhance UX) -->
+    <div class="action-buttons">
+      <button id="gravityBtn" class="btn btn-outline"><i class="fas fa-globe-americas"></i> Earth g = 9.81</button>
+      <button id="resetBtn" class="btn btn-primary"><i class="fas fa-undo-alt"></i> Reset defaults</button>
+    </div>
+
+    <!-- RESULT DISPLAY -->
+    <div class="result-panel" id="resultPanel">
+      <div class="result-label">
+        <i class="fas fa-bolt"></i> 
+        <span>NET FORCE</span>
+      </div>
+      <div class="force-value" id="forceDisplay">
+        <span class="force-number" id="forceNumber">9.81</span>
+        <span class="force-unit">N</span>
+      </div>
+      <div id="errorMsg" style="min-height: 50px;"></div>
+    </div>
+    <div class="info-note">
+      <i class="fas fa-info-circle"></i> Force = Mass × Acceleration • Real‑time calculation • Use any decimal values
+    </div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    // DOM elements
+    const massInput = document.getElementById('massInput');
+    const accelInput = document.getElementById('accelInput');
+    const forceNumberSpan = document.getElementById('forceNumber');
+    const errorMsgDiv = document.getElementById('errorMsg');
+
+    // Helper: format force number nicely (max 8 decimal, trim trailing zeros, use locale friendly)
+    function formatForce(value) {
+      if (typeof value !== 'number' || isNaN(value) || !isFinite(value)) return null;
+      // For very large/small values keep reasonable precision
+      if (Math.abs(value) < 0.000001 && value !== 0) {
+        // exponential notation for extremely tiny
+        return value.toExponential(6);
+      }
+      if (Math.abs(value) > 999999) {
+        // large numbers: exponential or integer with grouping?
+        return value.toLocaleString(undefined, { maximumFractionDigits: 2, useGrouping: true });
+      }
+      // standard: up to 6 decimal places, remove trailing zeros
+      let fixed = value.toFixed(8);
+      // trim trailing zeros and possibly dot
+      fixed = fixed.replace(/\.?0+$/, '');
+      if (fixed === '' || fixed === '-') fixed = '0';
+      // if number is integer-like, avoid decimal
+      if (fixed.includes('.') && fixed.endsWith('.')) fixed = fixed.slice(0, -1);
+      return fixed;
+    }
+
+    // Core update function: read mass and acceleration, compute force, handle errors
+    function updateForce() {
+      // get raw values
+      const massRaw = massInput.value.trim();
+      const accelRaw = accelInput.value.trim();
+      
+      // parse floats
+      const mass = parseFloat(massRaw);
+      const accel = parseFloat(accelRaw);
+      
+      // validation: fields can't be empty or invalid numbers
+      let isValid = true;
+      let errorText = '';
+      
+      if (massRaw === '') {
+        isValid = false;
+        errorText = '⚠️ Mass field is empty. Enter a numeric value.';
+      } else if (isNaN(mass)) {
+        isValid = false;
+        errorText = '⚠️ Mass must be a valid number (e.g., 5, 2.5).';
+      } else if (accelRaw === '') {
+        isValid = false;
+        errorText = '⚠️ Acceleration field is empty. Enter a numeric value.';
+      } else if (isNaN(accel)) {
+        isValid = false;
+        errorText = '⚠️ Acceleration must be a valid number (e.g., 9.81, 2).';
+      }
+      
+      // If not valid, show error and reset force display
+      if (!isValid) {
+        errorMsgDiv.innerHTML = `<div class="error-message"><i class="fas fa-exclamation-triangle"></i> ${errorText}</div>`;
+        forceNumberSpan.textContent = '?';
+        forceNumberSpan.style.opacity = '0.7';
+        forceNumberSpan.style.fontWeight = '500';
+        forceNumberSpan.style.color = '#c7362b';
+        return;
+      }
+      
+      // valid inputs: clear error and compute force
+      errorMsgDiv.innerHTML = '';  // remove any previous error
+      
+      const force = mass * accel;
+      
+      // Format nicely (handle edge cases like NaN, infinite)
+      if (isNaN(force) || !isFinite(force)) {
+        forceNumberSpan.textContent = 'invalid';
+        forceNumberSpan.style.color = '#c7362b';
+        errorMsgDiv.innerHTML = `<div class="error-message"><i class="fas fa-infinity"></i> Result out of range. Please use smaller values.</div>`;
+        return;
+      }
+      
+      const formattedForce = formatForce(force);
+      forceNumberSpan.textContent = formattedForce !== null ? formattedForce : '0';
+      forceNumberSpan.style.opacity = '1';
+      forceNumberSpan.style.fontWeight = '800';
+      forceNumberSpan.style.color = '#1f2f3c';
+      
+      // small additional UI: if force is negative, subtle indicator (optional)
+      if (force < 0) {
+        forceNumberSpan.style.borderBottom = '1px dashed #ff8c1a';
+      } else {
+        forceNumberSpan.style.borderBottom = 'none';
+      }
+    }
+    
+    // reset to default values: mass = 1.00 kg, acceleration = 9.81 m/s² (standard earth gravity)
+    function resetToDefaults() {
+      massInput.value = '1.00';
+      accelInput.value = '9.81';
+      updateForce();
+      // optional subtle focus remains on mass but autofocus already there, just keep UX smooth
+      massInput.focus();
+    }
+    
+    // set acceleration to standard gravity (9.81)
+    function setEarthGravity() {
+      accelInput.value = '9.81';
+      updateForce();
+      // keep focus on mass? or acceleration? not mandatory, but mass is still primary
+      massInput.focus();
+    }
+    
+    // attach event listeners for real-time calculation
+    massInput.addEventListener('input', updateForce);
+    accelInput.addEventListener('input', updateForce);
+    // also listen to change event (for consistency when using step buttons)
+    massInput.addEventListener('change', updateForce);
+    accelInput.addEventListener('change', updateForce);
+    
+    // button actions
+    const resetBtn = document.getElementById('resetBtn');
+    const gravityBtn = document.getElementById('gravityBtn');
+    
+    if (resetBtn) resetBtn.addEventListener('click', resetToDefaults);
+    if (gravityBtn) gravityBtn.addEventListener('click', setEarthGravity);
+    
+    // initial load: ensure force is computed with prefilled values (mass = 1, accel = 9.81)
+    // but also ensure any potential mismatch: force = 9.81 N
+    updateForce();
+    
+    // additional guard: because autofocus is set on mass input,
+    // but if the user interacts, we already have dynamic updates.
+    // Also handle any edge case where negative or zero values cause no errors.
+    // Optionally add small touch for keyboard accessibility
+    window.addEventListener('load', function() {
+      // ensure the autofocus element gets focus (some browsers may conflict)
+      if (massInput && document.activeElement !== massInput) {
+        massInput.focus();
+      }
+      // recalc one more time after all resources ready (stable)
+      updateForce();
+    });
+    
+    // also if someone uses reset, keep visual feedback
+    // ensure that if the user deletes input value and leaves empty, error message appears as required.
+    // Provide extra polish: force number style reset on error correction
+  })();
+</script>
+</body>

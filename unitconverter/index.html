@@ -1,0 +1,1535 @@
+
+<head>
+     
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Free Unit Converter tool to convert length, weight, temperature, area, volume, and more instantly online. Fast, accurate, and easy to use." />
+    <title>Universal Unit Converter</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+      
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            background-color: #1e293b;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
+            border: 2px solid #334155;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #334155;
+        }
+
+        h1 {
+            color: #60a5fa;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 10px rgba(96, 165, 250, 0.3);
+        }
+
+        .subtitle {
+            color: #cbd5e1;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        @media (max-width: 1100px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .categories-sidebar {
+                order: 2;
+            }
+            
+            .converter-section {
+                order: 1;
+            }
+        }
+
+        .categories-sidebar {
+            background-color: #0f172a;
+            border-radius: 15px;
+            padding: 25px;
+            border: 2px solid #334155;
+            height: fit-content;
+        }
+
+        .category-title {
+            color: #60a5fa;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.3rem;
+        }
+
+        .category-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .category-btn {
+            padding: 15px;
+            background-color: #1e293b;
+            border: 2px solid #475569;
+            border-radius: 10px;
+            color: #cbd5e1;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-align: left;
+        }
+
+        .category-btn:hover {
+            background-color: #334155;
+            transform: translateX(5px);
+        }
+
+        .category-btn.active {
+            background-color: rgba(96, 165, 250, 0.2);
+            border-color: #60a5fa;
+            color: #60a5fa;
+        }
+
+        .converter-section {
+            background-color: #0f172a;
+            border-radius: 15px;
+            padding: 25px;
+            border: 2px solid #334155;
+        }
+
+        .converter-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .section-title {
+            color: #60a5fa;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+        }
+
+        .quick-conversions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .quick-btn {
+            padding: 8px 16px;
+            background-color: #1e293b;
+            border: 1px solid #475569;
+            border-radius: 8px;
+            color: #cbd5e1;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.9rem;
+        }
+
+        .quick-btn:hover {
+            background-color: #334155;
+            border-color: #60a5fa;
+        }
+
+        .converter-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .input-label {
+            margin-bottom: 8px;
+            color: #cbd5e1;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .unit-input, .unit-select {
+            padding: 15px;
+            font-size: 1rem;
+            background-color: #1e293b;
+            border: 2px solid #475569;
+            border-radius: 10px;
+            color: #f8fafc;
+            transition: all 0.3s;
+        }
+
+        .unit-input:focus, .unit-select:focus {
+            outline: none;
+            border-color: #60a5fa;
+            box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.2);
+        }
+
+        .swap-button {
+            background-color: #3b82f6;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 12px 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            margin: 10px auto;
+        }
+
+        .swap-button:hover {
+            background-color: #2563eb;
+            transform: translateY(-2px);
+        }
+
+        .convert-button {
+            padding: 16px 30px;
+            background: linear-gradient(to right, #3b82f6, #60a5fa);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .convert-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 20px rgba(59, 130, 246, 0.4);
+        }
+
+        .result-container {
+            background-color: #1e293b;
+            border-radius: 10px;
+            padding: 25px;
+            margin-top: 25px;
+            border: 1px solid #475569;
+        }
+
+        .result-title {
+            color: #60a5fa;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .conversion-result {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: #34d399;
+            margin: 10px 0;
+            text-align: center;
+            padding: 20px;
+            background-color: rgba(52, 211, 153, 0.1);
+            border-radius: 10px;
+            border: 2px solid rgba(52, 211, 153, 0.3);
+        }
+
+        .conversion-details {
+            color: #94a3b8;
+            font-size: 1rem;
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        .unit-info {
+            background-color: rgba(96, 165, 250, 0.1);
+            border-left: 4px solid #60a5fa;
+            padding: 18px;
+            border-radius: 0 8px 8px 0;
+            margin-top: 20px;
+            color: #cbd5e1;
+            font-size: 0.95rem;
+        }
+
+        .unit-info strong {
+            color: #60a5fa;
+        }
+
+        .history-section {
+            background-color: #0f172a;
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 30px;
+            border: 2px solid #334155;
+        }
+
+        .history-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .clear-history {
+            padding: 8px 16px;
+            background-color: #ef4444;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 600;
+        }
+
+        .clear-history:hover {
+            background-color: #dc2626;
+        }
+
+        .history-list {
+            max-height: 300px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        .history-item {
+            background-color: #1e293b;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 10px;
+            border: 1px solid #475569;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .history-conversion {
+            font-weight: 600;
+            color: #f8fafc;
+        }
+
+        .history-category {
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        .history-time {
+            color: #60a5fa;
+            font-size: 0.9rem;
+        }
+
+        .empty-history {
+            text-align: center;
+            color: #94a3b8;
+            padding: 40px;
+            font-style: italic;
+        }
+
+        .unit-systems {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .system-btn {
+            padding: 10px 20px;
+            background-color: #1e293b;
+            border: 1px solid #475569;
+            border-radius: 8px;
+            color: #cbd5e1;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .system-btn:hover {
+            background-color: #334155;
+        }
+
+        .system-btn.active {
+            background-color: rgba(96, 165, 250, 0.2);
+            border-color: #60a5fa;
+            color: #60a5fa;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .converter-form {
+                grid-template-columns: 1fr;
+            }
+            
+            .converter-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .conversion-result {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 1.7rem;
+            }
+            
+            .history-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
+
+        /* Focus styles for accessibility */
+        *:focus {
+            outline: 2px solid #60a5fa;
+            outline-offset: 2px;
+        }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #475569;
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-ruler-combined"></i> Universal Unit Converter</h1>
+            <p class="subtitle">Convert between thousands of units across physics, chemistry, engineering, and everyday measurements</p>
+        </header>
+
+        <div class="main-content">
+            <aside class="categories-sidebar">
+                <h2 class="category-title"><i class="fas fa-list"></i> Categories</h2>
+                <div class="category-list">
+                    <button class="category-btn active" data-category="length">
+                        <i class="fas fa-ruler"></i> Length & Distance
+                    </button>
+                    <button class="category-btn" data-category="mass">
+                        <i class="fas fa-weight-hanging"></i> Mass & Weight
+                    </button>
+                    <button class="category-btn" data-category="temperature">
+                        <i class="fas fa-thermometer-half"></i> Temperature
+                    </button>
+                    <button class="category-btn" data-category="volume">
+                        <i class="fas fa-wine-bottle"></i> Volume & Capacity
+                    </button>
+                    <button class="category-btn" data-category="area">
+                        <i class="fas fa-border-all"></i> Area
+                    </button>
+                    <button class="category-btn" data-category="speed">
+                        <i class="fas fa-tachometer-alt"></i> Speed & Velocity
+                    </button>
+                    <button class="category-btn" data-category="pressure">
+                        <i class="fas fa-compress-alt"></i> Pressure
+                    </button>
+                    <button class="category-btn" data-category="energy">
+                        <i class="fas fa-bolt"></i> Energy & Power
+                    </button>
+                    <button class="category-btn" data-category="time">
+                        <i class="fas fa-clock"></i> Time
+                    </button>
+                    <button class="category-btn" data-category="data">
+                        <i class="fas fa-database"></i> Data Storage
+                    </button>
+                    <button class="category-btn" data-category="chemistry">
+                        <i class="fas fa-flask"></i> Chemistry
+                    </button>
+                    <button class="category-btn" data-category="engineering">
+                        <i class="fas fa-cogs"></i> Engineering
+                    </button>
+                </div>
+
+                <div class="unit-systems">
+                    <button class="system-btn active" data-system="metric">Metric</button>
+                    <button class="system-btn" data-system="imperial">Imperial</button>
+                    <button class="system-btn" data-system="us">US Customary</button>
+                    <button class="system-btn" data-system="scientific">Scientific</button>
+                </div>
+            </aside>
+
+            <main class="converter-section">
+                <div class="converter-header">
+                    <h2 class="section-title"><i class="fas fa-exchange-alt"></i> Unit Conversion</h2>
+                    <div class="quick-conversions">
+                        <button class="quick-btn" data-quick="km-mi">km → mi</button>
+                        <button class="quick-btn" data-quick="kg-lb">kg → lb</button>
+                        <button class="quick-btn" data-quick="c-f">°C → °F</button>
+                        <button class="quick-btn" data-quick="l-gal">L → gal</button>
+                    </div>
+                </div>
+                
+                <div class="converter-form">
+                    <div class="input-group">
+                        <label class="input-label"><i class="fas fa-hashtag"></i> Value to Convert</label>
+                        <input type="number" id="input-value" class="unit-input" value="1" step="any" autofocus>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label class="input-label"><i class="fas fa-arrow-right"></i> From Unit</label>
+                        <select id="from-unit" class="unit-select">
+                            <option value="meter">Meter (m)</option>
+                            <option value="kilometer">Kilometer (km)</option>
+                            <option value="centimeter">Centimeter (cm)</option>
+                            <option value="millimeter">Millimeter (mm)</option>
+                            <option value="mile">Mile (mi)</option>
+                            <option value="yard">Yard (yd)</option>
+                            <option value="foot">Foot (ft)</option>
+                            <option value="inch">Inch (in)</option>
+                            <option value="nautical-mile">Nautical Mile (nmi)</option>
+                            <option value="light-year">Light Year (ly)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label class="input-label"><i class="fas fa-arrow-left"></i> To Unit</label>
+                        <select id="to-unit" class="unit-select">
+                            <option value="foot">Foot (ft)</option>
+                            <option value="meter">Meter (m)</option>
+                            <option value="kilometer">Kilometer (km)</option>
+                            <option value="centimeter">Centimeter (cm)</option>
+                            <option value="millimeter">Millimeter (mm)</option>
+                            <option value="mile">Mile (mi)</option>
+                            <option value="yard">Yard (yd)</option>
+                            <option value="inch">Inch (in)</option>
+                            <option value="nautical-mile">Nautical Mile (nmi)</option>
+                            <option value="light-year">Light Year (ly)</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button id="swap-units" class="swap-button">
+                    <i class="fas fa-sync-alt"></i> Swap Units
+                </button>
+                
+                <button id="convert-button" class="convert-button">
+                    <i class="fas fa-calculator"></i> Convert Units
+                </button>
+                
+                <div class="result-container">
+                    <h3 class="result-title"><i class="fas fa-clipboard-check"></i> Conversion Result</h3>
+                    <div id="conversion-result" class="conversion-result">1 m = 3.2808 ft</div>
+                    <div id="conversion-details" class="conversion-details">
+                        1 meter = 3.28084 feet • Last updated: <span id="update-time">Just now</span>
+                    </div>
+                </div>
+                
+                <div class="unit-info">
+                    <p><strong>About Length Conversion:</strong> Length is a fundamental physical quantity measured in various units across different systems. The meter is the SI base unit for length. Common conversions include 1 meter = 3.28084 feet, 1 kilometer = 0.621371 miles.</p>
+                </div>
+            </main>
+        </div>
+
+        <section class="history-section">
+            <div class="history-header">
+                <h2 class="section-title"><i class="fas fa-history"></i> Conversion History</h2>
+                <button id="clear-history" class="clear-history">
+                    <i class="fas fa-trash"></i> Clear History
+                </button>
+            </div>
+            
+            <div class="history-list" id="history-list">
+                <div class="history-item">
+                    <div>
+                        <div class="history-conversion">1 m → 3.2808 ft</div>
+                        <div class="history-category">Length & Distance</div>
+                    </div>
+                    <div class="history-time">Just now</div>
+                </div>
+                <div class="history-item">
+                    <div>
+                        <div class="history-conversion">5 kg → 11.0231 lb</div>
+                        <div class="history-category">Mass & Weight</div>
+                    </div>
+                    <div class="history-time">2 minutes ago</div>
+                </div>
+                <div class="history-item">
+                    <div>
+                        <div class="history-conversion">100 °C → 212 °F</div>
+                        <div class="history-category">Temperature</div>
+                    </div>
+                    <div class="history-time">5 minutes ago</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // DOM Elements
+        const inputValue = document.getElementById('input-value');
+        const fromUnit = document.getElementById('from-unit');
+        const toUnit = document.getElementById('to-unit');
+        const swapButton = document.getElementById('swap-units');
+        const convertButton = document.getElementById('convert-button');
+        const conversionResult = document.getElementById('conversion-result');
+        const conversionDetails = document.getElementById('conversion-details');
+        const updateTime = document.getElementById('update-time');
+        const categoryButtons = document.querySelectorAll('.category-btn');
+        const systemButtons = document.querySelectorAll('.system-btn');
+        const quickButtons = document.querySelectorAll('.quick-btn');
+        const clearHistoryButton = document.getElementById('clear-history');
+        const historyList = document.getElementById('history-list');
+        
+        // Current state
+        let currentCategory = 'length';
+        let currentSystem = 'metric';
+        let conversionHistory = [];
+        
+        // Unit definitions by category
+        const unitCategories = {
+            'length': {
+                name: 'Length & Distance',
+                units: [
+                    { id: 'meter', name: 'Meter (m)', system: 'metric', factor: 1 },
+                    { id: 'kilometer', name: 'Kilometer (km)', system: 'metric', factor: 1000 },
+                    { id: 'centimeter', name: 'Centimeter (cm)', system: 'metric', factor: 0.01 },
+                    { id: 'millimeter', name: 'Millimeter (mm)', system: 'metric', factor: 0.001 },
+                    { id: 'micrometer', name: 'Micrometer (µm)', system: 'metric', factor: 0.000001 },
+                    { id: 'nanometer', name: 'Nanometer (nm)', system: 'metric', factor: 0.000000001 },
+                    { id: 'mile', name: 'Mile (mi)', system: 'imperial', factor: 1609.344 },
+                    { id: 'yard', name: 'Yard (yd)', system: 'imperial', factor: 0.9144 },
+                    { id: 'foot', name: 'Foot (ft)', system: 'imperial', factor: 0.3048 },
+                    { id: 'inch', name: 'Inch (in)', system: 'imperial', factor: 0.0254 },
+                    { id: 'nautical-mile', name: 'Nautical Mile (nmi)', system: 'nautical', factor: 1852 },
+                    { id: 'light-year', name: 'Light Year (ly)', system: 'astronomical', factor: 9.461e15 },
+                    { id: 'astronomical-unit', name: 'Astronomical Unit (AU)', system: 'astronomical', factor: 1.496e11 },
+                    { id: 'parsec', name: 'Parsec (pc)', system: 'astronomical', factor: 3.086e16 }
+                ],
+                info: 'Length is a fundamental physical quantity measured in various units across different systems. The meter is the SI base unit for length.'
+            },
+            
+            'mass': {
+                name: 'Mass & Weight',
+                units: [
+                    { id: 'kilogram', name: 'Kilogram (kg)', system: 'metric', factor: 1 },
+                    { id: 'gram', name: 'Gram (g)', system: 'metric', factor: 0.001 },
+                    { id: 'milligram', name: 'Milligram (mg)', system: 'metric', factor: 0.000001 },
+                    { id: 'metric-ton', name: 'Metric Ton (t)', system: 'metric', factor: 1000 },
+                    { id: 'pound', name: 'Pound (lb)', system: 'imperial', factor: 0.453592 },
+                    { id: 'ounce', name: 'Ounce (oz)', system: 'imperial', factor: 0.0283495 },
+                    { id: 'stone', name: 'Stone (st)', system: 'imperial', factor: 6.35029 },
+                    { id: 'us-ton', name: 'US Ton (short ton)', system: 'us', factor: 907.185 },
+                    { id: 'uk-ton', name: 'UK Ton (long ton)', system: 'imperial', factor: 1016.05 },
+                    { id: 'carat', name: 'Carat (ct)', system: 'jewelry', factor: 0.0002 },
+                    { id: 'atomic-mass-unit', name: 'Atomic Mass Unit (u)', system: 'scientific', factor: 1.66054e-27 }
+                ],
+                info: 'Mass is a measure of the amount of matter in an object. Weight is the force exerted on mass by gravity. The kilogram is the SI base unit for mass.'
+            },
+            
+            'temperature': {
+                name: 'Temperature',
+                units: [
+                    { id: 'celsius', name: 'Celsius (°C)', system: 'metric', isTemperature: true },
+                    { id: 'fahrenheit', name: 'Fahrenheit (°F)', system: 'imperial', isTemperature: true },
+                    { id: 'kelvin', name: 'Kelvin (K)', system: 'scientific', isTemperature: true },
+                    { id: 'rankine', name: 'Rankine (°R)', system: 'scientific', isTemperature: true }
+                ],
+                info: 'Temperature measures the average kinetic energy of particles. Different scales have different zero points and unit sizes. Kelvin is the SI base unit for temperature.'
+            },
+            
+            'volume': {
+                name: 'Volume & Capacity',
+                units: [
+                    { id: 'liter', name: 'Liter (L)', system: 'metric', factor: 0.001 },
+                    { id: 'milliliter', name: 'Milliliter (mL)', system: 'metric', factor: 0.000001 },
+                    { id: 'cubic-meter', name: 'Cubic Meter (m³)', system: 'metric', factor: 1 },
+                    { id: 'cubic-centimeter', name: 'Cubic Centimeter (cm³)', system: 'metric', factor: 0.000001 },
+                    { id: 'cubic-inch', name: 'Cubic Inch (in³)', system: 'imperial', factor: 0.0000163871 },
+                    { id: 'cubic-foot', name: 'Cubic Foot (ft³)', system: 'imperial', factor: 0.0283168 },
+                    { id: 'cubic-yard', name: 'Cubic Yard (yd³)', system: 'imperial', factor: 0.764555 },
+                    { id: 'gallon-us', name: 'US Gallon (gal)', system: 'us', factor: 0.00378541 },
+                    { id: 'gallon-uk', name: 'UK Gallon (gal)', system: 'imperial', factor: 0.00454609 },
+                    { id: 'quart', name: 'Quart (qt)', system: 'us', factor: 0.000946353 },
+                    { id: 'pint', name: 'Pint (pt)', system: 'us', factor: 0.000473176 },
+                    { id: 'cup', name: 'Cup', system: 'us', factor: 0.000236588 },
+                    { id: 'fluid-ounce', name: 'Fluid Ounce (fl oz)', system: 'us', factor: 0.0000295735 },
+                    { id: 'tablespoon', name: 'Tablespoon (tbsp)', system: 'us', factor: 0.0000147868 },
+                    { id: 'teaspoon', name: 'Teaspoon (tsp)', system: 'us', factor: 0.00000492892 }
+                ],
+                info: 'Volume measures the amount of three-dimensional space occupied by a substance. The cubic meter is the SI derived unit for volume.'
+            },
+            
+            'area': {
+                name: 'Area',
+                units: [
+                    { id: 'square-meter', name: 'Square Meter (m²)', system: 'metric', factor: 1 },
+                    { id: 'square-kilometer', name: 'Square Kilometer (km²)', system: 'metric', factor: 1000000 },
+                    { id: 'square-centimeter', name: 'Square Centimeter (cm²)', system: 'metric', factor: 0.0001 },
+                    { id: 'hectare', name: 'Hectare (ha)', system: 'metric', factor: 10000 },
+                    { id: 'acre', name: 'Acre', system: 'imperial', factor: 4046.86 },
+                    { id: 'square-mile', name: 'Square Mile (mi²)', system: 'imperial', factor: 2589988 },
+                    { id: 'square-yard', name: 'Square Yard (yd²)', system: 'imperial', factor: 0.836127 },
+                    { id: 'square-foot', name: 'Square Foot (ft²)', system: 'imperial', factor: 0.092903 },
+                    { id: 'square-inch', name: 'Square Inch (in²)', system: 'imperial', factor: 0.00064516 }
+                ],
+                info: 'Area measures the extent of a two-dimensional surface. The square meter is the SI derived unit for area.'
+            },
+            
+            'speed': {
+                name: 'Speed & Velocity',
+                units: [
+                    { id: 'meter-per-second', name: 'Meter per Second (m/s)', system: 'metric', factor: 1 },
+                    { id: 'kilometer-per-hour', name: 'Kilometer per Hour (km/h)', system: 'metric', factor: 0.277778 },
+                    { id: 'mile-per-hour', name: 'Mile per Hour (mph)', system: 'imperial', factor: 0.44704 },
+                    { id: 'foot-per-second', name: 'Foot per Second (ft/s)', system: 'imperial', factor: 0.3048 },
+                    { id: 'knot', name: 'Knot (kn)', system: 'nautical', factor: 0.514444 },
+                    { id: 'mach', name: 'Mach (at sea level)', system: 'scientific', factor: 340.3 },
+                    { id: 'speed-of-light', name: 'Speed of Light (c)', system: 'scientific', factor: 299792458 }
+                ],
+                info: 'Speed is the rate of change of distance with respect to time. Velocity includes direction. The meter per second is the SI derived unit for speed.'
+            },
+            
+            'pressure': {
+                name: 'Pressure',
+                units: [
+                    { id: 'pascal', name: 'Pascal (Pa)', system: 'metric', factor: 1 },
+                    { id: 'kilopascal', name: 'Kilopascal (kPa)', system: 'metric', factor: 1000 },
+                    { id: 'bar', name: 'Bar', system: 'metric', factor: 100000 },
+                    { id: 'atmosphere', name: 'Atmosphere (atm)', system: 'scientific', factor: 101325 },
+                    { id: 'psi', name: 'Pounds per Square Inch (psi)', system: 'imperial', factor: 6894.76 },
+                    { id: 'torr', name: 'Torr (mmHg)', system: 'scientific', factor: 133.322 },
+                    { id: 'millibar', name: 'Millibar (mbar)', system: 'metric', factor: 100 }
+                ],
+                info: 'Pressure is the force applied perpendicular to the surface per unit area. The pascal is the SI derived unit for pressure.'
+            },
+            
+            'energy': {
+                name: 'Energy & Power',
+                units: [
+                    { id: 'joule', name: 'Joule (J)', system: 'metric', factor: 1 },
+                    { id: 'kilojoule', name: 'Kilojoule (kJ)', system: 'metric', factor: 1000 },
+                    { id: 'calorie', name: 'Calorie (cal)', system: 'metric', factor: 4.184 },
+                    { id: 'kilocalorie', name: 'Kilocalorie (kcal)', system: 'metric', factor: 4184 },
+                    { id: 'watt-hour', name: 'Watt-hour (Wh)', system: 'metric', factor: 3600 },
+                    { id: 'kilowatt-hour', name: 'Kilowatt-hour (kWh)', system: 'metric', factor: 3600000 },
+                    { id: 'electronvolt', name: 'Electronvolt (eV)', system: 'scientific', factor: 1.60218e-19 },
+                    { id: 'british-thermal-unit', name: 'British Thermal Unit (BTU)', system: 'imperial', factor: 1055.06 },
+                    { id: 'foot-pound', name: 'Foot-pound (ft·lb)', system: 'imperial', factor: 1.35582 }
+                ],
+                info: 'Energy is the capacity to do work. Power is the rate of energy transfer. The joule is the SI derived unit for energy.'
+            },
+            
+            'time': {
+                name: 'Time',
+                units: [
+                    { id: 'second', name: 'Second (s)', system: 'metric', factor: 1 },
+                    { id: 'millisecond', name: 'Millisecond (ms)', system: 'metric', factor: 0.001 },
+                    { id: 'microsecond', name: 'Microsecond (µs)', system: 'metric', factor: 0.000001 },
+                    { id: 'minute', name: 'Minute (min)', system: 'common', factor: 60 },
+                    { id: 'hour', name: 'Hour (hr)', system: 'common', factor: 3600 },
+                    { id: 'day', name: 'Day (d)', system: 'common', factor: 86400 },
+                    { id: 'week', name: 'Week (wk)', system: 'common', factor: 604800 },
+                    { id: 'month', name: 'Month (30 days)', system: 'common', factor: 2592000 },
+                    { id: 'year', name: 'Year (yr)', system: 'common', factor: 31536000 },
+                    { id: 'decade', name: 'Decade', system: 'common', factor: 315360000 },
+                    { id: 'century', name: 'Century', system: 'common', factor: 3153600000 }
+                ],
+                info: 'Time is a fundamental physical quantity. The second is the SI base unit for time, defined by the radiation frequency of cesium-133.'
+            },
+            
+            'data': {
+                name: 'Data Storage',
+                units: [
+                    { id: 'bit', name: 'Bit (b)', system: 'digital', factor: 0.125 },
+                    { id: 'byte', name: 'Byte (B)', system: 'digital', factor: 1 },
+                    { id: 'kilobyte', name: 'Kilobyte (KB)', system: 'digital', factor: 1024 },
+                    { id: 'megabyte', name: 'Megabyte (MB)', system: 'digital', factor: 1048576 },
+                    { id: 'gigabyte', name: 'Gigabyte (GB)', system: 'digital', factor: 1073741824 },
+                    { id: 'terabyte', name: 'Terabyte (TB)', system: 'digital', factor: 1099511627776 },
+                    { id: 'petabyte', name: 'Petabyte (PB)', system: 'digital', factor: 1125899906842624 }
+                ],
+                info: 'Data storage units measure digital information. Note that in computing, these units are based on powers of 2 (binary), not powers of 10.'
+            },
+            
+            'chemistry': {
+                name: 'Chemistry',
+                units: [
+                    { id: 'mole', name: 'Mole (mol)', system: 'scientific', factor: 1 },
+                    { id: 'millimole', name: 'Millimole (mmol)', system: 'scientific', factor: 0.001 },
+                    { id: 'micromole', name: 'Micromole (µmol)', system: 'scientific', factor: 0.000001 },
+                    { id: 'nanomole', name: 'Nanomole (nmol)', system: 'scientific', factor: 0.000000001 },
+                    { id: 'picomole', name: 'Picomole (pmol)', system: 'scientific', factor: 0.000000000001 },
+                    { id: 'molar', name: 'Molar (M)', system: 'scientific', factor: 1 },
+                    { id: 'millimolar', name: 'Millimolar (mM)', system: 'scientific', factor: 0.001 },
+                    { id: 'parts-per-million', name: 'Parts per Million (ppm)', system: 'scientific', factor: 0.001 },
+                    { id: 'parts-per-billion', name: 'Parts per Billion (ppb)', system: 'scientific', factor: 0.000001 }
+                ],
+                info: 'Chemistry units measure amounts of substances and concentrations. The mole is the SI base unit for amount of substance.'
+            },
+            
+            'engineering': {
+                name: 'Engineering',
+                units: [
+                    { id: 'newton', name: 'Newton (N)', system: 'metric', factor: 1 },
+                    { id: 'kilonewton', name: 'Kilonewton (kN)', system: 'metric', factor: 1000 },
+                    { id: 'pound-force', name: 'Pound-force (lbf)', system: 'imperial', factor: 4.44822 },
+                    { id: 'dyne', name: 'Dyne (dyn)', system: 'cgs', factor: 0.00001 },
+                    { id: 'kilogram-force', name: 'Kilogram-force (kgf)', system: 'metric', factor: 9.80665 },
+                    { id: 'watt', name: 'Watt (W)', system: 'metric', factor: 1 },
+                    { id: 'kilowatt', name: 'Kilowatt (kW)', system: 'metric', factor: 1000 },
+                    { id: 'horsepower', name: 'Horsepower (hp)', system: 'imperial', factor: 745.7 },
+                    { id: 'volt', name: 'Volt (V)', system: 'metric', factor: 1 },
+                    { id: 'ampere', name: 'Ampere (A)', system: 'metric', factor: 1 },
+                    { id: 'ohm', name: 'Ohm (Ω)', system: 'metric', factor: 1 },
+                    { id: 'tesla', name: 'Tesla (T)', system: 'metric', factor: 1 },
+                    { id: 'weber', name: 'Weber (Wb)', system: 'metric', factor: 1 },
+                    { id: 'henry', name: 'Henry (H)', system: 'metric', factor: 1 }
+                ],
+                info: 'Engineering units cover force, power, electricity, and magnetism. Newton is the SI derived unit for force, named after Isaac Newton.'
+            }
+        };
+        
+        // Conversion functions for special units (like temperature)
+        function convertTemperature(value, fromUnit, toUnit) {
+            let celsius;
+            
+            // Convert to Celsius first
+            switch(fromUnit) {
+                case 'celsius':
+                    celsius = value;
+                    break;
+                case 'fahrenheit':
+                    celsius = (value - 32) * 5/9;
+                    break;
+                case 'kelvin':
+                    celsius = value - 273.15;
+                    break;
+                case 'rankine':
+                    celsius = (value - 491.67) * 5/9;
+                    break;
+                default:
+                    return value;
+            }
+            
+            // Convert from Celsius to target unit
+            switch(toUnit) {
+                case 'celsius':
+                    return celsius;
+                case 'fahrenheit':
+                    return (celsius * 9/5) + 32;
+                case 'kelvin':
+                    return celsius + 273.15;
+                case 'rankine':
+                    return (celsius + 273.15) * 9/5;
+                default:
+                    return celsius;
+            }
+        }
+        
+        // Get unit factor
+        function getUnitFactor(unitId) {
+            const category = unitCategories[currentCategory];
+            const unit = category.units.find(u => u.id === unitId);
+            
+            if (!unit) return 1;
+            
+            // Check if it's a temperature unit (special conversion needed)
+            if (unit.isTemperature) {
+                return null; // Special case handled separately
+            }
+            
+            return unit.factor || 1;
+        }
+        
+        // Convert units
+        function convertUnits(value, fromUnitId, toUnitId) {
+            const fromFactor = getUnitFactor(fromUnitId);
+            const toFactor = getUnitFactor(toUnitId);
+            
+            // Handle temperature conversion
+            if (fromFactor === null || toFactor === null) {
+                return convertTemperature(parseFloat(value), fromUnitId, toUnitId);
+            }
+            
+            // Convert to base unit first, then to target unit
+            const baseValue = parseFloat(value) * fromFactor;
+            return baseValue / toFactor;
+        }
+        
+        // Update unit dropdowns based on category
+        function updateUnitDropdowns() {
+            const category = unitCategories[currentCategory];
+            
+            // Clear current options
+            fromUnit.innerHTML = '';
+            toUnit.innerHTML = '';
+            
+            // Filter units by current system if not 'all'
+            let filteredUnits = category.units;
+            if (currentSystem !== 'all') {
+                filteredUnits = category.units.filter(unit => 
+                    unit.system === currentSystem || 
+                    unit.system === 'metric' || 
+                    unit.system === 'common' ||
+                    unit.system === 'scientific'
+                );
+            }
+            
+            // Add options to dropdowns
+            filteredUnits.forEach(unit => {
+                const fromOption = document.createElement('option');
+                fromOption.value = unit.id;
+                fromOption.textContent = unit.name;
+                fromUnit.appendChild(fromOption);
+                
+                const toOption = document.createElement('option');
+                toOption.value = unit.id;
+                toOption.textContent = unit.name;
+                toUnit.appendChild(toOption);
+            });
+            
+            // Set default selections
+            if (filteredUnits.length > 0) {
+                fromUnit.value = filteredUnits[0].id;
+                
+                // Try to select a different unit for 'to' (preferably from different system)
+                if (filteredUnits.length > 1) {
+                    const imperialUnit = filteredUnits.find(u => u.system === 'imperial' || u.system === 'us');
+                    if (imperialUnit) {
+                        toUnit.value = imperialUnit.id;
+                    } else {
+                        toUnit.value = filteredUnits[1].id;
+                    }
+                } else {
+                    toUnit.value = filteredUnits[0].id;
+                }
+            }
+            
+            // Update unit info
+            const unitInfo = document.querySelector('.unit-info');
+            unitInfo.innerHTML = `<p><strong>About ${category.name}:</strong> ${category.info}</p>`;
+            
+            // Update category title
+            const sectionTitle = document.querySelector('.section-title');
+            sectionTitle.innerHTML = `<i class="fas fa-exchange-alt"></i> ${category.name} Conversion`;
+        }
+        
+        // Format number with appropriate precision
+        function formatNumber(num) {
+            if (num === 0) return '0';
+            
+            const absNum = Math.abs(num);
+            
+            if (absNum >= 1000000 || (absNum > 0 && absNum < 0.0001)) {
+                return num.toExponential(4);
+            } else if (absNum >= 1000) {
+                return num.toLocaleString('en-US', { maximumFractionDigits: 2 });
+            } else if (absNum >= 1) {
+                return num.toLocaleString('en-US', { maximumFractionDigits: 4 });
+            } else {
+                return num.toLocaleString('en-US', { maximumFractionDigits: 6 });
+            }
+        }
+        
+        // Perform conversion and update display
+        function performConversion() {
+            const value = parseFloat(inputValue.value);
+            
+            if (isNaN(value)) {
+                alert('Please enter a valid number');
+                inputValue.focus();
+                return;
+            }
+            
+            const fromId = fromUnit.value;
+            const toId = toUnit.value;
+            
+            // Get unit names
+            const category = unitCategories[currentCategory];
+            const fromUnitObj = category.units.find(u => u.id === fromId);
+            const toUnitObj = category.units.find(u => u.id === toId);
+            
+            if (!fromUnitObj || !toUnitObj) {
+                alert('Invalid unit selection');
+                return;
+            }
+            
+            // Perform conversion
+            const result = convertUnits(value, fromId, toId);
+            
+            // Format values for display
+            const formattedValue = formatNumber(value);
+            const formattedResult = formatNumber(result);
+            
+            // Update result display
+            conversionResult.textContent = `${formattedValue} ${fromUnitObj.name} = ${formattedResult} ${toUnitObj.name}`;
+            
+            // Update details
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('en-US', { 
+                hour: '2-digit', 
+                minute: '2-digit',
+                second: '2-digit'
+            });
+            updateTime.textContent = timeString;
+            
+            // Calculate conversion rate
+            const rate = convertUnits(1, fromId, toId);
+            conversionDetails.innerHTML = `1 ${fromUnitObj.id} = ${formatNumber(rate)} ${toUnitObj.id} • Last updated: <span id="update-time">${timeString}</span>`;
+            
+            // Add to history
+            addToHistory({
+                value: value,
+                fromUnit: fromUnitObj.name,
+                toUnit: toUnitObj.name,
+                result: result,
+                category: category.name,
+                timestamp: now
+            });
+        }
+        
+        // Swap units
+        function swapUnits() {
+            const fromValue = fromUnit.value;
+            const toValue = toUnit.value;
+            
+            fromUnit.value = toValue;
+            toUnit.value = fromValue;
+            
+            // Trigger conversion after swap
+            performConversion();
+        }
+        
+        // Add conversion to history
+        function addToHistory(conversion) {
+            // Create history item
+            const historyItem = {
+                id: Date.now(),
+                conversion: conversion,
+                time: conversion.timestamp
+            };
+            
+            // Add to beginning of history array
+            conversionHistory.unshift(historyItem);
+            
+            // Keep only last 50 items
+            if (conversionHistory.length > 50) {
+                conversionHistory = conversionHistory.slice(0, 50);
+            }
+            
+            // Update history display
+            updateHistoryDisplay();
+            
+            // Save to localStorage
+            saveHistoryToStorage();
+        }
+        
+        // Update history display
+        function updateHistoryDisplay() {
+            // Clear current history list
+            historyList.innerHTML = '';
+            
+            if (conversionHistory.length === 0) {
+                const emptyMsg = document.createElement('div');
+                emptyMsg.className = 'empty-history';
+                emptyMsg.textContent = 'No conversion history yet. Perform conversions to see them here.';
+                historyList.appendChild(emptyMsg);
+                return;
+            }
+            
+            // Add history items
+            conversionHistory.forEach(item => {
+                const historyItem = document.createElement('div');
+                historyItem.className = 'history-item';
+                
+                const timePassed = getTimePassed(item.time);
+                
+                historyItem.innerHTML = `
+                    <div>
+                        <div class="history-conversion">${formatNumber(item.conversion.value)} ${item.conversion.fromUnit} → ${formatNumber(item.conversion.result)} ${item.conversion.toUnit}</div>
+                        <div class="history-category">${item.conversion.category}</div>
+                    </div>
+                    <div class="history-time">${timePassed}</div>
+                `;
+                
+                // Add click event to reuse this conversion
+                historyItem.addEventListener('click', () => {
+                    // Try to find the category for this conversion
+                    for (const [catId, cat] of Object.entries(unitCategories)) {
+                        if (cat.name === item.conversion.category) {
+                            // Switch to this category
+                            switchCategory(catId);
+                            
+                            // Set the values after a short delay to allow dropdowns to update
+                            setTimeout(() => {
+                                // Find and set the units
+                                const fromUnitOption = Array.from(fromUnit.options).find(opt => 
+                                    opt.textContent.includes(item.conversion.fromUnit.split('(')[0].trim()));
+                                const toUnitOption = Array.from(toUnit.options).find(opt => 
+                                    opt.textContent.includes(item.conversion.toUnit.split('(')[0].trim()));
+                                
+                                if (fromUnitOption) fromUnit.value = fromUnitOption.value;
+                                if (toUnitOption) toUnit.value = toUnitOption.value;
+                                
+                                inputValue.value = item.conversion.value;
+                                performConversion();
+                            }, 100);
+                            
+                            break;
+                        }
+                    }
+                });
+                
+                historyList.appendChild(historyItem);
+            });
+        }
+        
+        // Get time passed string
+        function getTimePassed(timestamp) {
+            const now = new Date();
+            const diffMs = now - new Date(timestamp);
+            const diffMins = Math.floor(diffMs / 60000);
+            const diffHours = Math.floor(diffMs / 3600000);
+            const diffDays = Math.floor(diffMs / 86400000);
+            
+            if (diffMins < 1) return 'Just now';
+            if (diffMins < 60) return `${diffMins} minute${diffMins === 1 ? '' : 's'} ago`;
+            if (diffHours < 24) return `${diffHours} hour${diffHours === 1 ? '' : 's'} ago`;
+            if (diffDays < 7) return `${diffDays} day${diffDays === 1 ? '' : 's'} ago`;
+            
+            return timestamp.toLocaleDateString('en-US', { 
+                month: 'short', 
+                day: 'numeric',
+                year: 'numeric'
+            });
+        }
+        
+        // Clear history
+        function clearHistory() {
+            if (conversionHistory.length === 0) return;
+            
+            if (confirm('Are you sure you want to clear all conversion history?')) {
+                conversionHistory = [];
+                updateHistoryDisplay();
+                localStorage.removeItem('unitConverterHistory');
+            }
+        }
+        
+        // Save history to localStorage
+        function saveHistoryToStorage() {
+            try {
+                const historyToSave = conversionHistory.slice(0, 50).map(item => ({
+                    id: item.id,
+                    conversion: item.conversion,
+                    time: item.time
+                }));
+                localStorage.setItem('unitConverterHistory', JSON.stringify(historyToSave));
+            } catch (e) {
+                console.error('Failed to save history to localStorage:', e);
+            }
+        }
+        
+        // Load history from localStorage
+        function loadHistoryFromStorage() {
+            try {
+                const savedHistory = localStorage.getItem('unitConverterHistory');
+                if (savedHistory) {
+                    const parsedHistory = JSON.parse(savedHistory);
+                    conversionHistory = parsedHistory.map(item => ({
+                        id: item.id,
+                        conversion: item.conversion,
+                        time: new Date(item.time)
+                    }));
+                    updateHistoryDisplay();
+                }
+            } catch (e) {
+                console.error('Failed to load history from localStorage:', e);
+            }
+        }
+        
+        // Switch category
+        function switchCategory(categoryId) {
+            currentCategory = categoryId;
+            
+            // Update active category button
+            categoryButtons.forEach(btn => {
+                if (btn.getAttribute('data-category') === categoryId) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+            
+            // Update unit dropdowns
+            updateUnitDropdowns();
+            
+            // Perform conversion with new units
+            performConversion();
+        }
+        
+        // Handle category button clicks
+        categoryButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const categoryId = button.getAttribute('data-category');
+                switchCategory(categoryId);
+            });
+        });
+        
+        // Handle system button clicks
+        systemButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const systemId = button.getAttribute('data-system');
+                
+                // Update active system button
+                systemButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+                
+                currentSystem = systemId;
+                updateUnitDropdowns();
+            });
+        });
+        
+        // Handle quick conversion button clicks
+        quickButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const conversion = button.getAttribute('data-quick');
+                
+                switch(conversion) {
+                    case 'km-mi':
+                        switchCategory('length');
+                        setTimeout(() => {
+                            fromUnit.value = 'kilometer';
+                            toUnit.value = 'mile';
+                            inputValue.value = '1';
+                            performConversion();
+                        }, 100);
+                        break;
+                        
+                    case 'kg-lb':
+                        switchCategory('mass');
+                        setTimeout(() => {
+                            fromUnit.value = 'kilogram';
+                            toUnit.value = 'pound';
+                            inputValue.value = '1';
+                            performConversion();
+                        }, 100);
+                        break;
+                        
+                    case 'c-f':
+                        switchCategory('temperature');
+                        setTimeout(() => {
+                            fromUnit.value = 'celsius';
+                            toUnit.value = 'fahrenheit';
+                            inputValue.value = '0';
+                            performConversion();
+                        }, 100);
+                        break;
+                        
+                    case 'l-gal':
+                        switchCategory('volume');
+                        setTimeout(() => {
+                            fromUnit.value = 'liter';
+                            toUnit.value = 'gallon-us';
+                            inputValue.value = '1';
+                            performConversion();
+                        }, 100);
+                        break;
+                }
+            });
+        });
+        
+        // Initialize
+        window.addEventListener('DOMContentLoaded', () => {
+            // Set focus to input field
+            inputValue.focus();
+            inputValue.select();
+            
+            // Load history from localStorage
+            loadHistoryFromStorage();
+            
+            // Perform initial conversion
+            performConversion();
+            
+            // Set current time
+            const now = new Date();
+            updateTime.textContent = now.toLocaleTimeString('en-US', { 
+                hour: '2-digit', 
+                minute: '2-digit' 
+            });
+        });
+        
+        // Event listeners
+        convertButton.addEventListener('click', performConversion);
+        swapButton.addEventListener('click', swapUnits);
+        clearHistoryButton.addEventListener('click', clearHistory);
+        
+        // Convert on input changes
+        inputValue.addEventListener('input', performConversion);
+        fromUnit.addEventListener('change', performConversion);
+        toUnit.addEventListener('change', performConversion);
+        
+        // Enter key support
+        inputValue.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') performConversion();
+        });
+    </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Unit Converter",
+  "description": "Online unit converter tool to convert measurements including length, weight, temperature, area, volume, and more accurately.",
+  "applicationCategory": "UtilityApplication",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+ <!-- ================= HELP & INFORMATION SECTION ================= -->
+<section class="converter-section" style="margin-top:40px;border-radius:20px;">
+
+  <h2 class="section-title">
+      <i class="fas fa-question-circle"></i> Help & Information
+  </h2>
+
+  <!-- ================= WHAT IS THIS TOOL ================= -->
+  <div style="margin-bottom:30px;">
+      <h3 style="color:#4cc9f0;border-bottom:2px solid #415a77;padding-bottom:8px;">
+          <i class="fas fa-info-circle"></i> What Is This Tool?
+      </h3>
+      <div style="background:#1b263b;padding:20px;border-radius:10px;border:1px solid #415a77;">
+          <p style="color:#caf0f8;line-height:1.6;">
+              The Universal Unit Converter is a versatile online tool that allows you to convert between a wide range of units instantly. Whether it’s length, weight, volume, temperature, speed, or area, this tool makes conversions fast, accurate, and easy. Ideal for students, engineers, travelers, and anyone who deals with measurements regularly.
+          </p>
+      </div>
+  </div>
+
+  <!-- ================= HOW IT WORKS ================= -->
+  <div style="margin-bottom:30px;">
+      <h3 style="color:#4cc9f0;border-bottom:2px solid #415a77;padding-bottom:8px;">
+          <i class="fas fa-cogs"></i> How It Works
+      </h3>
+      <div style="background:#1b263b;padding:20px;border-radius:10px;border:1px solid #415a77;">
+          <ul style="color:#caf0f8;line-height:1.7;margin-left:20px;">
+              <li>Enter the required input in the tool fields</li>
+              <li>Select relevant options or settings if applicable</li>
+              <li>The tool processes the input instantly</li>
+              <li>Results are displayed immediately for your use</li>
+          </ul>
+      </div>
+  </div>
+
+  <!-- ================= WHY USE IT ================= -->
+  <div style="margin-bottom:30px;">
+      <h3 style="color:#4cc9f0;border-bottom:2px solid #415a77;padding-bottom:8px;">
+          <i class="fas fa-star"></i> Why Use This Tool?
+      </h3>
+      <div style="background:rgba(76,201,240,.05);padding:25px;border-radius:10px;border-left:4px solid #4cc9f0;">
+          <ul style="color:#caf0f8;line-height:1.7;margin-left:20px;">
+              <li>100% free and easy to use</li>
+              <li>Fast, accurate, and reliable results</li>
+              <li>Works on desktop and mobile devices</li>
+              <li>No signup or login required</li>
+              <li>Perfect for personal, educational, and professional use</li>
+          </ul>
+      </div>
+  </div>
+
+  <!-- ================= FAQ SECTION (ALL OPEN) ================= -->
+  <div style="margin-bottom:30px;">
+      <h3 style="color:#4cc9f0;border-bottom:2px solid #415a77;padding-bottom:8px;">
+          <i class="fas fa-comments"></i> Frequently Asked Questions
+      </h3>
+
+      <div class="faq-container" style="background:#1b263b;border-radius:10px;overflow:hidden;">
+
+          <div class="faq-item active">
+              <button class="faq-question">
+                  What types of units can I convert?
+                  <i class="fas fa-chevron-down"></i>
+              </button>
+              <div class="faq-answer">
+                  <p>You can convert units of length, weight, volume, temperature, speed, area, and many more.</p>
+              </div>
+          </div>
+
+          <div class="faq-item active">
+              <button class="faq-question">
+                  Is the Universal Unit Converter free?
+                  <i class="fas fa-chevron-down"></i>
+              </button>
+              <div class="faq-answer">
+                  <p>Yes, it is completely free and works online with no registration required..</p>
+              </div>
+          </div>
+
+          <div class="faq-item active">
+              <button class="faq-question">
+                  Do I need to install anything?
+                  <i class="fas fa-chevron-down"></i>
+              </button>
+              <div class="faq-answer">
+                  <p>No installation is required. The tool works directly in your web browser on any device.</p>
+              </div>
+          </div>
+
+          <div class="faq-item active">
+              <button class="faq-question">
+                  Does it work on mobile devices?
+                  <i class="fas fa-chevron-down"></i>
+              </button>
+              <div class="faq-answer">
+                  <p>Yes, it is fully responsive and mobile-friendly.</p>
+              </div>
+          </div>
+
+      </div>
+  </div>
+
+  <!-- ================= TRY OTHER TOOLS ================= -->
+  <div style="margin-bottom:40px;">
+      <h3 style="color:#4cc9f0;border-bottom:2px solid #415a77;padding-bottom:8px;">
+          <i class="fas fa-tools"></i> Try Our Other Tools
+      </h3>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;">
+
+          <div class="tool-card">
+              <i class="fas fa-calculator"></i>
+              <h4>Mtrix Calculator</h4>
+              <p>Perform advanced matrix calculations.</p>
+              <a href="https://numeratools.blogspot.com/p/advanced-matrix-calculator.html
+" style="display:inline-block;margin-top:10px;background:#4361ee;color:#fff;padding:10px 20px;border-radius:25px;text-decoration:none;font-weight:600;">
+                  Open Tool
+              </a>
+          </div>
+
+          <div class="tool-card">
+              <i class="fas fa-chart-line"></i>
+              <h4>Budget Planner</h4>
+              <p>Manage your budget efficiently.</p>
+              <a href="https://numeratools.blogspot.com/p/advanced-budget-planner.html
+" style="display:inline-block;margin-top:10px;background:#4361ee;color:#fff;padding:10px 20px;border-radius:25px;text-decoration:none;font-weight:600;">
+                  Open Tool
+              </a>
+          </div>
+
+          <div class="tool-card">
+              <i class="fas fa-file-invoice-dollar"></i>
+              <h4>Password Generator</h4>
+              <p>Create strong passwords in seconds.</p>
+              <a href="https://numeratools.blogspot.com/p/password-generator-margin-0-padding-0.html" style="display:inline-block;margin-top:10px;background:#4361ee;color:#fff;padding:10px 20px;border-radius:25px;text-decoration:none;font-weight:600;">
+                  Open Tool
+              </a>
+          </div>
+
+      </div>
+  </div>
+
+</section>
+
+<!-- ================= CSS ================= -->
+<style>
+.faq-question{
+    width:100%;
+    background:none;
+    border:none;
+    padding:20px;
+    color:#caf0f8;
+    font-weight:600;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    cursor:pointer;
+}
+.faq-answer{
+    padding:10px 20px 20px;
+    color:#8d99ae;
+    line-height:1.6;
+}
+.tool-card{
+    background:#1b263b;
+    border:1px solid #415a77;
+    border-radius:10px;
+    padding:20px;
+    text-decoration:none;
+    color:#caf0f8;
+    transition:.3s;
+}
+.tool-card:hover{
+    transform:translateY(-5px);
+    border-color:#4cc9f0;
+}
+.tool-card i{
+    font-size:1.4rem;
+    color:#4cc9f0;
+    margin-bottom:10px;
+    display:block;
+}
+.tool-card a{
+    transition:.3s;
+}
+.tool-card a:hover{
+    background:#3a56d4;
+}
+</style>
+
+<!-- ================= OPTIONAL JS FOR COLLAPSIBLE FAQ ================= -->
+<script>
+const faqItems = document.querySelectorAll('.faq-item');
+faqItems.forEach(item => {
+    const question = item.querySelector('.faq-question');
+    question.addEventListener('click', () => {
+        item.classList.toggle('active');
+    });
+});
+</script>

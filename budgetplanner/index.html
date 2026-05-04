@@ -1,0 +1,2213 @@
+
+<head>
+     
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Free Budget Planner tool to manage income, track expenses, and plan monthly budgets online. Simple, fast, and easy to use." />
+    <title>Advanced Budget Planner</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+       
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            background-color: #1e293b;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
+            border: 2px solid #334155;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #334155;
+        }
+
+        h1 {
+            color: #60a5fa;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 10px rgba(96, 165, 250, 0.3);
+        }
+
+        .subtitle {
+            color: #cbd5e1;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .dashboard-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .summary-card {
+            background-color: #0f172a;
+            border-radius: 15px;
+            padding: 25px;
+            border: 2px solid #334155;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .summary-card:hover {
+            transform: translateY(-5px);
+            border-color: #60a5fa;
+        }
+
+        .summary-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: #60a5fa;
+        }
+
+        .summary-value {
+            font-size: 2.2rem;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .summary-value.income {
+            color: #34d399;
+        }
+
+        .summary-value.expense {
+            color: #f87171;
+        }
+
+        .summary-value.savings {
+            color: #60a5fa;
+        }
+
+        .summary-value.budget {
+            color: #fbbf24;
+        }
+
+        .summary-label {
+            color: #94a3b8;
+            font-size: 1rem;
+            margin-top: 5px;
+        }
+
+        .tabs {
+            display: flex;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #334155;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            padding: 12px 24px;
+            background: none;
+            border: none;
+            color: #94a3b8;
+            cursor: pointer;
+            font-weight: 600;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .tab:hover {
+            color: #cbd5e1;
+        }
+
+        .tab.active {
+            color: #60a5fa;
+            border-bottom-color: #60a5fa;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .section-title {
+            color: #60a5fa;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+        }
+
+        .budget-section {
+            background-color: #0f172a;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border: 2px solid #334155;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .input-label {
+            margin-bottom: 8px;
+            color: #cbd5e1;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .budget-input, .budget-select {
+            padding: 15px;
+            font-size: 1rem;
+            background-color: #1e293b;
+            border: 2px solid #475569;
+            border-radius: 10px;
+            color: #f8fafc;
+            transition: all 0.3s;
+        }
+
+        .budget-input:focus, .budget-select:focus {
+            outline: none;
+            border-color: #60a5fa;
+            box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.2);
+        }
+
+        .category-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            margin-right: 10px;
+            display: inline-block;
+        }
+
+        .add-button {
+            padding: 15px 30px;
+            background: linear-gradient(to right, #3b82f6, #60a5fa);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .add-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 20px rgba(59, 130, 246, 0.4);
+        }
+
+        .categories-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .category-card {
+            background-color: #1e293b;
+            border-radius: 10px;
+            padding: 20px;
+            border: 1px solid #475569;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.2s;
+        }
+
+        .category-card:hover {
+            background-color: #334155;
+            border-color: #60a5fa;
+        }
+
+        .category-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .category-details {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .category-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #f8fafc;
+        }
+
+        .category-amount {
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        .category-progress {
+            height: 6px;
+            background-color: #475569;
+            border-radius: 3px;
+            margin-top: 8px;
+            overflow: hidden;
+        }
+
+        .category-progress-fill {
+            height: 100%;
+            border-radius: 3px;
+        }
+
+        .expense-table-container {
+            background-color: #1e293b;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 25px;
+            border: 1px solid #475569;
+            overflow-x: auto;
+        }
+
+        .expense-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .expense-table th {
+            background-color: #0f172a;
+            color: #cbd5e1;
+            padding: 15px;
+            text-align: left;
+            border-bottom: 2px solid #475569;
+            font-weight: 600;
+        }
+
+        .expense-table td {
+            padding: 15px;
+            border-bottom: 1px solid #475569;
+            color: #f8fafc;
+        }
+
+        .expense-table tr:hover {
+            background-color: rgba(30, 41, 59, 0.8);
+        }
+
+        .expense-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .action-btn {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 500;
+        }
+
+        .edit-btn {
+            background-color: #3b82f6;
+            color: white;
+        }
+
+        .delete-btn {
+            background-color: #ef4444;
+            color: white;
+        }
+
+        .charts-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        @media (max-width: 1100px) {
+            .charts-section {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .chart-container {
+            background-color: #0f172a;
+            border-radius: 15px;
+            padding: 25px;
+            border: 2px solid #334155;
+        }
+
+        .chart-wrapper {
+            position: relative;
+            height: 300px;
+            width: 100%;
+        }
+
+        .forecast-section {
+            background-color: #0f172a;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border: 2px solid #334155;
+        }
+
+        .forecast-controls {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .report-section {
+            background-color: #0f172a;
+            border-radius: 15px;
+            padding: 25px;
+            border: 2px solid #334155;
+        }
+
+        .report-actions {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .report-btn {
+            padding: 12px 24px;
+            background-color: #1e293b;
+            border: 2px solid #475569;
+            border-radius: 10px;
+            color: #cbd5e1;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .report-btn:hover {
+            background-color: #334155;
+            border-color: #60a5fa;
+        }
+
+        .report-content {
+            background-color: #1e293b;
+            border-radius: 10px;
+            padding: 25px;
+            border: 1px solid #475569;
+            min-height: 300px;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+            overflow-x: auto;
+            line-height: 1.6;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 50px;
+            color: #94a3b8;
+            font-style: italic;
+        }
+
+        .goal-card {
+            background-color: #1e293b;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border: 1px solid #475569;
+            border-left: 5px solid #60a5fa;
+        }
+
+        .goal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .goal-title {
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: #f8fafc;
+        }
+
+        .goal-amount {
+            color: #60a5fa;
+            font-weight: bold;
+        }
+
+        .goal-progress {
+            height: 10px;
+            background-color: #475569;
+            border-radius: 5px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+
+        .goal-progress-fill {
+            height: 100%;
+            background: linear-gradient(to right, #60a5fa, #3b82f6);
+            border-radius: 5px;
+        }
+
+        .goal-details {
+            display: flex;
+            justify-content: space-between;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        .financial-tip {
+            background-color: rgba(96, 165, 250, 0.1);
+            border-left: 4px solid #60a5fa;
+            padding: 18px;
+            border-radius: 0 8px 8px 0;
+            margin-top: 25px;
+            color: #cbd5e1;
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .tab {
+                text-align: left;
+                border-bottom: none;
+                border-left: 3px solid transparent;
+            }
+            
+            .tab.active {
+                border-left-color: #60a5fa;
+                border-bottom-color: transparent;
+            }
+            
+            .categories-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .expense-table {
+                font-size: 0.9rem;
+            }
+            
+            .expense-table th, .expense-table td {
+                padding: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 1.7rem;
+            }
+            
+            .summary-card {
+                padding: 20px;
+            }
+            
+            .summary-value {
+                font-size: 1.8rem;
+            }
+            
+            .report-actions {
+                flex-direction: column;
+            }
+            
+            .report-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        /* Focus styles for accessibility */
+        *:focus {
+            outline: 2px solid #60a5fa;
+            outline-offset: 2px;
+        }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #475569;
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-chart-pie"></i> Advanced Budget Planner</h1>
+            <p class="subtitle">Create detailed budgets, track expenses, and generate financial reports with forecasting</p>
+        </header>
+
+        <div class="dashboard-summary">
+            <div class="summary-card">
+                <i class="fas fa-wallet summary-icon"></i>
+                <div class="summary-value income" id="total-income">$0.00</div>
+                <div class="summary-label">Total Income</div>
+            </div>
+            <div class="summary-card">
+                <i class="fas fa-shopping-cart summary-icon"></i>
+                <div class="summary-value expense" id="total-expense">$0.00</div>
+                <div class="summary-label">Total Expenses</div>
+            </div>
+            <div class="summary-card">
+                <i class="fas fa-piggy-bank summary-icon"></i>
+                <div class="summary-value savings" id="total-savings">$0.00</div>
+                <div class="summary-label">Total Savings</div>
+            </div>
+            <div class="summary-card">
+                <i class="fas fa-chart-line summary-icon"></i>
+                <div class="summary-value budget" id="remaining-budget">$0.00</div>
+                <div class="summary-label">Remaining Budget</div>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" data-tab="budget">Budget Planning</button>
+            <button class="tab" data-tab="expenses">Expense Tracking</button>
+            <button class="tab" data-tab="reports">Financial Reports</button>
+            <button class="tab" data-tab="forecast">Forecasting</button>
+            <button class="tab" data-tab="goals">Financial Goals</button>
+        </div>
+
+        <div class="tab-content active" id="budget-tab">
+            <section class="budget-section">
+                <h2 class="section-title"><i class="fas fa-edit"></i> Budget Categories</h2>
+                
+                <div class="form-grid">
+                    <div class="input-group">
+                        <label class="input-label"><i class="fas fa-tag"></i> Category Name</label>
+                        <input type="text" id="category-name" class="budget-input" placeholder="e.g., Groceries, Rent, Entertainment" autofocus>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label class="input-label"><i class="fas fa-dollar-sign"></i> Monthly Budget</label>
+                        <input type="number" id="category-budget" class="budget-input" placeholder="0.00" min="0" step="0.01">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label class="input-label"><i class="fas fa-palette"></i> Category Color</label>
+                        <select id="category-color" class="budget-select">
+                            <option value="#3b82f6" style="color: #3b82f6;">Blue</option>
+                            <option value="#ef4444" style="color: #ef4444;">Red</option>
+                            <option value="#10b981" style="color: #10b981;">Green</option>
+                            <option value="#f59e0b" style="color: #f59e0b;">Yellow</option>
+                            <option value="#8b5cf6" style="color: #8b5cf6;">Purple</option>
+                            <option value="#ec4899" style="color: #ec4899;">Pink</option>
+                            <option value="#6366f1" style="color: #6366f1;">Indigo</option>
+                            <option value="#14b8a6" style="color: #14b8a6;">Teal</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button id="add-category" class="add-button">
+                    <i class="fas fa-plus"></i> Add Budget Category
+                </button>
+                
+                <div class="categories-list" id="categories-list">
+                    <div class="empty-state">
+                        <i class="fas fa-clipboard-list" style="font-size: 3rem; margin-bottom: 15px; color: #475569;"></i>
+                        <h3>No budget categories yet</h3>
+                        <p>Add your first budget category to get started</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div class="tab-content" id="expenses-tab">
+            <section class="budget-section">
+                <h2 class="section-title"><i class="fas fa-receipt"></i> Expense Tracking</h2>
+                
+                <div class="form-grid">
+                    <div class="input-group">
+                        <label class="input-label"><i class="fas fa-calendar"></i> Date</label>
+                        <input type="date" id="expense-date" class="budget-input" value="2025-01-15">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label class="input-label"><i class="fas fa-tag"></i> Category</label>
+                        <select id="expense-category" class="budget-select">
+                            <option value="">Select a category</option>
+                        </select>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label class="input-label"><i class="fas fa-dollar-sign"></i> Amount</label>
+                        <input type="number" id="expense-amount" class="budget-input" placeholder="0.00" min="0" step="0.01">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label class="input-label"><i class="fas fa-sticky-note"></i> Description</label>
+                        <input type="text" id="expense-description" class="budget-input" placeholder="What was this expense for?">
+                    </div>
+                </div>
+                
+                <button id="add-expense" class="add-button">
+                    <i class="fas fa-plus"></i> Add Expense
+                </button>
+                
+                <div class="expense-table-container">
+                    <table class="expense-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Category</th>
+                                <th>Description</th>
+                                <th>Amount</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="expenses-table-body">
+                            <tr>
+                                <td colspan="5" style="text-align: center; padding: 40px; color: #94a3b8;">
+                                    <i class="fas fa-receipt" style="font-size: 2rem; margin-bottom: 10px; display: block;"></i>
+                                    No expenses recorded yet
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+
+        <div class="tab-content" id="reports-tab">
+            <section class="report-section">
+                <h2 class="section-title"><i class="fas fa-chart-bar"></i> Financial Reports</h2>
+                
+                <div class="report-actions">
+                    <button class="report-btn" data-report="monthly-summary">
+                        <i class="fas fa-calendar-alt"></i> Monthly Summary
+                    </button>
+                    <button class="report-btn" data-report="category-breakdown">
+                        <i class="fas fa-chart-pie"></i> Category Breakdown
+                    </button>
+                    <button class="report-btn" data-report="expense-trends">
+                        <i class="fas fa-chart-line"></i> Expense Trends
+                    </button>
+                    <button class="report-btn" data-report="income-vs-expense">
+                        <i class="fas fa-balance-scale"></i> Income vs Expense
+                    </button>
+                    <button class="report-btn" data-report="savings-report">
+                        <i class="fas fa-piggy-bank"></i> Savings Report
+                    </button>
+                </div>
+                
+                <div class="charts-section">
+                    <div class="chart-container">
+                        <h3 class="section-title"><i class="fas fa-chart-pie"></i> Expense Distribution</h3>
+                        <div class="chart-wrapper">
+                            <canvas id="expense-chart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <h3 class="section-title"><i class="fas fa-chart-line"></i> Monthly Trends</h3>
+                        <div class="chart-wrapper">
+                            <canvas id="trend-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="report-content" id="report-content">
+                    Select a report type to generate detailed financial analysis.
+                </div>
+            </section>
+        </div>
+
+        <div class="tab-content" id="forecast-tab">
+            <section class="forecast-section">
+                <h2 class="section-title"><i class="fas fa-crystal-ball"></i> Financial Forecasting</h2>
+                
+                <div class="forecast-controls">
+                    <div class="input-group">
+                        <label class="input-label"><i class="fas fa-calendar"></i> Forecast Period</label>
+                        <select id="forecast-period" class="budget-select">
+                            <option value="3">3 Months</option>
+                            <option value="6" selected>6 Months</option>
+                            <option value="12">12 Months</option>
+                        </select>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label class="input-label"><i class="fas fa-chart-line"></i> Forecasting Method</label>
+                        <select id="forecast-method" class="budget-select">
+                            <option value="linear">Linear Regression</option>
+                            <option value="moving-average">Moving Average</option>
+                            <option value="exponential">Exponential Smoothing</option>
+                        </select>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label class="input-label"><i class="fas fa-filter"></i> Category Filter</label>
+                        <select id="forecast-category" class="budget-select">
+                            <option value="all">All Categories</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button id="generate-forecast" class="add-button">
+                    <i class="fas fa-calculator"></i> Generate Forecast
+                </button>
+                
+                <div class="chart-container" style="margin-top: 25px;">
+                    <h3 class="section-title"><i class="fas fa-project-diagram"></i> Forecast Results</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="forecast-chart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="report-content" id="forecast-results" style="margin-top: 25px;">
+                    Run a forecast to see predicted financial trends and recommendations.
+                </div>
+            </section>
+        </div>
+
+        <div class="tab-content" id="goals-tab">
+            <section class="budget-section">
+                <h2 class="section-title"><i class="fas fa-bullseye"></i> Financial Goals</h2>
+                
+                <div class="form-grid">
+                    <div class="input-group">
+                        <label class="input-label"><i class="fas fa-crosshairs"></i> Goal Name</label>
+                        <input type="text" id="goal-name" class="budget-input" placeholder="e.g., Emergency Fund, Vacation, Down Payment">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label class="input-label"><i class="fas fa-dollar-sign"></i> Target Amount</label>
+                        <input type="number" id="goal-amount" class="budget-input" placeholder="0.00" min="0" step="0.01">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label class="input-label"><i class="fas fa-calendar-alt"></i> Target Date</label>
+                        <input type="date" id="goal-date" class="budget-input" value="2025-12-31">
+                    </div>
+                </div>
+                
+                <button id="add-goal" class="add-button">
+                    <i class="fas fa-plus"></i> Add Financial Goal
+                </button>
+                
+                <div id="goals-list" style="margin-top: 25px;">
+                    <div class="empty-state">
+                        <i class="fas fa-bullseye" style="font-size: 3rem; margin-bottom: 15px; color: #475569;"></i>
+                        <h3>No financial goals yet</h3>
+                        <p>Set your first financial goal to start tracking progress</p>
+                    </div>
+                </div>
+                
+                <div class="financial-tip">
+                    <p><strong>Financial Tip:</strong> Set SMART goals (Specific, Measurable, Achievable, Relevant, Time-bound) for better success. Start with an emergency fund covering 3-6 months of expenses.</p>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const tabs = document.querySelectorAll('.tab');
+        const tabContents = document.querySelectorAll('.tab-content');
+        const addCategoryButton = document.getElementById('add-category');
+        const addExpenseButton = document.getElementById('add-expense');
+        const addGoalButton = document.getElementById('add-goal');
+        const generateForecastButton = document.getElementById('generate-forecast');
+        const categoryNameInput = document.getElementById('category-name');
+        const categoryBudgetInput = document.getElementById('category-budget');
+        const categoryColorSelect = document.getElementById('category-color');
+        const expenseDateInput = document.getElementById('expense-date');
+        const expenseCategorySelect = document.getElementById('expense-category');
+        const expenseAmountInput = document.getElementById('expense-amount');
+        const expenseDescriptionInput = document.getElementById('expense-description');
+        const categoriesList = document.getElementById('categories-list');
+        const expensesTableBody = document.getElementById('expenses-table-body');
+        const goalsList = document.getElementById('goals-list');
+        const reportButtons = document.querySelectorAll('.report-btn');
+        const reportContent = document.getElementById('report-content');
+        
+        // Summary elements
+        const totalIncomeElement = document.getElementById('total-income');
+        const totalExpenseElement = document.getElementById('total-expense');
+        const totalSavingsElement = document.getElementById('total-savings');
+        const remainingBudgetElement = document.getElementById('remaining-budget');
+        
+        // Chart instances
+        let expenseChart = null;
+        let trendChart = null;
+        let forecastChart = null;
+        
+        // Data storage
+        let budgetData = {
+            categories: [],
+            expenses: [],
+            goals: [],
+            monthlyIncome: 0
+        };
+        
+        // Load data from localStorage
+        function loadData() {
+            const savedData = localStorage.getItem('budgetPlannerData');
+            if (savedData) {
+                budgetData = JSON.parse(savedData);
+                updateUI();
+            } else {
+                // Initialize with sample data
+                initializeSampleData();
+            }
+        }
+        
+        // Save data to localStorage
+        function saveData() {
+            localStorage.setItem('budgetPlannerData', JSON.stringify(budgetData));
+            updateUI();
+        }
+        
+        // Initialize with sample data
+        function initializeSampleData() {
+            budgetData = {
+                categories: [
+                    { id: 1, name: 'Housing', budget: 1200, color: '#3b82f6', spent: 1150 },
+                    { id: 2, name: 'Groceries', budget: 400, color: '#10b981', spent: 320 },
+                    { id: 3, name: 'Transportation', budget: 250, color: '#f59e0b', spent: 180 },
+                    { id: 4, name: 'Entertainment', budget: 150, color: '#8b5cf6', spent: 120 },
+                    { id: 5, name: 'Utilities', budget: 200, color: '#ec4899', spent: 195 },
+                    { id: 6, name: 'Healthcare', budget: 100, color: '#6366f1', spent: 45 }
+                ],
+                expenses: [
+                    { id: 1, date: '2025-01-05', categoryId: 1, description: 'Monthly rent', amount: 1150 },
+                    { id: 2, date: '2025-01-07', categoryId: 2, description: 'Grocery shopping', amount: 85 },
+                    { id: 3, date: '2025-01-10', categoryId: 3, description: 'Gasoline', amount: 60 },
+                    { id: 4, date: '2025-01-12', categoryId: 4, description: 'Movie tickets', amount: 45 },
+                    { id: 5, date: '2025-01-15', categoryId: 2, description: 'Weekly groceries', amount: 75 },
+                    { id: 6, date: '2025-01-18', categoryId: 5, description: 'Electricity bill', amount: 95 },
+                    { id: 7, date: '2025-01-20', categoryId: 3, description: 'Public transport', amount: 40 },
+                    { id: 8, date: '2025-01-22', categoryId: 6, description: 'Pharmacy', amount: 25 }
+                ],
+                goals: [
+                    { id: 1, name: 'Emergency Fund', targetAmount: 5000, savedAmount: 2500, targetDate: '2025-06-30' },
+                    { id: 2, name: 'Vacation Fund', targetAmount: 2000, savedAmount: 800, targetDate: '2025-08-15' },
+                    { id: 3, name: 'New Laptop', targetAmount: 1200, savedAmount: 400, targetDate: '2025-04-30' }
+                ],
+                monthlyIncome: 3500
+            };
+            
+            saveData();
+        }
+        
+        // Update all UI elements
+        function updateUI() {
+            updateCategorySelect();
+            updateCategoriesList();
+            updateExpensesTable();
+            updateGoalsList();
+            updateSummary();
+            updateCharts();
+            updateReportButtons();
+        }
+        
+        // Update category dropdown
+        function updateCategorySelect() {
+            expenseCategorySelect.innerHTML = '<option value="">Select a category</option>';
+            
+            budgetData.categories.forEach(category => {
+                const option = document.createElement('option');
+                option.value = category.id;
+                option.textContent = category.name;
+                expenseCategorySelect.appendChild(option);
+            });
+        }
+        
+        // Update categories list
+        function updateCategoriesList() {
+            if (budgetData.categories.length === 0) {
+                categoriesList.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-clipboard-list" style="font-size: 3rem; margin-bottom: 15px; color: #475569;"></i>
+                        <h3>No budget categories yet</h3>
+                        <p>Add your first budget category to get started</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            categoriesList.innerHTML = '';
+            
+            budgetData.categories.forEach(category => {
+                // Calculate spent amount for this category
+                const spent = budgetData.expenses
+                    .filter(expense => expense.categoryId === category.id)
+                    .reduce((sum, expense) => sum + expense.amount, 0);
+                
+                const percentage = Math.min((spent / category.budget) * 100, 100);
+                const remaining = category.budget - spent;
+                
+                const categoryCard = document.createElement('div');
+                categoryCard.className = 'category-card';
+                categoryCard.innerHTML = `
+                    <div class="category-info">
+                        <div class="category-color" style="background-color: ${category.color};"></div>
+                        <div class="category-details">
+                            <div class="category-name">${category.name}</div>
+                            <div class="category-amount">$${spent.toFixed(2)} / $${category.budget.toFixed(2)}</div>
+                            <div class="category-progress">
+                                <div class="category-progress-fill" style="width: ${percentage}%; background-color: ${category.color};"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="text-align: right;">
+                        <div style="font-weight: 600; color: ${remaining >= 0 ? '#34d399' : '#ef4444'}">
+                            $${remaining.toFixed(2)}
+                        </div>
+                        <div style="font-size: 0.9rem; color: #94a3b8;">Remaining</div>
+                    </div>
+                `;
+                
+                categoriesList.appendChild(categoryCard);
+            });
+        }
+        
+        // Update expenses table
+        function updateExpensesTable() {
+            if (budgetData.expenses.length === 0) {
+                expensesTableBody.innerHTML = `
+                    <tr>
+                        <td colspan="5" style="text-align: center; padding: 40px; color: #94a3b8;">
+                            <i class="fas fa-receipt" style="font-size: 2rem; margin-bottom: 10px; display: block;"></i>
+                            No expenses recorded yet
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            expensesTableBody.innerHTML = '';
+            
+            // Sort expenses by date (newest first)
+            const sortedExpenses = [...budgetData.expenses].sort((a, b) => 
+                new Date(b.date) - new Date(a.date)
+            );
+            
+            sortedExpenses.forEach(expense => {
+                const category = budgetData.categories.find(c => c.id === expense.categoryId);
+                const categoryName = category ? category.name : 'Unknown';
+                const categoryColor = category ? category.color : '#94a3b8';
+                
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${formatDate(expense.date)}</td>
+                    <td><span class="category-color" style="background-color: ${categoryColor}; margin-right: 8px;"></span>${categoryName}</td>
+                    <td>${expense.description}</td>
+                    <td style="color: #f87171; font-weight: 600;">$${expense.amount.toFixed(2)}</td>
+                    <td>
+                        <div class="expense-actions">
+                            <button class="action-btn edit-btn" data-id="${expense.id}">Edit</button>
+                            <button class="action-btn delete-btn" data-id="${expense.id}">Delete</button>
+                        </div>
+                    </td>
+                `;
+                
+                expensesTableBody.appendChild(row);
+            });
+            
+            // Add event listeners for edit/delete buttons
+            document.querySelectorAll('.edit-btn').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const id = parseInt(e.target.dataset.id);
+                    editExpense(id);
+                });
+            });
+            
+            document.querySelectorAll('.delete-btn').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const id = parseInt(e.target.dataset.id);
+                    deleteExpense(id);
+                });
+            });
+        }
+        
+        // Update goals list
+        function updateGoalsList() {
+            if (budgetData.goals.length === 0) {
+                goalsList.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-bullseye" style="font-size: 3rem; margin-bottom: 15px; color: #475569;"></i>
+                        <h3>No financial goals yet</h3>
+                        <p>Set your first financial goal to start tracking progress</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            goalsList.innerHTML = '';
+            
+            budgetData.goals.forEach(goal => {
+                const percentage = Math.min((goal.savedAmount / goal.targetAmount) * 100, 100);
+                const remaining = goal.targetAmount - goal.savedAmount;
+                const daysRemaining = Math.ceil((new Date(goal.targetDate) - new Date()) / (1000 * 60 * 60 * 24));
+                
+                const goalCard = document.createElement('div');
+                goalCard.className = 'goal-card';
+                goalCard.innerHTML = `
+                    <div class="goal-header">
+                        <div class="goal-title">${goal.name}</div>
+                        <div class="goal-amount">$${goal.savedAmount.toFixed(2)} / $${goal.targetAmount.toFixed(2)}</div>
+                    </div>
+                    <div class="goal-progress">
+                        <div class="goal-progress-fill" style="width: ${percentage}%;"></div>
+                    </div>
+                    <div class="goal-details">
+                        <div>${percentage.toFixed(1)}% Complete</div>
+                        <div>${daysRemaining > 0 ? `${daysRemaining} days remaining` : 'Target date passed'}</div>
+                    </div>
+                `;
+                
+                goalsList.appendChild(goalCard);
+            });
+        }
+        
+        // Update summary cards
+        function updateSummary() {
+            // Calculate total expenses
+            const totalExpenses = budgetData.expenses.reduce((sum, expense) => sum + expense.amount, 0);
+            
+            // Calculate total budget
+            const totalBudget = budgetData.categories.reduce((sum, category) => sum + category.budget, 0);
+            
+            // Calculate savings
+            const savings = budgetData.monthlyIncome - totalExpenses;
+            
+            // Update elements
+            totalIncomeElement.textContent = `$${budgetData.monthlyIncome.toFixed(2)}`;
+            totalExpenseElement.textContent = `$${totalExpenses.toFixed(2)}`;
+            totalSavingsElement.textContent = `$${savings.toFixed(2)}`;
+            remainingBudgetElement.textContent = `$${(totalBudget - totalExpenses).toFixed(2)}`;
+        }
+        
+        // Update charts
+        function updateCharts() {
+            updateExpenseChart();
+            updateTrendChart();
+        }
+        
+        // Update expense chart
+        function updateExpenseChart() {
+            const ctx = document.getElementById('expense-chart').getContext('2d');
+            
+            // Destroy existing chart if it exists
+            if (expenseChart) {
+                expenseChart.destroy();
+            }
+            
+            // Prepare data for chart
+            const categoryData = budgetData.categories.map(category => {
+                const spent = budgetData.expenses
+                    .filter(expense => expense.categoryId === category.id)
+                    .reduce((sum, expense) => sum + expense.amount, 0);
+                return {
+                    name: category.name,
+                    spent: spent,
+                    budget: category.budget,
+                    color: category.color
+                };
+            }).filter(item => item.spent > 0);
+            
+            expenseChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: categoryData.map(item => item.name),
+                    datasets: [{
+                        data: categoryData.map(item => item.spent),
+                        backgroundColor: categoryData.map(item => item.color),
+                        borderColor: '#1e293b',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'right',
+                            labels: {
+                                color: '#cbd5e1',
+                                font: {
+                                    size: 12
+                                }
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(30, 41, 59, 0.9)',
+                            titleColor: '#f8fafc',
+                            bodyColor: '#cbd5e1',
+                            borderColor: '#475569',
+                            borderWidth: 1,
+                            callbacks: {
+                                label: function(context) {
+                                    const label = context.label || '';
+                                    const value = context.raw || 0;
+                                    const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                    const percentage = Math.round((value / total) * 100);
+                                    return `${label}: $${value.toFixed(2)} (${percentage}%)`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        // Update trend chart
+        function updateTrendChart() {
+            const ctx = document.getElementById('trend-chart').getContext('2d');
+            
+            // Destroy existing chart if it exists
+            if (trendChart) {
+                trendChart.destroy();
+            }
+            
+            // Group expenses by month
+            const monthlyExpenses = {};
+            budgetData.expenses.forEach(expense => {
+                const date = new Date(expense.date);
+                const monthYear = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
+                
+                if (!monthlyExpenses[monthYear]) {
+                    monthlyExpenses[monthYear] = 0;
+                }
+                monthlyExpenses[monthYear] += expense.amount;
+            });
+            
+            // Convert to arrays for chart
+            const months = Object.keys(monthlyExpenses).sort();
+            const expenses = months.map(month => monthlyExpenses[month]);
+            
+            trendChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: months.map(month => {
+                        const [year, monthNum] = month.split('-');
+                        return new Date(year, monthNum - 1).toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+                    }),
+                    datasets: [{
+                        label: 'Monthly Expenses',
+                        data: expenses,
+                        borderColor: '#60a5fa',
+                        backgroundColor: 'rgba(96, 165, 250, 0.1)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: '#cbd5e1',
+                                font: {
+                                    size: 12
+                                }
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(30, 41, 59, 0.9)',
+                            titleColor: '#f8fafc',
+                            bodyColor: '#cbd5e1',
+                            borderColor: '#475569',
+                            borderWidth: 1
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: {
+                                color: 'rgba(71, 85, 105, 0.3)'
+                            },
+                            ticks: {
+                                color: '#94a3b8'
+                            }
+                        },
+                        y: {
+                            grid: {
+                                color: 'rgba(71, 85, 105, 0.3)'
+                            },
+                            ticks: {
+                                color: '#94a3b8',
+                                callback: function(value) {
+                                    return '$' + value.toFixed(0);
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        // Update forecast chart
+        function updateForecastChart(forecastData) {
+            const ctx = document.getElementById('forecast-chart').getContext('2d');
+            
+            // Destroy existing chart if it exists
+            if (forecastChart) {
+                forecastChart.destroy();
+            }
+            
+            forecastChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: forecastData.labels,
+                    datasets: [
+                        {
+                            label: 'Historical Data',
+                            data: forecastData.historical,
+                            borderColor: '#60a5fa',
+                            backgroundColor: 'rgba(96, 165, 250, 0.1)',
+                            borderWidth: 3,
+                            fill: false,
+                            tension: 0.2
+                        },
+                        {
+                            label: 'Forecast',
+                            data: forecastData.forecast,
+                            borderColor: '#f59e0b',
+                            backgroundColor: 'rgba(245, 158, 11, 0.1)',
+                            borderWidth: 3,
+                            borderDash: [5, 5],
+                            fill: false,
+                            tension: 0.2
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: '#cbd5e1',
+                                font: {
+                                    size: 12
+                                }
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(30, 41, 59, 0.9)',
+                            titleColor: '#f8fafc',
+                            bodyColor: '#cbd5e1',
+                            borderColor: '#475569',
+                            borderWidth: 1,
+                            callbacks: {
+                                label: function(context) {
+                                    return `${context.dataset.label}: $${context.raw.toFixed(2)}`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: {
+                                color: 'rgba(71, 85, 105, 0.3)'
+                            },
+                            ticks: {
+                                color: '#94a3b8'
+                            }
+                        },
+                        y: {
+                            grid: {
+                                color: 'rgba(71, 85, 105, 0.3)'
+                            },
+                            ticks: {
+                                color: '#94a3b8',
+                                callback: function(value) {
+                                    return '$' + value.toFixed(0);
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        // Update report buttons
+        function updateReportButtons() {
+            // Add forecast category options
+            const forecastCategorySelect = document.getElementById('forecast-category');
+            forecastCategorySelect.innerHTML = '<option value="all">All Categories</option>';
+            
+            budgetData.categories.forEach(category => {
+                const option = document.createElement('option');
+                option.value = category.id;
+                option.textContent = category.name;
+                forecastCategorySelect.appendChild(option);
+            });
+        }
+        
+        // Generate forecast
+        function generateForecast() {
+            const period = parseInt(document.getElementById('forecast-period').value);
+            const method = document.getElementById('forecast-method').value;
+            const categoryId = document.getElementById('forecast-category').value;
+            
+            // Get historical data
+            let historicalData = [];
+            
+            if (categoryId === 'all') {
+                // Group all expenses by month
+                const monthlyExpenses = {};
+                budgetData.expenses.forEach(expense => {
+                    const date = new Date(expense.date);
+                    const monthYear = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
+                    
+                    if (!monthlyExpenses[monthYear]) {
+                        monthlyExpenses[monthYear] = 0;
+                    }
+                    monthlyExpenses[monthYear] += expense.amount;
+                });
+                
+                // Convert to array and sort
+                historicalData = Object.entries(monthlyExpenses)
+                    .map(([month, amount]) => ({ month, amount }))
+                    .sort((a, b) => a.month.localeCompare(b.month))
+                    .map(item => item.amount);
+            } else {
+                // Group expenses for specific category by month
+                const categoryExpenses = budgetData.expenses.filter(expense => expense.categoryId.toString() === categoryId);
+                const monthlyExpenses = {};
+                
+                categoryExpenses.forEach(expense => {
+                    const date = new Date(expense.date);
+                    const monthYear = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
+                    
+                    if (!monthlyExpenses[monthYear]) {
+                        monthlyExpenses[monthYear] = 0;
+                    }
+                    monthlyExpenses[monthYear] += expense.amount;
+                });
+                
+                // Convert to array and sort
+                historicalData = Object.entries(monthlyExpenses)
+                    .map(([month, amount]) => ({ month, amount }))
+                    .sort((a, b) => a.month.localeCompare(b.month))
+                    .map(item => item.amount);
+            }
+            
+            if (historicalData.length < 2) {
+                document.getElementById('forecast-results').innerHTML = `
+                    <div style="color: #f87171; text-align: center; padding: 20px;">
+                        <i class="fas fa-exclamation-triangle" style="font-size: 2rem; margin-bottom: 10px;"></i>
+                        <h3>Insufficient Data</h3>
+                        <p>Need at least 2 months of data to generate a forecast.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Generate forecast based on method
+            let forecastData = [];
+            
+            if (method === 'linear') {
+                // Simple linear regression
+                forecastData = linearRegressionForecast(historicalData, period);
+            } else if (method === 'moving-average') {
+                // Moving average
+                forecastData = movingAverageForecast(historicalData, period);
+            } else {
+                // Exponential smoothing
+                forecastData = exponentialSmoothingForecast(historicalData, period);
+            }
+            
+            // Create labels
+            const labels = [];
+            const today = new Date();
+            
+            // Historical labels
+            for (let i = historicalData.length; i > 0; i--) {
+                const date = new Date(today);
+                date.setMonth(today.getMonth() - i + 1);
+                labels.push(date.toLocaleDateString('en-US', { month: 'short', year: 'numeric' }));
+            }
+            
+            // Forecast labels
+            for (let i = 1; i <= period; i++) {
+                const date = new Date(today);
+                date.setMonth(today.getMonth() + i);
+                labels.push(date.toLocaleDateString('en-US', { month: 'short', year: 'numeric' }));
+            }
+            
+            // Prepare data for chart
+            const chartData = {
+                labels: labels,
+                historical: [...historicalData, ...Array(period).fill(null)],
+                forecast: [...Array(historicalData.length).fill(null), ...forecastData]
+            };
+            
+            // Update chart
+            updateForecastChart(chartData);
+            
+            // Generate forecast report
+            const avgExpense = historicalData.reduce((sum, val) => sum + val, 0) / historicalData.length;
+            const forecastAvg = forecastData.reduce((sum, val) => sum + val, 0) / forecastData.length;
+            const changePercent = ((forecastAvg - avgExpense) / avgExpense * 100).toFixed(1);
+            
+            const categoryName = categoryId === 'all' ? 'All Categories' : 
+                budgetData.categories.find(c => c.id.toString() === categoryId)?.name || 'Selected Category';
+            
+            let recommendations = '';
+            if (forecastAvg > avgExpense * 1.1) {
+                recommendations = `⚠️ **Warning**: Expenses are forecasted to increase by ${changePercent}%. Consider reviewing your budget and looking for areas to cut back.`;
+            } else if (forecastAvg < avgExpense * 0.9) {
+                recommendations = `✅ **Good news**: Expenses are forecasted to decrease by ${Math.abs(changePercent)}%. This could be an opportunity to increase savings.`;
+            } else {
+                recommendations = `📊 **Stable forecast**: Expenses are expected to remain relatively stable. Continue monitoring your budget.`;
+            }
+            
+            document.getElementById('forecast-results').innerHTML = `
+                <h3 style="color: #60a5fa; margin-bottom: 15px;">Forecast Summary</h3>
+                <p><strong>Category:</strong> ${categoryName}</p>
+                <p><strong>Forecast Period:</strong> ${period} months</p>
+                <p><strong>Method:</strong> ${method.replace('-', ' ').toUpperCase()}</p>
+                <p><strong>Current Average:</strong> $${avgExpense.toFixed(2)} per month</p>
+                <p><strong>Forecast Average:</strong> $${forecastAvg.toFixed(2)} per month</p>
+                <p><strong>Change:</strong> ${changePercent}%</p>
+                
+                <h3 style="color: #60a5fa; margin: 20px 0 10px 0;">Recommendations</h3>
+                <p>${recommendations}</p>
+                
+                <h3 style="color: #60a5fa; margin: 20px 0 10px 0;">Monthly Forecast</h3>
+                <ul style="margin-left: 20px;">
+                    ${forecastData.map((amount, index) => `
+                        <li>Month ${index + 1}: $${amount.toFixed(2)}</li>
+                    `).join('')}
+                </ul>
+            `;
+        }
+        
+        // Linear regression forecast
+        function linearRegressionForecast(data, periods) {
+            const n = data.length;
+            let sumX = 0, sumY = 0, sumXY = 0, sumX2 = 0;
+            
+            for (let i = 0; i < n; i++) {
+                sumX += i;
+                sumY += data[i];
+                sumXY += i * data[i];
+                sumX2 += i * i;
+            }
+            
+            const slope = (n * sumXY - sumX * sumY) / (n * sumX2 - sumX * sumX);
+            const intercept = (sumY - slope * sumX) / n;
+            
+            const forecast = [];
+            for (let i = n; i < n + periods; i++) {
+                forecast.push(intercept + slope * i);
+            }
+            
+            return forecast;
+        }
+        
+        // Moving average forecast
+        function movingAverageForecast(data, periods) {
+            const windowSize = Math.min(3, data.length);
+            const forecast = [];
+            
+            for (let i = 0; i < periods; i++) {
+                const lastValues = data.slice(-windowSize);
+                const average = lastValues.reduce((sum, val) => sum + val, 0) / windowSize;
+                forecast.push(average);
+                data.push(average); // Add to data for next iteration
+            }
+            
+            return forecast;
+        }
+        
+        // Exponential smoothing forecast
+        function exponentialSmoothingForecast(data, periods) {
+            const alpha = 0.3; // Smoothing factor
+            let forecast = [];
+            let lastForecast = data[0];
+            
+            for (let i = 1; i < data.length; i++) {
+                lastForecast = alpha * data[i] + (1 - alpha) * lastForecast;
+            }
+            
+            for (let i = 0; i < periods; i++) {
+                forecast.push(lastForecast);
+            }
+            
+            return forecast;
+        }
+        
+        // Generate report
+        function generateReport(reportType) {
+            let report = '';
+            const today = new Date();
+            const currentMonth = today.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+            
+            // Calculate totals
+            const totalExpenses = budgetData.expenses.reduce((sum, expense) => sum + expense.amount, 0);
+            const totalBudget = budgetData.categories.reduce((sum, category) => sum + category.budget, 0);
+            const savings = budgetData.monthlyIncome - totalExpenses;
+            const savingsRate = ((savings / budgetData.monthlyIncome) * 100).toFixed(1);
+            
+            switch(reportType) {
+                case 'monthly-summary':
+                    report = `
+=== MONTHLY FINANCIAL SUMMARY ===
+Report Date: ${today.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
+Period: ${currentMonth}
+
+INCOME
+------ 
+Monthly Income: $${budgetData.monthlyIncome.toFixed(2)}
+
+EXPENSES
+--------
+Total Expenses: $${totalExpenses.toFixed(2)}
+Total Budget: $${totalBudget.toFixed(2)}
+Budget Utilization: ${((totalExpenses / totalBudget) * 100).toFixed(1)}%
+
+SAVINGS
+-------
+Monthly Savings: $${savings.toFixed(2)}
+Savings Rate: ${savingsRate}%
+
+CATEGORY BREAKDOWN
+------------------`;
+                    
+                    budgetData.categories.forEach(category => {
+                        const spent = budgetData.expenses
+                            .filter(expense => expense.categoryId === category.id)
+                            .reduce((sum, expense) => sum + expense.amount, 0);
+                        const percentage = category.budget > 0 ? (spent / category.budget * 100).toFixed(1) : '0.0';
+                        report += `\n${category.name}: $${spent.toFixed(2)} / $${category.budget.toFixed(2)} (${percentage}%)`;
+                    });
+                    break;
+                    
+                case 'category-breakdown':
+                    report = `
+=== CATEGORY BREAKDOWN REPORT ===
+Generated: ${today.toLocaleDateString('en-US')}
+
+TOP SPENDING CATEGORIES
+-----------------------`;
+                    
+                    // Calculate category spending
+                    const categorySpending = budgetData.categories.map(category => {
+                        const spent = budgetData.expenses
+                            .filter(expense => expense.categoryId === category.id)
+                            .reduce((sum, expense) => sum + expense.amount, 0);
+                        return {
+                            name: category.name,
+                            spent: spent,
+                            budget: category.budget,
+                            percentage: totalExpenses > 0 ? (spent / totalExpenses * 100).toFixed(1) : '0.0'
+                        };
+                    }).filter(item => item.spent > 0)
+                      .sort((a, b) => b.spent - a.spent);
+                    
+                    categorySpending.forEach((item, index) => {
+                        report += `\n${index + 1}. ${item.name}: $${item.spent.toFixed(2)} (${item.percentage}% of total)`;
+                        if (item.budget > 0) {
+                            const budgetPercentage = (item.spent / item.budget * 100).toFixed(1);
+                            report += ` | Budget: $${item.budget.toFixed(2)} (${budgetPercentage}% used)`;
+                        }
+                    });
+                    
+                    // Add analysis
+                    const topCategory = categorySpending[0];
+                    if (topCategory) {
+                        report += `\n\nANALYSIS
+---------
+Highest spending category: ${topCategory.name} ($${topCategory.spent.toFixed(2)})
+This represents ${topCategory.percentage}% of your total expenses.`;
+                        
+                        if (parseFloat(topCategory.percentage) > 30) {
+                            report += `\n⚠️  This category consumes a large portion of your budget. Consider reviewing expenses in this area.`;
+                        }
+                    }
+                    break;
+                    
+                case 'expense-trends':
+                    report = `
+=== EXPENSE TRENDS REPORT ===
+Generated: ${today.toLocaleDateString('en-US')}
+
+MONTHLY TREND ANALYSIS
+----------------------`;
+                    
+                    // Group expenses by month
+                    const monthlyExpenses = {};
+                    budgetData.expenses.forEach(expense => {
+                        const date = new Date(expense.date);
+                        const monthYear = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
+                        
+                        if (!monthlyExpenses[monthYear]) {
+                            monthlyExpenses[monthYear] = 0;
+                        }
+                        monthlyExpenses[monthYear] += expense.amount;
+                    });
+                    
+                    // Convert to array and sort
+                    const monthlyData = Object.entries(monthlyExpenses)
+                        .map(([month, amount]) => ({ month, amount }))
+                        .sort((a, b) => a.month.localeCompare(b.month));
+                    
+                    monthlyData.forEach(item => {
+                        const [year, month] = item.month.split('-');
+                        const monthName = new Date(year, month - 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+                        report += `\n${monthName}: $${item.amount.toFixed(2)}`;
+                    });
+                    
+                    // Calculate trend
+                    if (monthlyData.length >= 2) {
+                        const firstMonth = monthlyData[0].amount;
+                        const lastMonth = monthlyData[monthlyData.length - 1].amount;
+                        const change = lastMonth - firstMonth;
+                        const changePercent = firstMonth > 0 ? (change / firstMonth * 100).toFixed(1) : '0.0';
+                        
+                        report += `\n\nTREND ANALYSIS
+----------------
+First Month: $${firstMonth.toFixed(2)}
+Last Month: $${lastMonth.toFixed(2)}
+Change: ${change >= 0 ? '+' : ''}$${change.toFixed(2)} (${changePercent}%)`;
+                        
+                        if (change > 0) {
+                            report += `\n⚠️  Expenses are trending upward. Consider implementing cost-saving measures.`;
+                        } else if (change < 0) {
+                            report += `\n✅  Expenses are trending downward. Good job managing your budget!`;
+                        }
+                    }
+                    break;
+                    
+                case 'income-vs-expense':
+                    report = `
+=== INCOME VS EXPENSE REPORT ===
+Generated: ${today.toLocaleDateString('en-US')}
+
+FINANCIAL HEALTH ANALYSIS
+-------------------------
+Monthly Income: $${budgetData.monthlyIncome.toFixed(2)}
+Monthly Expenses: $${totalExpenses.toFixed(2)}
+Monthly Savings: $${savings.toFixed(2)}
+Savings Rate: ${savingsRate}%
+
+BUDGET ALLOCATION
+-----------------`;
+                    
+                    // Calculate budget allocation percentages
+                    budgetData.categories.forEach(category => {
+                        const percentage = (category.budget / budgetData.monthlyIncome * 100).toFixed(1);
+                        report += `\n${category.name}: $${category.budget.toFixed(2)} (${percentage}% of income)`;
+                    });
+                    
+                    // Add financial health assessment
+                    report += `\n\nFINANCIAL HEALTH ASSESSMENT
+----------------------------`;
+                    
+                    if (savingsRate >= 20) {
+                        report += `\n✅  EXCELLENT: You're saving ${savingsRate}% of your income, which is above the recommended 20%.`;
+                    } else if (savingsRate >= 10) {
+                        report += `\n⚠️  GOOD: You're saving ${savingsRate}% of your income. Consider increasing to 20% for optimal financial health.`;
+                    } else if (savingsRate >= 0) {
+                        report += `\n⚠️  NEEDS IMPROVEMENT: You're saving only ${savingsRate}% of your income. Try to reduce expenses or increase income.`;
+                    } else {
+                        report += `\n❌  CRITICAL: You're spending more than you earn. Immediate action is needed to balance your budget.`;
+                    }
+                    break;
+                    
+                case 'savings-report':
+                    report = `
+=== SAVINGS & GOALS REPORT ===
+Generated: ${today.toLocaleDateString('en-US')}
+
+SAVINGS PROGRESS
+----------------
+Monthly Income: $${budgetData.monthlyIncome.toFixed(2)}
+Monthly Expenses: $${totalExpenses.toFixed(2)}
+Monthly Savings: $${savings.toFixed(2)}
+Annual Savings Potential: $${(savings * 12).toFixed(2)}
+
+FINANCIAL GOALS
+---------------`;
+                    
+                    if (budgetData.goals.length === 0) {
+                        report += `\nNo financial goals set. Consider setting savings goals to stay motivated!`;
+                    } else {
+                        budgetData.goals.forEach(goal => {
+                            const percentage = (goal.savedAmount / goal.targetAmount * 100).toFixed(1);
+                            const remaining = goal.targetAmount - goal.savedAmount;
+                            const monthlyNeeded = remaining / Math.max(1, monthsBetween(new Date(), new Date(goal.targetDate)));
+                            
+                            report += `\n${goal.name}: $${goal.savedAmount.toFixed(2)} / $${goal.targetAmount.toFixed(2)} (${percentage}%)
+  Remaining: $${remaining.toFixed(2)}
+  Monthly needed: $${monthlyNeeded.toFixed(2)}`;
+                        });
+                    }
+                    
+                    // Savings recommendations
+                    report += `\n\nSAVINGS RECOMMENDATIONS
+-------------------------`;
+                    
+                    if (savingsRate >= 20) {
+                        report += `\n✅  You have a healthy savings rate. Consider investing your surplus savings for long-term growth.`;
+                    } else if (savingsRate >= 0) {
+                        report += `\n📊  To increase your savings rate, review your largest expense categories and look for areas to reduce spending.`;
+                    } else {
+                        report += `\n⚠️  You're spending more than you earn. Focus first on eliminating unnecessary expenses to balance your budget.`;
+                    }
+                    break;
+            }
+            
+            reportContent.textContent = report;
+        }
+        
+        // Helper functions
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        }
+        
+        function monthsBetween(date1, date2) {
+            return (date2.getFullYear() - date1.getFullYear()) * 12 + (date2.getMonth() - date1.getMonth());
+        }
+        
+        // Add category
+        function addCategory() {
+            const name = categoryNameInput.value.trim();
+            const budget = parseFloat(categoryBudgetInput.value);
+            const color = categoryColorSelect.value;
+            
+            if (!name || isNaN(budget) || budget <= 0) {
+                alert('Please enter a valid category name and budget amount');
+                categoryNameInput.focus();
+                return;
+            }
+            
+            const newCategory = {
+                id: Date.now(),
+                name: name,
+                budget: budget,
+                color: color,
+                spent: 0
+            };
+            
+            budgetData.categories.push(newCategory);
+            saveData();
+            
+            // Clear inputs
+            categoryNameInput.value = '';
+            categoryBudgetInput.value = '';
+            categoryNameInput.focus();
+        }
+        
+        // Add expense
+        function addExpense() {
+            const date = expenseDateInput.value;
+            const categoryId = parseInt(expenseCategorySelect.value);
+            const amount = parseFloat(expenseAmountInput.value);
+            const description = expenseDescriptionInput.value.trim();
+            
+            if (!date || isNaN(categoryId) || isNaN(amount) || amount <= 0 || !description) {
+                alert('Please fill in all expense fields with valid values');
+                expenseAmountInput.focus();
+                return;
+            }
+            
+            const newExpense = {
+                id: Date.now(),
+                date: date,
+                categoryId: categoryId,
+                description: description,
+                amount: amount
+            };
+            
+            budgetData.expenses.push(newExpense);
+            saveData();
+            
+            // Clear inputs
+            expenseDateInput.value = '2025-01-15';
+            expenseCategorySelect.value = '';
+            expenseAmountInput.value = '';
+            expenseDescriptionInput.value = '';
+            expenseAmountInput.focus();
+        }
+        
+        // Add goal
+        function addGoal() {
+            const name = document.getElementById('goal-name').value.trim();
+            const targetAmount = parseFloat(document.getElementById('goal-amount').value);
+            const targetDate = document.getElementById('goal-date').value;
+            
+            if (!name || isNaN(targetAmount) || targetAmount <= 0 || !targetDate) {
+                alert('Please fill in all goal fields with valid values');
+                document.getElementById('goal-name').focus();
+                return;
+            }
+            
+            const newGoal = {
+                id: Date.now(),
+                name: name,
+                targetAmount: targetAmount,
+                savedAmount: 0,
+                targetDate: targetDate
+            };
+            
+            budgetData.goals.push(newGoal);
+            saveData();
+            
+            // Clear inputs
+            document.getElementById('goal-name').value = '';
+            document.getElementById('goal-amount').value = '';
+            document.getElementById('goal-date').value = '2025-12-31';
+            document.getElementById('goal-name').focus();
+        }
+        
+        // Edit expense
+        function editExpense(id) {
+            const expense = budgetData.expenses.find(e => e.id === id);
+            if (!expense) return;
+            
+            // For now, we'll just delete and let user re-add
+            // In a full implementation, you would show a modal with the expense details
+            if (confirm(`Edit expense: ${expense.description} for $${expense.amount.toFixed(2)}?`)) {
+                // Set form values
+                expenseDateInput.value = expense.date;
+                expenseCategorySelect.value = expense.categoryId;
+                expenseAmountInput.value = expense.amount;
+                expenseDescriptionInput.value = expense.description;
+                
+                // Delete the expense
+                deleteExpense(id);
+                
+                // Switch to expenses tab
+                document.querySelector('.tab[data-tab="expenses"]').click();
+                expenseAmountInput.focus();
+            }
+        }
+        
+        // Delete expense
+        function deleteExpense(id) {
+            if (confirm('Are you sure you want to delete this expense?')) {
+                budgetData.expenses = budgetData.expenses.filter(e => e.id !== id);
+                saveData();
+            }
+        }
+        
+        // Handle tab switching
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const tabId = tab.getAttribute('data-tab');
+                
+                // Update active tab
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                
+                // Update active tab content
+                tabContents.forEach(content => {
+                    content.classList.remove('active');
+                    if (content.id === `${tabId}-tab`) {
+                        content.classList.add('active');
+                    }
+                });
+                
+                // Focus on appropriate input
+                setTimeout(() => {
+                    if (tabId === 'budget') {
+                        categoryNameInput.focus();
+                    } else if (tabId === 'expenses') {
+                        expenseAmountInput.focus();
+                    } else if (tabId === 'goals') {
+                        document.getElementById('goal-name').focus();
+                    }
+                }, 100);
+            });
+        });
+        
+        // Initialize
+        window.addEventListener('DOMContentLoaded', () => {
+            // Load data
+            loadData();
+            
+            // Focus on category name input
+            categoryNameInput.focus();
+            
+            // Set current date for expense input
+            const today = new Date();
+            const formattedDate = today.toISOString().split('T')[0];
+            expenseDateInput.value = formattedDate;
+            
+            // Set initial report
+            generateReport('monthly-summary');
+        });
+        
+        // Event listeners
+        addCategoryButton.addEventListener('click', addCategory);
+        addExpenseButton.addEventListener('click', addExpense);
+        addGoalButton.addEventListener('click', addGoal);
+        generateForecastButton.addEventListener('click', generateForecast);
+        
+        // Enter key support
+        categoryNameInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') addCategory();
+        });
+        
+        categoryBudgetInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') addCategory();
+        });
+        
+        expenseAmountInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') addExpense();
+        });
+        
+        expenseDescriptionInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') addExpense();
+        });
+        
+        // Report button events
+        reportButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const reportType = button.getAttribute('data-report');
+                generateReport(reportType);
+            });
+        });
+    </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Budget Planner",
+  "description": "Online budget planner tool to help manage income, track expenses, and plan monthly budgets effectively.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+  <!-- ================= HELP & INFORMATION SECTION ================= -->
+<section class="converter-section" style="margin-top:40px;border-radius:20px;">
+
+<h2 class="section-title">
+    <i class="fas fa-question-circle"></i> Help & Information
+</h2>
+
+<!-- ================= WHAT IS THIS TOOL ================= -->
+<div style="margin-bottom:30px;">
+    <h3 style="color:#4cc9f0;border-bottom:2px solid #415a77;padding-bottom:8px;">
+        <i class="fas fa-info-circle"></i> What Is This Tool?
+    </h3>
+    <div style="background:#1b263b;padding:20px;border-radius:10px;border:1px solid #415a77;">
+        <p style="color:#caf0f8;line-height:1.6;">
+           Our Budget Planner helps you track income, expenses, and savings in one place so you can manage your money smarter. It gives you a clear picture of where your money goes and helps you plan monthly or yearly budgets with ease. Perfect for personal finance, households, and beginners who want control over their spending.
+        </p>
+    </div>
+</div>
+
+<!-- ================= HOW IT WORKS ================= -->
+<div style="margin-bottom:30px;">
+    <h3 style="color:#4cc9f0;border-bottom:2px solid #415a77;padding-bottom:8px;">
+        <i class="fas fa-cogs"></i> How It Works
+    </h3>
+    <div style="background:#1b263b;padding:20px;border-radius:10px;border:1px solid #415a77;">
+        <ul style="color:#caf0f8;line-height:1.7;margin-left:20px;">
+            <li>Enter the amount of monthly budget</li>
+            <li>Select the category and its colour</li>
+           
+            <li>Budget will be stored automatically</li>
+        </ul>
+    </div>
+</div>
+
+<!-- ================= WHY USE IT ================= -->
+<div style="margin-bottom:30px;">
+    <h3 style="color:#4cc9f0;border-bottom:2px solid #415a77;padding-bottom:8px;">
+        <i class="fas fa-star"></i> Why Use This Tool?
+    </h3>
+    <div style="background:rgba(76,201,240,.05);padding:25px;border-radius:10px;border-left:4px solid #4cc9f0;">
+        <ul style="color:#caf0f8;line-height:1.7;margin-left:20px;">
+            <li>100% free and easy to use</li>
+            <li>Fast and accurate currency conversion</li>
+            <li>Works on desktop and mobile devices</li>
+            <li>No signup or login required</li>
+            <li>Useful for travel, business, and finance planning</li>
+        </ul>
+    </div>
+</div>
+
+<!-- ================= FAQ SECTION (ALL OPEN) ================= -->
+<div style="margin-bottom:30px;">
+    <h3 style="color:#4cc9f0;border-bottom:2px solid #415a77;padding-bottom:8px;">
+        <i class="fas fa-comments"></i> Frequently Asked Questions
+    </h3>
+
+    <div class="faq-container" style="background:#1b263b;border-radius:10px;overflow:hidden;">
+
+        <div class="faq-item active">
+            <button class="faq-question">
+               What is a Budget Planner?
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+                <p>A Budget Planner is a tool that helps you organize your income and expenses to better manage your finances.</p>
+            </div>
+        </div>
+
+        <div class="faq-item active">
+            <button class="faq-question">
+                Is this tool free to use?
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+                <p>Yes, the tool is completely free with no usage limits.</p>
+            </div>
+        </div>
+
+        <div class="faq-item active">
+            <button class="faq-question">
+               Can I use it for monthly budgeting?
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+                <p>Yes, you can easily plan and track your monthly income, expenses, and savings.</p>
+            </div>
+        </div>
+
+        <div class="faq-item active">
+            <button class="faq-question">
+                Does it work on mobile devices?
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+                <p>Yes, this tool is fully responsive and mobile-friendly.</p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- ================= TRY OTHER TOOLS ================= -->
+<div style="margin-bottom:40px;">
+    <h3 style="color:#4cc9f0;border-bottom:2px solid #415a77;padding-bottom:8px;">
+        <i class="fas fa-tools"></i> Try Our Other Tools
+    </h3>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;">
+
+        <div class="tool-card">
+            <i class="fas fa-calculator"></i>
+            <h4>Loan Calculator</h4>
+            <p>Perform advanced financial and loan calculations.</p>
+            <a href="https://numeratools.blogspot.com/p/loan-calculator-payment-amortization.html" style="display:inline-block;margin-top:10px;background:#4361ee;color:#fff;padding:10px 20px;border-radius:25px;text-decoration:none;font-weight:600;">
+                Open Tool
+            </a>
+        </div>
+
+        <div class="tool-card">
+            <i class="fas fa-chart-line"></i>
+            <h4>BMI Calculator</h4>
+            <p>Calculate you body mass index on the go.</p>
+            <a href="https://numeratools.blogspot.com/p/bmi-calculator_31.html" style="display:inline-block;margin-top:10px;background:#4361ee;color:#fff;padding:10px 20px;border-radius:25px;text-decoration:none;font-weight:600;">
+                Open Tool
+            </a>
+        </div>
+
+        <div class="tool-card">
+            <i class="fas fa-file-invoice-dollar"></i>
+            <h4>XML Generator</h4>
+            <p>Generate complete xml to avoid syntax errors.</p>
+            <a href="https://numeratools.blogspot.com/p/xml-generator_29.html" style="display:inline-block;margin-top:10px;background:#4361ee;color:#fff;padding:10px 20px;border-radius:25px;text-decoration:none;font-weight:600;">
+                Open Tool
+            </a>
+        </div>
+
+    </div>
+</div>
+
+</section>
+
+<!-- ================= CSS ================= -->
+<style>
+.faq-question{
+    width:100%;
+    background:none;
+    border:none;
+    padding:20px;
+    color:#caf0f8;
+    font-weight:600;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    cursor:pointer;
+}
+.faq-answer{
+    padding:10px 20px 20px;
+    color:#8d99ae;
+    line-height:1.6;
+}
+.tool-card{
+    background:#1b263b;
+    border:1px solid #415a77;
+    border-radius:10px;
+    padding:20px;
+    text-decoration:none;
+    color:#caf0f8;
+    transition:.3s;
+}
+.tool-card:hover{
+    transform:translateY(-5px);
+    border-color:#4cc9f0;
+}
+.tool-card i{
+    font-size:1.4rem;
+    color:#4cc9f0;
+    margin-bottom:10px;
+    display:block;
+}
+.tool-card a{
+    transition:.3s;
+}
+.tool-card a:hover{
+    background:#3a56d4;
+}
+</style>

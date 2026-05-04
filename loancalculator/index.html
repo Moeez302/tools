@@ -1,0 +1,1606 @@
+
+<head>
+     
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Free Loan Calculator tool to calculate EMI, interest, and repayment schedule online. Plan your loans accurately and easily." />
+    <title>Loan Calculator - Payment & Amortization Tool</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px 0;
+            border-bottom: 1px solid #1e4976;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            color: #4caf50;
+            display: inline-block;
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            color: #a5d6a7;
+            margin-bottom: 20px;
+        }
+
+        .tool-card {
+            background: #132f4c;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid #1e4976;
+        }
+
+        .tool-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .tool-title {
+            font-size: 1.8rem;
+            color: #4caf50;
+        }
+
+        .category {
+            background: #2e7d32;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .tool-description {
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            color: #e3f2fd;
+        }
+
+        .calculator-controls {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .control-group {
+            background: #0a1929;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #1e4976;
+        }
+
+        .control-group h3 {
+            color: #4caf50;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .input-row {
+            margin-bottom: 15px;
+        }
+
+        .input-row label {
+            display: block;
+            margin-bottom: 5px;
+            color: #a5d6a7;
+            font-weight: 500;
+        }
+
+        .input-with-icon {
+            position: relative;
+        }
+
+        .input-with-icon input {
+            width: 100%;
+            padding: 12px 15px 12px 40px;
+            background: #132f4c;
+            border: 1px solid #1e4976;
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .input-with-icon input:focus {
+            border-color: #4caf50;
+            box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.2);
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #a5d6a7;
+        }
+
+        .slider-container {
+            margin-top: 10px;
+        }
+
+        .slider-value {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+
+        .slider-value span {
+            font-size: 0.9rem;
+            color: #a5d6a7;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            height: 6px;
+            border-radius: 5px;
+            background: #1e4976;
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #4caf50;
+            cursor: pointer;
+        }
+
+        .loan-type-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .loan-type {
+            background: #0a1929;
+            border: 2px solid #1e4976;
+            border-radius: 8px;
+            padding: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .loan-type:hover {
+            background: #1e4976;
+        }
+
+        .loan-type.active {
+            background: #2e7d32;
+            border-color: #4caf50;
+        }
+
+        .loan-type-icon {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+            color: #a5d6a7;
+        }
+
+        .loan-type-name {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .controls {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+            margin-bottom: 30px;
+        }
+
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .calculate-btn {
+            background: #2e7d32;
+            color: white;
+        }
+
+        .calculate-btn:hover {
+            background: #1b5e20;
+            transform: translateY(-2px);
+        }
+
+        .clear-btn {
+            background: #2d2d30;
+            color: #f0f8ff;
+            border: 1px solid #3e3e42;
+        }
+
+        .clear-btn:hover {
+            background: #3e3e42;
+        }
+
+        .export-btn {
+            background: #1565c0;
+            color: white;
+        }
+
+        .export-btn:hover {
+            background: #0d47a1;
+        }
+
+        .results-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .summary-card {
+            background: #0a1929;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #1e4976;
+            text-align: center;
+        }
+
+        .summary-card.highlight {
+            background: #1e4976;
+            border-color: #4caf50;
+        }
+
+        .summary-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #4caf50;
+            margin: 10px 0;
+        }
+
+        .summary-label {
+            font-size: 0.9rem;
+            color: #a5d6a7;
+        }
+
+        .payment-breakdown {
+            background: #0a1929;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #1e4976;
+            margin-bottom: 25px;
+        }
+
+        .breakdown-chart {
+            display: flex;
+            height: 30px;
+            border-radius: 5px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+
+        .chart-segment {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+
+        .chart-legend {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .legend-color {
+            width: 15px;
+            height: 15px;
+            border-radius: 3px;
+        }
+
+        .legend-label {
+            font-size: 0.9rem;
+            color: #a5d6a7;
+        }
+
+        .amortization-section {
+            background: #0a1929;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #1e4976;
+            margin-top: 30px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .amortization-section h3 {
+            color: #4caf50;
+            margin-bottom: 15px;
+        }
+
+        .amortization-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        .amortization-table th {
+            background: #2e7d32;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            position: sticky;
+            top: 0;
+        }
+
+        .amortization-table td {
+            padding: 10px;
+            border-bottom: 1px solid #1e4976;
+        }
+
+        .amortization-table tr:hover {
+            background: rgba(76, 175, 80, 0.1);
+        }
+
+        .year-row {
+            background: rgba(30, 73, 118, 0.5);
+            font-weight: 600;
+        }
+
+        .refinance-section {
+            background: #0a1929;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #1e4976;
+            margin-top: 30px;
+        }
+
+        .refinance-section h3 {
+            color: #4caf50;
+            margin-bottom: 15px;
+        }
+
+        .comparison-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .comparison-card {
+            background: #132f4c;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #1e4976;
+        }
+
+        .comparison-card.best {
+            border-color: #4caf50;
+            background: rgba(76, 175, 80, 0.1);
+        }
+
+        .comparison-title {
+            font-size: 1.1rem;
+            color: #4caf50;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .how-to-use {
+            background: #132f4c;
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid #1e4976;
+        }
+
+        .how-to-use h2 {
+            color: #4caf50;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .step {
+            background: #0a1929;
+            padding: 20px;
+            border-radius: 10px;
+            border-top: 4px solid #2e7d32;
+        }
+
+        .step-number {
+            display: inline-block;
+            width: 35px;
+            height: 35px;
+            background: #2e7d32;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 35px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .step-title {
+            color: #a5d6a7;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .loan-types-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .loan-type-card {
+            background: #0a1929;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #1e4976;
+            text-align: center;
+        }
+
+        .loan-type-card i {
+            font-size: 2rem;
+            color: #4caf50;
+            margin-bottom: 15px;
+        }
+
+        .loan-type-card h4 {
+            color: #a5d6a7;
+            margin-bottom: 10px;
+        }
+
+        .example-code {
+            font-family: 'Courier New', monospace;
+            background: #0a1929;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 25px 0;
+            font-size: 0.95rem;
+            color: #ffffff;
+            overflow-x: auto;
+            border: 1px solid #1e4976;
+        }
+
+        .note {
+            background: #2d2d30;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin-top: 25px;
+            border-radius: 0 8px 8px 0;
+            color: #ffffff;
+        }
+
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #1e4976;
+            margin-bottom: 20px;
+        }
+
+        .tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .tab.active {
+            border-bottom: 3px solid #4caf50;
+            color: #4caf50;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @media (max-width: 992px) {
+            .calculator-controls {
+                grid-template-columns: 1fr;
+            }
+            
+            .results-section {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .tool-card, .how-to-use {
+                padding: 20px;
+            }
+            
+            .tool-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .loan-type-selector {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .controls {
+                flex-direction: column;
+            }
+            
+            button {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .amortization-table {
+                font-size: 0.85rem;
+            }
+            
+            .amortization-table th,
+            .amortization-table td {
+                padding: 8px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .tool-title {
+                font-size: 1.5rem;
+            }
+            
+            .loan-type-selector {
+                grid-template-columns: 1fr;
+            }
+            
+            .steps, .loan-types-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .summary-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-calculator"></i> Loan Calculator</h1>
+            <p class="tagline">Calculate loan payments, interest rates, amortization schedules, and refinancing options</p>
+        </header>
+
+        <main>
+            <div class="tool-card">
+                <div class="tool-header">
+                    <h2 class="tool-title">Loan Payment Calculator</h2>
+                    <span class="category">Finance</span>
+                </div>
+                
+                <p class="tool-description">
+                    This tool calculates loan payments, generates amortization schedules, and compares refinancing options. 
+                    Enter your loan details to see monthly payments, total interest, and payment breakdown.
+                </p>
+                
+                <div class="calculator-controls">
+                    <div class="control-group">
+                        <h3><i class="fas fa-sliders-h"></i> Loan Details</h3>
+                        
+                        <div class="input-row">
+                            <label for="loanAmount">Loan Amount</label>
+                            <div class="input-with-icon">
+                                <span class="input-icon">$</span>
+                                <input type="number" id="loanAmount" value="250000" min="1000" max="10000000" step="1000" autofocus>
+                            </div>
+                            <div class="slider-container">
+                                <div class="slider-value">
+                                    <span>$1,000</span>
+                                    <span>$10,000,000</span>
+                                </div>
+                                <input type="range" id="loanAmountSlider" min="1000" max="10000000" value="250000" step="1000">
+                            </div>
+                        </div>
+                        
+                        <div class="input-row">
+                            <label for="interestRate">Annual Interest Rate (%)</label>
+                            <div class="input-with-icon">
+                                <span class="input-icon">%</span>
+                                <input type="number" id="interestRate" value="4.5" min="0.1" max="30" step="0.1">
+                            </div>
+                            <div class="slider-container">
+                                <div class="slider-value">
+                                    <span>0.1%</span>
+                                    <span>30%</span>
+                                </div>
+                                <input type="range" id="interestRateSlider" min="0.1" max="30" value="4.5" step="0.1">
+                            </div>
+                        </div>
+                        
+                        <div class="input-row">
+                            <label for="loanTerm">Loan Term (Years)</label>
+                            <div class="input-with-icon">
+                                <span class="input-icon"><i class="far fa-calendar-alt"></i></span>
+                                <input type="number" id="loanTerm" value="30" min="1" max="40" step="1">
+                            </div>
+                            <div class="slider-container">
+                                <div class="slider-value">
+                                    <span>1 year</span>
+                                    <span>40 years</span>
+                                </div>
+                                <input type="range" id="loanTermSlider" min="1" max="40" value="30" step="1">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="control-group">
+                        <h3><i class="fas fa-cog"></i> Additional Parameters</h3>
+                        
+                        <div class="input-row">
+                            <label for="downPayment">Down Payment</label>
+                            <div class="input-with-icon">
+                                <span class="input-icon">$</span>
+                                <input type="number" id="downPayment" value="50000" min="0" max="1000000" step="1000">
+                            </div>
+                            <div class="slider-container">
+                                <div class="slider-value">
+                                    <span>$0</span>
+                                    <span id="downPaymentMax">$1,000,000</span>
+                                </div>
+                                <input type="range" id="downPaymentSlider" min="0" max="1000000" value="50000" step="1000">
+                            </div>
+                        </div>
+                        
+                        <div class="input-row">
+                            <label for="propertyTax">Annual Property Tax</label>
+                            <div class="input-with-icon">
+                                <span class="input-icon">$</span>
+                                <input type="number" id="propertyTax" value="3000" min="0" max="20000" step="100">
+                            </div>
+                        </div>
+                        
+                        <div class="input-row">
+                            <label for="insurance">Annual Insurance</label>
+                            <div class="input-with-icon">
+                                <span class="input-icon">$</span>
+                                <input type="number" id="insurance" value="1200" min="0" max="5000" step="100">
+                            </div>
+                        </div>
+                        
+                        <div class="input-row">
+                            <label for="loanType">Loan Type</label>
+                            <div class="loan-type-selector">
+                                <div class="loan-type active" data-type="fixed">
+                                    <div class="loan-type-icon"><i class="fas fa-chart-line"></i></div>
+                                    <div class="loan-type-name">Fixed Rate</div>
+                                </div>
+                                <div class="loan-type" data-type="arm">
+                                    <div class="loan-type-icon"><i class="fas fa-exchange-alt"></i></div>
+                                    <div class="loan-type-name">ARM</div>
+                                </div>
+                                <div class="loan-type" data-type="fha">
+                                    <div class="loan-type-icon"><i class="fas fa-home"></i></div>
+                                    <div class="loan-type-name">FHA</div>
+                                </div>
+                                <div class="loan-type" data-type="va">
+                                    <div class="loan-type-icon"><i class="fas fa-shield-alt"></i></div>
+                                    <div class="loan-type-name">VA</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="controls">
+                    <button class="calculate-btn" id="calculateBtn">
+                        <i class="fas fa-calculator"></i> Calculate Loan
+                    </button>
+                    <button class="clear-btn" id="clearBtn">
+                        <i class="fas fa-broom"></i> Reset All
+                    </button>
+                    <button class="export-btn" id="exportBtn">
+                        <i class="fas fa-file-export"></i> Export Results
+                    </button>
+                </div>
+                
+                <div class="tabs">
+                    <div class="tab active" data-tab="summary">Payment Summary</div>
+                    <div class="tab" data-tab="amortization">Amortization Schedule</div>
+                    <div class="tab" data-tab="refinance">Refinance Options</div>
+                </div>
+                
+                <div class="tab-content active" id="summaryTab">
+                    <div class="results-section">
+                        <div class="payment-breakdown">
+                            <h3><i class="fas fa-chart-pie"></i> Monthly Payment Breakdown</h3>
+                            
+                            <div class="summary-cards">
+                                <div class="summary-card highlight">
+                                    <div class="summary-label">Monthly Payment</div>
+                                    <div class="summary-value" id="monthlyPayment">$1,266.71</div>
+                                    <div class="summary-label">Principal & Interest</div>
+                                </div>
+                                <div class="summary-card">
+                                    <div class="summary-label">Total Interest Paid</div>
+                                    <div class="summary-value" id="totalInterest">$207,016.00</div>
+                                    <div class="summary-label">Over Loan Term</div>
+                                </div>
+                                <div class="summary-card">
+                                    <div class="summary-label">Total Payment</div>
+                                    <div class="summary-value" id="totalPayment">$457,016.00</div>
+                                    <div class="summary-label">Principal + Interest</div>
+                                </div>
+                                <div class="summary-card">
+                                    <div class="summary-label">Pay-off Date</div>
+                                    <div class="summary-value" id="payoffDate">2053</div>
+                                    <div class="summary-label">Year</div>
+                                </div>
+                            </div>
+                            
+                            <div class="breakdown-chart" id="paymentChart">
+                                <div class="chart-segment" style="background-color: #4caf50; width: 60%">Principal</div>
+                                <div class="chart-segment" style="background-color: #2196f3; width: 30%">Interest</div>
+                                <div class="chart-segment" style="background-color: #ff9800; width: 5%">Tax</div>
+                                <div class="chart-segment" style="background-color: #9c27b0; width: 5%">Insurance</div>
+                            </div>
+                            
+                            <div class="chart-legend">
+                                <div class="legend-item">
+                                    <div class="legend-color" style="background-color: #4caf50"></div>
+                                    <div class="legend-label">Principal</div>
+                                </div>
+                                <div class="legend-item">
+                                    <div class="legend-color" style="background-color: #2196f3"></div>
+                                    <div class="legend-label">Interest</div>
+                                </div>
+                                <div class="legend-item">
+                                    <div class="legend-color" style="background-color: #ff9800"></div>
+                                    <div class="legend-label">Property Tax</div>
+                                </div>
+                                <div class="legend-item">
+                                    <div class="legend-color" style="background-color: #9c27b0"></div>
+                                    <div class="legend-label">Insurance</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="summary-card">
+                                <div class="summary-label">Loan Amount</div>
+                                <div class="summary-value" id="displayLoanAmount">$250,000</div>
+                            </div>
+                            <div class="summary-card">
+                                <div class="summary-label">Interest Rate</div>
+                                <div class="summary-value" id="displayInterestRate">4.50%</div>
+                            </div>
+                            <div class="summary-card">
+                                <div class="summary-label">Loan Term</div>
+                                <div class="summary-value" id="displayLoanTerm">30 years</div>
+                            </div>
+                            <div class="summary-card">
+                                <div class="summary-label">Down Payment</div>
+                                <div class="summary-value" id="displayDownPayment">$50,000 (20%)</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="amortizationTab">
+                    <div class="amortization-section">
+                        <h3><i class="fas fa-table"></i> Amortization Schedule</h3>
+                        <p>Breakdown of each payment over the loan term showing principal and interest portions.</p>
+                        
+                        <table class="amortization-table" id="amortizationTable">
+                            <thead>
+                                <tr>
+                                    <th>Year</th>
+                                    <th>Month</th>
+                                    <th>Payment</th>
+                                    <th>Principal</th>
+                                    <th>Interest</th>
+                                    <th>Balance</th>
+                                </tr>
+                            </thead>
+                            <tbody id="amortizationBody">
+                                <!-- Filled by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="refinanceTab">
+                    <div class="refinance-section">
+                        <h3><i class="fas fa-exchange-alt"></i> Refinancing Comparison</h3>
+                        <p>Compare your current loan with potential refinancing options to save money.</p>
+                        
+                        <div class="comparison-cards">
+                            <div class="comparison-card">
+                                <div class="comparison-title">Current Loan</div>
+                                <div class="summary-value">$1,267</div>
+                                <div class="summary-label">Monthly Payment</div>
+                                <div class="summary-value">$207,016</div>
+                                <div class="summary-label">Total Interest</div>
+                                <div class="summary-value">4.50%</div>
+                                <div class="summary-label">Interest Rate</div>
+                            </div>
+                            
+                            <div class="comparison-card best">
+                                <div class="comparison-title">Best Refinance Option</div>
+                                <div class="summary-value">$1,128</div>
+                                <div class="summary-label">Monthly Payment</div>
+                                <div class="summary-value">$156,034</div>
+                                <div class="summary-label">Total Interest</div>
+                                <div class="summary-value">3.75%</div>
+                                <div class="summary-label">Interest Rate</div>
+                                <div class="summary-label" style="color: #4caf50; margin-top: 10px;">
+                                    <i class="fas fa-check-circle"></i> Save $139/month
+                                </div>
+                            </div>
+                            
+                            <div class="comparison-card">
+                                <div class="comparison-title">15-Year Option</div>
+                                <div class="summary-value">$1,802</div>
+                                <div class="summary-label">Monthly Payment</div>
+                                <div class="summary-value">$74,360</div>
+                                <div class="summary-label">Total Interest</div>
+                                <div class="summary-value">3.25%</div>
+                                <div class="summary-label">Interest Rate</div>
+                                <div class="summary-label" style="color: #ff9800; margin-top: 10px;">
+                                    <i class="fas fa-exclamation-triangle"></i> Higher payment
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="how-to-use">
+                <h2><i class="fas fa-info-circle"></i> How to Use the Loan Calculator</h2>
+                <p>Follow these steps to calculate loan payments and analyze financing options:</p>
+                
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <h3 class="step-title">Enter Loan Details</h3>
+                        <p class="step-description">Input the loan amount, interest rate, and loan term. Use sliders or direct input for precise values.</p>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <h3 class="step-title">Add Additional Costs</h3>
+                        <p class="step-description">Include down payment, property taxes, and insurance for a complete monthly payment calculation.</p>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <h3 class="step-title">Select Loan Type</h3>
+                        <p class="step-description">Choose between fixed rate, adjustable rate (ARM), FHA, or VA loans for accurate calculations.</p>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <h3 class="step-title">Analyze Results</h3>
+                        <p class="step-description">Review monthly payment, total interest, amortization schedule, and refinancing options.</p>
+                    </div>
+                </div>
+                
+                <h3 style="margin-top: 30px; color: #4caf50;">Loan Types Explained:</h3>
+                
+                <div class="loan-types-grid">
+                    <div class="loan-type-card">
+                        <i class="fas fa-chart-line"></i>
+                        <h4>Fixed Rate Mortgage</h4>
+                        <p>Interest rate remains constant for the entire loan term. Most common and predictable.</p>
+                    </div>
+                    
+                    <div class="loan-type-card">
+                        <i class="fas fa-exchange-alt"></i>
+                        <h4>Adjustable Rate (ARM)</h4>
+                        <p>Interest rate adjusts periodically based on market rates. Lower initial rates.</p>
+                    </div>
+                    
+                    <div class="loan-type-card">
+                        <i class="fas fa-home"></i>
+                        <h4>FHA Loan</h4>
+                        <p>Government-backed loan with lower down payment requirements (as low as 3.5%).</p>
+                    </div>
+                    
+                    <div class="loan-type-card">
+                        <i class="fas fa-shield-alt"></i>
+                        <h4>VA Loan</h4>
+                        <p>For veterans and service members. No down payment required and competitive rates.</p>
+                    </div>
+                </div>
+                
+                <h3 style="margin-top: 30px; color: #4caf50;">Loan Calculation Formulas:</h3>
+                <div class="example-code">
+// Monthly Payment Formula (Fixed Rate Loan)
+M = P * [r(1+r)^n] / [(1+r)^n - 1]
+
+Where:
+M = Monthly payment
+P = Loan principal (amount borrowed)
+r = Monthly interest rate (annual rate ÷ 12)
+n = Total number of payments (loan term in years × 12)
+
+// Example: $250,000 loan at 4.5% for 30 years
+P = 250000
+r = 0.045 / 12 = 0.00375
+n = 30 * 12 = 360
+M = 250000 * [0.00375(1+0.00375)^360] / [(1+0.00375)^360 - 1]
+M = $1,266.71</div>
+                
+                <div class="note">
+                    <p><strong>Note:</strong> This calculator provides estimates for educational purposes. Actual loan terms may vary based on credit score, lender policies, and market conditions. Always consult with a financial advisor before making loan decisions.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // DOM elements
+        const loanAmountInput = document.getElementById('loanAmount');
+        const loanAmountSlider = document.getElementById('loanAmountSlider');
+        const interestRateInput = document.getElementById('interestRate');
+        const interestRateSlider = document.getElementById('interestRateSlider');
+        const loanTermInput = document.getElementById('loanTerm');
+        const loanTermSlider = document.getElementById('loanTermSlider');
+        const downPaymentInput = document.getElementById('downPayment');
+        const downPaymentSlider = document.getElementById('downPaymentSlider');
+        const propertyTaxInput = document.getElementById('propertyTax');
+        const insuranceInput = document.getElementById('insurance');
+        const loanTypeOptions = document.querySelectorAll('.loan-type');
+        const calculateBtn = document.getElementById('calculateBtn');
+        const clearBtn = document.getElementById('clearBtn');
+        const exportBtn = document.getElementById('exportBtn');
+        const tabs = document.querySelectorAll('.tab');
+        const tabContents = document.querySelectorAll('.tab-content');
+        
+        // Result elements
+        const monthlyPayment = document.getElementById('monthlyPayment');
+        const totalInterest = document.getElementById('totalInterest');
+        const totalPayment = document.getElementById('totalPayment');
+        const payoffDate = document.getElementById('payoffDate');
+        const displayLoanAmount = document.getElementById('displayLoanAmount');
+        const displayInterestRate = document.getElementById('displayInterestRate');
+        const displayLoanTerm = document.getElementById('displayLoanTerm');
+        const displayDownPayment = document.getElementById('displayDownPayment');
+        const amortizationBody = document.getElementById('amortizationBody');
+        const paymentChart = document.getElementById('paymentChart');
+        
+        // Current loan state
+        let currentLoanType = 'fixed';
+        let loanData = {
+            principal: 250000,
+            interestRate: 4.5,
+            termYears: 30,
+            downPayment: 50000,
+            propertyTax: 3000,
+            insurance: 1200,
+            loanType: 'fixed'
+        };
+        
+        // Auto-focus the loan amount input on page load
+        window.addEventListener('load', () => {
+            loanAmountInput.focus();
+            updateDownPaymentMax();
+            calculateLoan();
+        });
+        
+        // Sync sliders with inputs
+        loanAmountInput.addEventListener('input', () => {
+            loanAmountSlider.value = loanAmountInput.value;
+            updateDownPaymentMax();
+            calculateLoan();
+        });
+        
+        loanAmountSlider.addEventListener('input', () => {
+            loanAmountInput.value = loanAmountSlider.value;
+            updateDownPaymentMax();
+            calculateLoan();
+        });
+        
+        interestRateInput.addEventListener('input', () => {
+            interestRateSlider.value = interestRateInput.value;
+            calculateLoan();
+        });
+        
+        interestRateSlider.addEventListener('input', () => {
+            interestRateInput.value = interestRateSlider.value;
+            calculateLoan();
+        });
+        
+        loanTermInput.addEventListener('input', () => {
+            loanTermSlider.value = loanTermInput.value;
+            calculateLoan();
+        });
+        
+        loanTermSlider.addEventListener('input', () => {
+            loanTermInput.value = loanTermSlider.value;
+            calculateLoan();
+        });
+        
+        downPaymentInput.addEventListener('input', () => {
+            downPaymentSlider.value = downPaymentInput.value;
+            calculateLoan();
+        });
+        
+        downPaymentSlider.addEventListener('input', () => {
+            downPaymentInput.value = downPaymentSlider.value;
+            calculateLoan();
+        });
+        
+        propertyTaxInput.addEventListener('input', () => {
+            calculateLoan();
+        });
+        
+        insuranceInput.addEventListener('input', () => {
+            calculateLoan();
+        });
+        
+        // Update down payment max based on loan amount
+        function updateDownPaymentMax() {
+            const loanAmount = parseFloat(loanAmountInput.value) || 250000;
+            const maxDownPayment = Math.min(1000000, loanAmount);
+            downPaymentSlider.max = maxDownPayment;
+            document.getElementById('downPaymentMax').textContent = `$${maxDownPayment.toLocaleString()}`;
+            
+            // Adjust down payment if it exceeds new max
+            if (parseFloat(downPaymentInput.value) > maxDownPayment) {
+                downPaymentInput.value = maxDownPayment;
+                downPaymentSlider.value = maxDownPayment;
+            }
+        }
+        
+        // Loan type selection
+        loanTypeOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                // Remove active class from all options
+                loanTypeOptions.forEach(opt => opt.classList.remove('active'));
+                // Add active class to clicked option
+                option.classList.add('active');
+                // Update current loan type
+                currentLoanType = option.dataset.type;
+                loanData.loanType = currentLoanType;
+                calculateLoan();
+            });
+        });
+        
+        // Tab switching
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const tabId = tab.dataset.tab;
+                
+                // Remove active class from all tabs and tab contents
+                tabs.forEach(t => t.classList.remove('active'));
+                tabContents.forEach(content => content.classList.remove('active'));
+                
+                // Add active class to clicked tab and corresponding content
+                tab.classList.add('active');
+                document.getElementById(`${tabId}Tab`).classList.add('active');
+            });
+        });
+        
+        // Calculate monthly payment for fixed rate loan
+        function calculateMonthlyPayment(principal, annualRate, years) {
+            const monthlyRate = annualRate / 100 / 12;
+            const numberOfPayments = years * 12;
+            
+            if (monthlyRate === 0) {
+                return principal / numberOfPayments;
+            }
+            
+            const monthlyPayment = principal * 
+                (monthlyRate * Math.pow(1 + monthlyRate, numberOfPayments)) / 
+                (Math.pow(1 + monthlyRate, numberOfPayments) - 1);
+                
+            return monthlyPayment;
+        }
+        
+        // Generate amortization schedule
+        function generateAmortizationSchedule(principal, annualRate, years, monthlyPayment) {
+            const monthlyRate = annualRate / 100 / 12;
+            const numberOfPayments = years * 12;
+            let balance = principal;
+            const schedule = [];
+            let totalInterest = 0;
+            
+            for (let month = 1; month <= numberOfPayments; month++) {
+                const interestPayment = balance * monthlyRate;
+                const principalPayment = monthlyPayment - interestPayment;
+                balance -= principalPayment;
+                totalInterest += interestPayment;
+                
+                // Ensure balance doesn't go negative
+                if (balance < 0) {
+                    balance = 0;
+                }
+                
+                schedule.push({
+                    month,
+                    payment: monthlyPayment,
+                    principal: principalPayment,
+                    interest: interestPayment,
+                    balance: balance,
+                    year: Math.ceil(month / 12)
+                });
+            }
+            
+            return { schedule, totalInterest };
+        }
+        
+        // Calculate loan details
+        function calculateLoan() {
+            // Get input values
+            const principal = parseFloat(loanAmountInput.value) || 0;
+            const downPayment = parseFloat(downPaymentInput.value) || 0;
+            const annualRate = parseFloat(interestRateInput.value) || 0;
+            const years = parseFloat(loanTermInput.value) || 0;
+            const propertyTax = parseFloat(propertyTaxInput.value) || 0;
+            const insurance = parseFloat(insuranceInput.value) || 0;
+            
+            // Calculate loan amount after down payment
+            const loanAmount = Math.max(0, principal - downPayment);
+            
+            // Calculate monthly payment (principal + interest)
+            const monthlyPI = calculateMonthlyPayment(loanAmount, annualRate, years);
+            
+            // Calculate monthly property tax and insurance
+            const monthlyTax = propertyTax / 12;
+            const monthlyInsurance = insurance / 12;
+            
+            // Total monthly payment
+            const totalMonthlyPayment = monthlyPI + monthlyTax + monthlyInsurance;
+            
+            // Generate amortization schedule
+            const { schedule, totalInterest } = generateAmortizationSchedule(loanAmount, annualRate, years, monthlyPI);
+            
+            // Calculate total payment
+            const totalPaymentAmount = loanAmount + totalInterest;
+            
+            // Calculate payoff year
+            const currentYear = new Date().getFullYear();
+            const payoffYear = currentYear + years;
+            
+            // Update UI with results
+            monthlyPayment.textContent = `$${totalMonthlyPayment.toFixed(2)}`;
+            totalInterest.textContent = `$${totalInterest.toFixed(2)}`;
+            totalPayment.textContent = `$${totalPaymentAmount.toFixed(2)}`;
+            payoffDate.textContent = payoffYear;
+            
+            // Update display values
+            displayLoanAmount.textContent = `$${principal.toLocaleString()}`;
+            displayInterestRate.textContent = `${annualRate.toFixed(2)}%`;
+            displayLoanTerm.textContent = `${years} years`;
+            const downPaymentPercent = principal > 0 ? (downPayment / principal * 100).toFixed(1) : 0;
+            displayDownPayment.textContent = `$${downPayment.toLocaleString()} (${downPaymentPercent}%)`;
+            
+            // Update payment breakdown chart
+            updatePaymentChart(monthlyPI, monthlyTax, monthlyInsurance, totalInterest);
+            
+            // Update amortization table
+            updateAmortizationTable(schedule);
+            
+            // Store loan data
+            loanData = {
+                principal,
+                interestRate: annualRate,
+                termYears: years,
+                downPayment,
+                propertyTax,
+                insurance,
+                loanType: currentLoanType,
+                monthlyPayment: totalMonthlyPayment,
+                totalInterest,
+                totalPayment: totalPaymentAmount
+            };
+        }
+        
+        // Update payment breakdown chart
+        function updatePaymentChart(monthlyPI, monthlyTax, monthlyInsurance, totalInterest) {
+            const totalMonthly = monthlyPI + monthlyTax + monthlyInsurance;
+            
+            // For the chart, we need to separate principal and interest from monthlyPI
+            // For simplicity, we'll use the ratio from total interest vs principal
+            const totalPrincipal = loanData.principal - loanData.downPayment;
+            const principalRatio = totalPrincipal / (totalPrincipal + totalInterest);
+            const interestRatio = totalInterest / (totalPrincipal + totalInterest);
+            
+            // Calculate percentages for chart
+            const principalPercent = (monthlyPI * principalRatio / totalMonthly * 100).toFixed(1);
+            const interestPercent = (monthlyPI * interestRatio / totalMonthly * 100).toFixed(1);
+            const taxPercent = (monthlyTax / totalMonthly * 100).toFixed(1);
+            const insurancePercent = (monthlyInsurance / totalMonthly * 100).toFixed(1);
+            
+            // Update chart
+            paymentChart.innerHTML = `
+                <div class="chart-segment" style="background-color: #4caf50; width: ${principalPercent}%">Principal</div>
+                <div class="chart-segment" style="background-color: #2196f3; width: ${interestPercent}%">Interest</div>
+                <div class="chart-segment" style="background-color: #ff9800; width: ${taxPercent}%">Tax</div>
+                <div class="chart-segment" style="background-color: #9c27b0; width: ${insurancePercent}%">Insurance</div>
+            `;
+        }
+        
+        // Update amortization table
+        function updateAmortizationTable(schedule) {
+            let tableHTML = '';
+            let currentYear = 0;
+            
+            // Show only first 5 years and last 5 years for performance
+            const totalYears = Math.ceil(schedule.length / 12);
+            const showFullSchedule = totalYears <= 10; // Show full schedule for shorter terms
+            
+            for (let i = 0; i < schedule.length; i++) {
+                const payment = schedule[i];
+                
+                // Show year headers
+                if (payment.year !== currentYear) {
+                    currentYear = payment.year;
+                    
+                    // Only show certain years for long-term loans
+                    if (showFullSchedule || 
+                        currentYear <= 5 || 
+                        currentYear >= totalYears - 4 || 
+                        currentYear % 5 === 0) {
+                        
+                        tableHTML += `
+                            <tr class="year-row">
+                                <td colspan="6"><strong>Year ${currentYear}</strong></td>
+                            </tr>
+                        `;
+                    }
+                }
+                
+                // Show monthly payments for selected years
+                if (showFullSchedule || 
+                    currentYear <= 5 || 
+                    currentYear >= totalYears - 4 || 
+                    currentYear % 5 === 0) {
+                    
+                    // Only show first and last month of each displayed year for brevity
+                    if (payment.month % 12 === 1 || payment.month % 12 === 0 || showFullSchedule) {
+                        tableHTML += `
+                            <tr>
+                                <td>${payment.year}</td>
+                                <td>${payment.month}</td>
+                                <td>$${payment.payment.toFixed(2)}</td>
+                                <td>$${payment.principal.toFixed(2)}</td>
+                                <td>$${payment.interest.toFixed(2)}</td>
+                                <td>$${payment.balance.toFixed(2)}</td>
+                            </tr>
+                        `;
+                    }
+                }
+            }
+            
+            amortizationBody.innerHTML = tableHTML;
+        }
+        
+        // Calculate button click handler
+        calculateBtn.addEventListener('click', () => {
+            calculateLoan();
+        });
+        
+        // Clear button click handler
+        clearBtn.addEventListener('click', () => {
+            // Reset to default values
+            loanAmountInput.value = 250000;
+            loanAmountSlider.value = 250000;
+            interestRateInput.value = 4.5;
+            interestRateSlider.value = 4.5;
+            loanTermInput.value = 30;
+            loanTermSlider.value = 30;
+            downPaymentInput.value = 50000;
+            downPaymentSlider.value = 50000;
+            propertyTaxInput.value = 3000;
+            insuranceInput.value = 1200;
+            
+            // Reset loan type to fixed
+            loanTypeOptions.forEach(opt => opt.classList.remove('active'));
+            document.querySelector('.loan-type[data-type="fixed"]').classList.add('active');
+            currentLoanType = 'fixed';
+            
+            // Recalculate
+            updateDownPaymentMax();
+            calculateLoan();
+            loanAmountInput.focus();
+        });
+        
+        // Export button click handler
+        exportBtn.addEventListener('click', () => {
+            // Create export data
+            const exportData = {
+                loanDetails: {
+                    loanAmount: loanData.principal,
+                    downPayment: loanData.downPayment,
+                    interestRate: loanData.interestRate,
+                    loanTerm: loanData.termYears,
+                    loanType: loanData.loanType,
+                    propertyTax: loanData.propertyTax,
+                    insurance: loanData.insurance
+                },
+                results: {
+                    monthlyPayment: loanData.monthlyPayment,
+                    totalInterest: loanData.totalInterest,
+                    totalPayment: loanData.totalPayment,
+                    payoffYear: new Date().getFullYear() + loanData.termYears
+                },
+                calculatedAt: new Date().toISOString()
+            };
+            
+            // Convert to JSON and create download link
+            const dataStr = JSON.stringify(exportData, null, 2);
+            const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+            
+            const exportFileDefaultName = `loan-calculator-${new Date().toISOString().split('T')[0]}.json`;
+            
+            const linkElement = document.createElement('a');
+            linkElement.setAttribute('href', dataUri);
+            linkElement.setAttribute('download', exportFileDefaultName);
+            linkElement.click();
+            
+            // Show success message
+            alert('Loan calculation results exported successfully!');
+        });
+        
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey && e.key === 'Enter') {
+                calculateBtn.click();
+            }
+            if (e.key === 'Escape') {
+                clearBtn.click();
+            }
+        });
+        
+        // Initialize calculations
+        calculateLoan();
+    </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Loan Calculator",
+  "description": "Online loan calculator tool to compute EMI, interest, and repayment schedules for loans quickly and accurately.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+
+<!-- ================= HELP & INFORMATION SECTION ================= -->
+<section class="converter-section" style="margin-top:40px;border-radius:20px;">
+
+<h2 class="section-title">
+    <i class="fas fa-question-circle"></i> Help & Information
+</h2>
+
+<!-- ================= WHAT IS THIS TOOL ================= -->
+<div style="margin-bottom:30px;">
+    <h3 style="color:#4cc9f0;border-bottom:2px solid #415a77;padding-bottom:8px;">
+        <i class="fas fa-info-circle"></i> What Is This Tool?
+    </h3>
+    <div style="background:#1b263b;padding:20px;border-radius:10px;border:1px solid #415a77;">
+        <p style="color:#caf0f8;line-height:1.6;">
+           The Loan Calculator – Payment & Amortization Tool helps you calculate monthly loan payments and understand how your loan is repaid over time. It provides a detailed amortization breakdown showing principal and interest for each payment, making it easier to plan finances and compare loan options. Ideal for personal loans, home loans, and auto loans.
+        </p>
+    </div>
+</div>
+
+
+
+<!-- ================= WHY USE IT ================= -->
+<div style="margin-bottom:30px;">
+    <h3 style="color:#4cc9f0;border-bottom:2px solid #415a77;padding-bottom:8px;">
+        <i class="fas fa-star"></i> Why Use This Tool?
+    </h3>
+    <div style="background:rgba(76,201,240,.05);padding:25px;border-radius:10px;border-left:4px solid #4cc9f0;">
+        <ul style="color:#caf0f8;line-height:1.7;margin-left:20px;">
+            <li>100% free and easy to use</li>
+            <li>Fast and accurate currency conversion</li>
+            <li>Works on desktop and mobile devices</li>
+            <li>No signup or login required</li>
+            <li>Useful for business, and finance planning</li>
+        </ul>
+    </div>
+</div>
+
+<!-- ================= FAQ SECTION (ALL OPEN) ================= -->
+<div style="margin-bottom:30px;">
+    <h3 style="color:#4cc9f0;border-bottom:2px solid #415a77;padding-bottom:8px;">
+        <i class="fas fa-comments"></i> Frequently Asked Questions
+    </h3>
+
+    <div class="faq-container" style="background:#1b263b;border-radius:10px;overflow:hidden;">
+
+        <div class="faq-item active">
+            <button class="faq-question">
+                What does this Loan Calculator calculate?
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+                <p>It calculates monthly payments, total interest, total repayment amount, and provides a full amortization schedule.</p>
+            </div>
+        </div>
+
+        <div class="faq-item active">
+            <button class="faq-question">
+                Is this tool free to use?
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+                <p>Yes, the tool is completely free with no usage limits.</p>
+            </div>
+        </div>
+
+        <div class="faq-item active">
+            <button class="faq-question">
+                Can I export my results
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+                <p>Yes, you can export your results in json format</p>
+            </div>
+        </div>
+
+        <div class="faq-item active">
+            <button class="faq-question">
+                Does it work on mobile devices?
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+                <p>Yes, this tool is fully responsive and mobile-friendly.</p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+ <!-- ================= TRY OTHER TOOLS ================= -->
+  <div style="margin-bottom:40px;">
+      <h3 style="color:#4cc9f0;border-bottom:2px solid #415a77;padding-bottom:8px;">
+          <i class="fas fa-tools"></i> Try Our Other Tools
+      </h3>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;">
+
+          <div class="tool-card" style="background:#1b263b;padding:20px;border-radius:10px;border:1px solid #415a77;">
+              <i class="fas fa-calculator" style="font-size:28px;color:#4cc9f0;"></i>
+              <h4 style="color:#caf0f8;margin-top:10px;">Unit converter</h4>
+              <p style="color:#caf0f8;">Calculate values in any units easily.</p>
+              <a href="https://numeratools.blogspot.com/p/universal-unit-converter.html" style="display:inline-block;margin-top:10px;background:#4361ee;color:#fff;padding:10px 20px;border-radius:25px;text-decoration:none;font-weight:600;">
+                  Open Tool
+              </a>
+          </div>
+
+          <div class="tool-card" style="background:#1b263b;padding:20px;border-radius:10px;border:1px solid #415a77;">
+              <i class="fas fa-chart-line" style="font-size:28px;color:#4cc9f0;"></i>
+              <h4 style="color:#caf0f8;margin-top:10px;">Word counter</h4>
+              <p style="color:#caf0f8;">Count words in your essay,sentence paragraph etc.</p>
+              <a href="https://numeratools.blogspot.com/p/word-counter-root-primary-blue-1a5f7a.html" style="display:inline-block;margin-top:10px;background:#4361ee;color:#fff;padding:10px 20px;border-radius:25px;text-decoration:none;font-weight:600;">
+                  Open Tool
+              </a>
+          </div>
+
+          <div class="tool-card" style="background:#1b263b;padding:20px;border-radius:10px;border:1px solid #415a77;">
+              <i class="fas fa-file-invoice-dollar" style="font-size:28px;color:#4cc9f0;"></i>
+              <h4 style="color:#caf0f8;margin-top:10px;">Password Generator</h4>
+              <p style="color:#caf0f8;">Create strong passwords in seconds.</p>
+              <a href="https://numeratools.blogspot.com/p/password-generator-margin-0-padding-0.html" style="display:inline-block;margin-top:10px;background:#4361ee;color:#fff;padding:10px 20px;border-radius:25px;text-decoration:none;font-weight:600;">
+                  Open Tool
+              </a>
+          </div>
+
+      </div>
+  </div>
+
+</section>
+
+
+<!-- ================= CSS ================= -->
+<style>
+.faq-question{
+    width:100%;
+    background:none;
+    border:none;
+    padding:20px;
+    color:#caf0f8;
+    font-weight:600;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    cursor:pointer;
+}
+.faq-answer{
+    padding:10px 20px 20px;
+    color:#8d99ae;
+    line-height:1.6;
+}
+.tool-card{
+    background:#1b263b;
+    border:1px solid #415a77;
+    border-radius:10px;
+    padding:20px;
+    text-decoration:none;
+    color:#caf0f8;
+    transition:.3s;
+}
+.tool-card:hover{
+    transform:translateY(-5px);
+    border-color:#4cc9f0;
+}
+.tool-card i{
+    font-size:1.4rem;
+    color:#4cc9f0;
+    margin-bottom:10px;
+    display:block;
+}
+.tool-card a{
+    transition:.3s;
+}
+.tool-card a:hover{
+    background:#3a56d4;
+}
+</style>
+
+
+
+

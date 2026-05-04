@@ -1,0 +1,1779 @@
+<head>
+     
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Free Statistical Analyzer tool to perform regression analysis, hypothesis testing, and ANOVA online. Fast, accurate, and no signup required." />
+
+    <title>Statistical Analyzer Advance</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        
+        
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            background-color: #1e293b;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
+            border: 2px solid #334155;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #334155;
+        }
+
+        h1 {
+            color: #60a5fa;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 10px rgba(96, 165, 250, 0.3);
+        }
+
+        .subtitle {
+            color: #cbd5e1;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        @media (max-width: 900px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .input-section {
+            background-color: #0f172a;
+            border-radius: 15px;
+            padding: 25px;
+            border: 2px solid #334155;
+        }
+
+        .analysis-section {
+            background-color: #0f172a;
+            border-radius: 15px;
+            padding: 25px;
+            border: 2px solid #334155;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .section-title {
+            color: #60a5fa;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.3rem;
+        }
+
+        .data-input-container {
+            margin-bottom: 25px;
+        }
+
+        .data-input-label {
+            display: block;
+            margin-bottom: 10px;
+            color: #cbd5e1;
+            font-weight: 500;
+        }
+
+        .data-input {
+            width: 100%;
+            padding: 15px;
+            font-size: 1rem;
+            background-color: #1e293b;
+            border: 2px solid #475569;
+            border-radius: 10px;
+            color: #f8fafc;
+            transition: all 0.3s;
+            font-family: monospace;
+        }
+
+        .data-input:focus {
+            outline: none;
+            border-color: #60a5fa;
+            box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.2);
+        }
+
+        .input-instructions {
+            background-color: rgba(96, 165, 250, 0.1);
+            border-left: 4px solid #60a5fa;
+            padding: 15px;
+            border-radius: 0 8px 8px 0;
+            margin-top: 20px;
+            color: #cbd5e1;
+            font-size: 0.95rem;
+        }
+
+        .input-instructions ul {
+            padding-left: 20px;
+            margin-top: 10px;
+        }
+
+        .input-instructions li {
+            margin-bottom: 8px;
+        }
+
+        .analysis-buttons {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .analysis-btn {
+            padding: 15px;
+            background-color: #1e293b;
+            border: 2px solid #475569;
+            border-radius: 10px;
+            color: #cbd5e1;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-align: left;
+        }
+
+        .analysis-btn:hover {
+            background-color: #334155;
+            transform: translateY(-2px);
+        }
+
+        .analysis-btn.active {
+            background-color: rgba(96, 165, 250, 0.2);
+            border-color: #60a5fa;
+            color: #60a5fa;
+        }
+
+        .results-container {
+            flex: 1;
+            background-color: #1e293b;
+            border-radius: 10px;
+            padding: 20px;
+            overflow-y: auto;
+            max-height: 400px;
+            border: 1px solid #475569;
+        }
+
+        .results-title {
+            color: #60a5fa;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .results-content {
+            font-family: monospace;
+            white-space: pre-wrap;
+            line-height: 1.5;
+            color: #e2e8f0;
+        }
+
+        .stat-value {
+            color: #34d399;
+            font-weight: 600;
+        }
+
+        .stat-label {
+            color: #94a3b8;
+        }
+
+        .chart-container {
+            margin-top: 30px;
+            background-color: #0f172a;
+            border-radius: 15px;
+            padding: 25px;
+            border: 2px solid #334155;
+        }
+
+        .chart-title {
+            color: #60a5fa;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .chart-wrapper {
+            position: relative;
+            height: 300px;
+            width: 100%;
+        }
+
+        .data-sample {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .sample-btn {
+            padding: 10px 15px;
+            background-color: #1e293b;
+            border: 1px solid #475569;
+            border-radius: 8px;
+            color: #cbd5e1;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.9rem;
+        }
+
+        .sample-btn:hover {
+            background-color: #334155;
+            border-color: #60a5fa;
+        }
+
+        .tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #334155;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            padding: 12px 20px;
+            background: none;
+            border: none;
+            color: #94a3b8;
+            cursor: pointer;
+            font-weight: 600;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .tab:hover {
+            color: #cbd5e1;
+        }
+
+        .tab.active {
+            color: #60a5fa;
+            border-bottom-color: #60a5fa;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .clear-btn {
+            padding: 12px 24px;
+            background-color: #7c3aed;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin-top: 15px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .clear-btn:hover {
+            background-color: #6d28d9;
+            transform: translateY(-2px);
+        }
+
+        .generate-btn {
+            padding: 12px 24px;
+            background-color: #10b981;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin-top: 15px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .generate-btn:hover {
+            background-color: #059669;
+            transform: translateY(-2px);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .main-content {
+                gap: 20px;
+            }
+            
+            .input-section, .analysis-section, .chart-container {
+                padding: 20px;
+            }
+            
+            .analysis-buttons {
+                grid-template-columns: 1fr;
+            }
+            
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .tab {
+                text-align: left;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 1.7rem;
+            }
+            
+            .button-group {
+                flex-direction: column;
+            }
+            
+            .generate-btn, .clear-btn {
+                width: 100%;
+            }
+        }
+
+        /* Focus styles for accessibility */
+        *:focus {
+            outline: 2px solid #60a5fa;
+            outline-offset: 2px;
+        }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #475569;
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+
+        .significance {
+            color: #f87171;
+            font-weight: 600;
+        }
+
+        .not-significant {
+            color: #fbbf24;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-chart-line"></i> Statistical Analyzer</h1>
+            <p class="subtitle">Perform regression, hypothesis testing, ANOVA, and more</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab active" data-tab="input">Data Input</button>
+            <button class="tab" data-tab="regression">Regression</button>
+            <button class="tab" data-tab="hypothesis">Hypothesis Testing</button>
+            <button class="tab" data-tab="anova">ANOVA</button>
+        </div>
+
+        <div class="tab-content active" id="input-tab">
+            <div class="main-content">
+                <div class="input-section">
+                    <h2 class="section-title"><i class="fas fa-keyboard"></i> Data Input</h2>
+                    
+                    <div class="data-input-container">
+                        <label class="data-input-label">Enter Data (comma or space separated):</label>
+                        <textarea id="data-input" class="data-input" rows="6" placeholder="Enter your data here, e.g.: 12.5, 15.3, 14.2, 13.8, 16.1" autofocus></textarea>
+                    </div>
+                    
+                    <div class="data-input-container">
+                        <label class="data-input-label">Group Labels (for multiple groups, comma separated):</label>
+                        <input type="text" id="group-input" class="data-input" placeholder="Enter group labels, e.g.: Control, Treatment_A, Treatment_B">
+                    </div>
+                    
+                    <div class="data-sample">
+                        <p style="color: #cbd5e1; width: 100%;">Try sample data:</p>
+                        <button class="sample-btn" data-sample="regression">Regression Sample</button>
+                        <button class="sample-btn" data-sample="ttest">T-Test Sample</button>
+                        <button class="sample-btn" data-sample="anova">ANOVA Sample</button>
+                        <button class="sample-btn" data-sample="clear">Clear Data</button>
+                    </div>
+                    
+                    <div class="input-instructions">
+                        <p><strong>Data Format Instructions:</strong></p>
+                        <ul>
+                            <li>For single variable: Enter values separated by commas or spaces</li>
+                            <li>For regression: Enter X and Y values in two lines</li>
+                            <li>For multiple groups: Enter each group's data on a separate line</li>
+                            <li>Use group labels to name your groups (optional)</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="analysis-section">
+                    <h2 class="section-title"><i class="fas fa-calculator"></i> Quick Analysis</h2>
+                    
+                    <div class="analysis-buttons">
+                        <button class="analysis-btn" data-analysis="descriptive">
+                            <i class="fas fa-chart-bar"></i> Descriptive Stats
+                        </button>
+                        <button class="analysis-btn" data-analysis="linear-regression">
+                            <i class="fas fa-chart-line"></i> Linear Regression
+                        </button>
+                        <button class="analysis-btn" data-analysis="ttest-one">
+                            <i class="fas fa-balance-scale"></i> One-Sample T-Test
+                        </button>
+                        <button class="analysis-btn" data-analysis="ttest-two">
+                            <i class="fas fa-balance-scale-left"></i> Two-Sample T-Test
+                        </button>
+                        <button class="analysis-btn" data-analysis="anova-oneway">
+                            <i class="fas fa-project-diagram"></i> One-Way ANOVA
+                        </button>
+                        <button class="analysis-btn" data-analysis="correlation">
+                            <i class="fas fa-link"></i> Correlation
+                        </button>
+                    </div>
+                    
+                    <div class="results-container">
+                        <h3 class="results-title">Analysis Results</h3>
+                        <div id="results-content" class="results-content">
+                            Select an analysis to see results here.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-content" id="regression-tab">
+            <div class="input-section">
+                <h2 class="section-title"><i class="fas fa-chart-line"></i> Regression Analysis</h2>
+                
+                <div class="data-input-container">
+                    <label class="data-input-label">X Values (independent variable):</label>
+                    <textarea id="regression-x" class="data-input" rows="3" placeholder="Enter X values, e.g.: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10"></textarea>
+                </div>
+                
+                <div class="data-input-container">
+                    <label class="data-input-label">Y Values (dependent variable):</label>
+                    <textarea id="regression-y" class="data-input" rows="3" placeholder="Enter Y values, e.g.: 2.1, 3.8, 5.2, 7.1, 8.9, 10.5, 12.3, 14.2, 16.1, 17.9"></textarea>
+                </div>
+                
+                <div class="button-group">
+                    <button id="run-regression" class="generate-btn">
+                        <i class="fas fa-play"></i> Run Regression Analysis
+                    </button>
+                    <button id="clear-regression" class="clear-btn">
+                        <i class="fas fa-eraser"></i> Clear
+                    </button>
+                </div>
+                
+                <div class="input-instructions">
+                    <p><strong>Regression Analysis:</strong> Estimates the relationship between a dependent variable (Y) and one or more independent variables (X). Returns the regression equation, R-squared, p-values, and confidence intervals.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-content" id="hypothesis-tab">
+            <div class="input-section">
+                <h2 class="section-title"><i class="fas fa-balance-scale"></i> Hypothesis Testing</h2>
+                
+                <div class="data-input-container">
+                    <label class="data-input-label">Test Type:</label>
+                    <select id="test-type" class="data-input">
+                        <option value="one-sample">One-Sample T-Test</option>
+                        <option value="two-sample">Two-Sample T-Test</option>
+                        <option value="paired">Paired T-Test</option>
+                    </select>
+                </div>
+                
+                <div class="data-input-container">
+                    <label class="data-input-label">Sample Data (Group 1):</label>
+                    <textarea id="hypothesis-data1" class="data-input" rows="3" placeholder="Enter sample data, e.g.: 12.5, 15.3, 14.2, 13.8, 16.1, 14.9"></textarea>
+                </div>
+                
+                <div class="data-input-container" id="hypothesis-data2-container">
+                    <label class="data-input-label">Sample Data (Group 2):</label>
+                    <textarea id="hypothesis-data2" class="data-input" rows="3" placeholder="Enter second sample data, e.g.: 14.8, 16.2, 15.7, 16.5, 17.1, 15.9"></textarea>
+                </div>
+                
+                <div class="data-input-container">
+                    <label class="data-input-label">Hypothesized Mean (for one-sample test):</label>
+                    <input type="number" id="hypothesized-mean" class="data-input" value="15" step="0.1">
+                </div>
+                
+                <div class="data-input-container">
+                    <label class="data-input-label">Significance Level (α):</label>
+                    <select id="significance-level" class="data-input">
+                        <option value="0.01">0.01 (99% confidence)</option>
+                        <option value="0.05" selected>0.05 (95% confidence)</option>
+                        <option value="0.10">0.10 (90% confidence)</option>
+                    </select>
+                </div>
+                
+                <div class="button-group">
+                    <button id="run-hypothesis" class="generate-btn">
+                        <i class="fas fa-play"></i> Run Hypothesis Test
+                    </button>
+                    <button id="clear-hypothesis" class="clear-btn">
+                        <i class="fas fa-eraser"></i> Clear
+                    </button>
+                </div>
+                
+                <div class="input-instructions">
+                    <p><strong>Hypothesis Testing:</strong> Determines if there's enough evidence to reject a null hypothesis about a population parameter. Returns t-statistic, p-value, and conclusion.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-content" id="anova-tab">
+            <div class="input-section">
+                <h2 class="section-title"><i class="fas fa-project-diagram"></i> ANOVA (Analysis of Variance)</h2>
+                
+                <div class="data-input-container">
+                    <label class="data-input-label">Number of Groups:</label>
+                    <select id="anova-groups-count" class="data-input">
+                        <option value="3">3 Groups</option>
+                        <option value="4">4 Groups</option>
+                        <option value="5">5 Groups</option>
+                    </select>
+                </div>
+                
+                <div id="anova-inputs">
+                    <div class="data-input-container">
+                        <label class="data-input-label">Group 1 Data:</label>
+                        <textarea class="anova-data data-input" rows="2" placeholder="Group 1 data, e.g.: 12, 14, 15, 13, 16"></textarea>
+                    </div>
+                    <div class="data-input-container">
+                        <label class="data-input-label">Group 2 Data:</label>
+                        <textarea class="anova-data data-input" rows="2" placeholder="Group 2 data, e.g.: 18, 20, 19, 21, 17"></textarea>
+                    </div>
+                    <div class="data-input-container">
+                        <label class="data-input-label">Group 3 Data:</label>
+                        <textarea class="anova-data data-input" rows="2" placeholder="Group 3 data, e.g.: 25, 23, 24, 22, 26"></textarea>
+                    </div>
+                </div>
+                
+                <div class="button-group">
+                    <button id="run-anova" class="generate-btn">
+                        <i class="fas fa-play"></i> Run ANOVA
+                    </button>
+                    <button id="clear-anova" class="clear-btn">
+                        <i class="fas fa-eraser"></i> Clear
+                    </button>
+                </div>
+                
+                <div class="input-instructions">
+                    <p><strong>ANOVA:</strong> Compares means across multiple groups to determine if at least one group mean is statistically different from the others. Returns F-statistic, p-value, and group statistics.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <h2 class="chart-title"><i class="fas fa-chart-area"></i> Visualization</h2>
+            <div class="chart-wrapper">
+                <canvas id="stat-chart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const dataInput = document.getElementById('data-input');
+        const groupInput = document.getElementById('group-input');
+        const resultsContent = document.getElementById('results-content');
+        const tabs = document.querySelectorAll('.tab');
+        const tabContents = document.querySelectorAll('.tab-content');
+        const analysisButtons = document.querySelectorAll('.analysis-btn');
+        const sampleButtons = document.querySelectorAll('.sample-btn');
+        const regressionX = document.getElementById('regression-x');
+        const regressionY = document.getElementById('regression-y');
+        const runRegression = document.getElementById('run-regression');
+        const clearRegression = document.getElementById('clear-regression');
+        const testType = document.getElementById('test-type');
+        const hypothesisData1 = document.getElementById('hypothesis-data1');
+        const hypothesisData2 = document.getElementById('hypothesis-data2');
+        const hypothesisData2Container = document.getElementById('hypothesis-data2-container');
+        const hypothesizedMean = document.getElementById('hypothesized-mean');
+        const significanceLevel = document.getElementById('significance-level');
+        const runHypothesis = document.getElementById('run-hypothesis');
+        const clearHypothesis = document.getElementById('clear-hypothesis');
+        const anovaGroupsCount = document.getElementById('anova-groups-count');
+        const anovaInputs = document.getElementById('anova-inputs');
+        const runAnova = document.getElementById('run-anova');
+        const clearAnova = document.getElementById('clear-anova');
+        
+        // Chart.js instance
+        let statChart = null;
+        
+        // Initialize chart
+        function initChart() {
+            const ctx = document.getElementById('stat-chart').getContext('2d');
+            
+            // Destroy existing chart if it exists
+            if (statChart) {
+                statChart.destroy();
+            }
+            
+            statChart = new Chart(ctx, {
+                type: 'scatter',
+                data: {
+                    datasets: []
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: {
+                                color: '#cbd5e1',
+                                font: {
+                                    size: 12
+                                }
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(30, 41, 59, 0.9)',
+                            titleColor: '#f8fafc',
+                            bodyColor: '#cbd5e1',
+                            borderColor: '#475569',
+                            borderWidth: 1,
+                            padding: 12,
+                            displayColors: false
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: {
+                                color: 'rgba(100, 116, 139, 0.3)'
+                            },
+                            ticks: {
+                                color: '#cbd5e1'
+                            },
+                            title: {
+                                display: true,
+                                text: 'X',
+                                color: '#cbd5e1',
+                                font: {
+                                    size: 14,
+                                    weight: 'bold'
+                                }
+                            }
+                        },
+                        y: {
+                            grid: {
+                                color: 'rgba(100, 116, 139, 0.3)'
+                            },
+                            ticks: {
+                                color: '#cbd5e1'
+                            },
+                            title: {
+                                display: true,
+                                text: 'Y',
+                                color: '#cbd5e1',
+                                font: {
+                                    size: 14,
+                                    weight: 'bold'
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        // Parse data from text input
+        function parseData(input) {
+            if (!input || input.trim() === '') return [];
+            
+            // Split by commas or spaces
+            const values = input.split(/[\s,]+/).filter(v => v !== '');
+            
+            // Convert to numbers
+            const numbers = values.map(v => {
+                const num = parseFloat(v);
+                return isNaN(num) ? null : num;
+            }).filter(v => v !== null);
+            
+            return numbers;
+        }
+        
+        // Parse multiple groups of data (each line is a group)
+        function parseMultipleGroups(input) {
+            if (!input || input.trim() === '') return [];
+            
+            const lines = input.split('\n').filter(line => line.trim() !== '');
+            const groups = [];
+            
+            for (const line of lines) {
+                const groupData = parseData(line);
+                if (groupData.length > 0) {
+                    groups.push(groupData);
+                }
+            }
+            
+            return groups;
+        }
+        
+        // Calculate descriptive statistics
+        function calculateDescriptiveStats(data) {
+            if (data.length === 0) return null;
+            
+            const sorted = [...data].sort((a, b) => a - b);
+            const sum = data.reduce((a, b) => a + b, 0);
+            const mean = sum / data.length;
+            
+            // Variance and standard deviation
+            const squaredDiffs = data.map(value => Math.pow(value - mean, 2));
+            const variance = squaredDiffs.reduce((a, b) => a + b, 0) / (data.length - 1);
+            const stdDev = Math.sqrt(variance);
+            
+            // Percentiles
+            const median = sorted.length % 2 === 0 
+                ? (sorted[sorted.length/2 - 1] + sorted[sorted.length/2]) / 2
+                : sorted[Math.floor(sorted.length/2)];
+                
+            const q1 = sorted[Math.floor(sorted.length * 0.25)];
+            const q3 = sorted[Math.floor(sorted.length * 0.75)];
+            
+            // Min, max, range
+            const min = sorted[0];
+            const max = sorted[sorted.length - 1];
+            const range = max - min;
+            
+            // Standard error
+            const stdError = stdDev / Math.sqrt(data.length);
+            
+            return {
+                n: data.length,
+                mean,
+                median,
+                stdDev,
+                variance,
+                min,
+                max,
+                range,
+                q1,
+                q3,
+                stdError
+            };
+        }
+        
+        // Perform linear regression
+        function linearRegression(x, y) {
+            if (x.length !== y.length || x.length < 2) {
+                return { error: "X and Y must have the same length and at least 2 data points" };
+            }
+            
+            const n = x.length;
+            
+            // Calculate means
+            const xMean = x.reduce((a, b) => a + b, 0) / n;
+            const yMean = y.reduce((a, b) => a + b, 0) / n;
+            
+            // Calculate sums
+            let ssx = 0, ssy = 0, sxy = 0;
+            for (let i = 0; i < n; i++) {
+                ssx += Math.pow(x[i] - xMean, 2);
+                ssy += Math.pow(y[i] - yMean, 2);
+                sxy += (x[i] - xMean) * (y[i] - yMean);
+            }
+            
+            // Regression coefficients
+            const slope = sxy / ssx;
+            const intercept = yMean - slope * xMean;
+            
+            // R-squared
+            const rSquared = Math.pow(sxy / Math.sqrt(ssx * ssy), 2);
+            
+            // Standard error of the estimate
+            let sse = 0;
+            for (let i = 0; i < n; i++) {
+                const yPred = slope * x[i] + intercept;
+                sse += Math.pow(y[i] - yPred, 2);
+            }
+            const stdError = Math.sqrt(sse / (n - 2));
+            
+            // Standard error of slope
+            const slopeStdError = stdError / Math.sqrt(ssx);
+            
+            // t-value for slope (for p-value calculation)
+            const tValue = slope / slopeStdError;
+            
+            // Calculate p-value using t-distribution approximation
+            const pValue = calculatePValue(tValue, n - 2);
+            
+            // Confidence intervals (95%)
+            const tCritical = 2.0; // Approximation for 95% CI with n > 30
+            const slopeCI = [slope - tCritical * slopeStdError, slope + tCritical * slopeStdError];
+            const interceptStdError = stdError * Math.sqrt(1/n + Math.pow(xMean, 2)/ssx);
+            const interceptCI = [intercept - tCritical * interceptStdError, intercept + tCritical * interceptStdError];
+            
+            return {
+                slope,
+                intercept,
+                rSquared,
+                stdError,
+                slopeStdError,
+                slopeCI,
+                interceptCI,
+                pValue,
+                equation: `y = ${slope.toFixed(4)}x + ${intercept.toFixed(4)}`
+            };
+        }
+        
+        // Calculate p-value from t-statistic (approximation)
+        function calculatePValue(t, df) {
+            // Simplified p-value calculation (two-tailed)
+            // Using approximation for t-distribution
+            const t2 = t * t;
+            const p = Math.exp(-0.5 * Math.log(1 + t2/df) * df) / (Math.sqrt(Math.PI * df) * (1 + t2/df));
+            return Math.min(1, 2 * p);
+        }
+        
+        // Perform t-test
+        function performTTest(data1, data2 = null, hypothesizedMean = 0, testType = 'two-sample') {
+            if (!data1 || data1.length === 0) return { error: "Data required for analysis" };
+            
+            if (testType === 'one-sample') {
+                // One-sample t-test
+                const stats = calculateDescriptiveStats(data1);
+                const n = data1.length;
+                const t = (stats.mean - hypothesizedMean) / (stats.stdDev / Math.sqrt(n));
+                const df = n - 1;
+                const pValue = calculatePValue(t, df);
+                
+                return {
+                    test: 'One-Sample T-Test',
+                    t,
+                    df,
+                    pValue,
+                    mean: stats.mean,
+                    hypothesizedMean,
+                    difference: stats.mean - hypothesizedMean,
+                    stdError: stats.stdError
+                };
+            } else {
+                // Two-sample t-test
+                if (!data2 || data2.length === 0) return { error: "Second sample required for two-sample test" };
+                
+                const stats1 = calculateDescriptiveStats(data1);
+                const stats2 = calculateDescriptiveStats(data2);
+                
+                const n1 = data1.length;
+                const n2 = data2.length;
+                
+                // Pooled standard deviation
+                const pooledVariance = ((n1 - 1) * stats1.variance + (n2 - 1) * stats2.variance) / (n1 + n2 - 2);
+                const pooledStdDev = Math.sqrt(pooledVariance);
+                
+                // Standard error of the difference
+                const stdErrorDiff = pooledStdDev * Math.sqrt(1/n1 + 1/n2);
+                
+                // t-statistic
+                const t = (stats1.mean - stats2.mean) / stdErrorDiff;
+                const df = n1 + n2 - 2;
+                const pValue = calculatePValue(t, df);
+                
+                return {
+                    test: testType === 'paired' ? 'Paired T-Test' : 'Two-Sample T-Test',
+                    t,
+                    df,
+                    pValue,
+                    mean1: stats1.mean,
+                    mean2: stats2.mean,
+                    difference: stats1.mean - stats2.mean,
+                    stdErrorDiff
+                };
+            }
+        }
+        
+        // Perform one-way ANOVA
+        function performANOVA(groups) {
+            if (groups.length < 2) return { error: "ANOVA requires at least 2 groups" };
+            
+            // Calculate overall mean
+            const allValues = groups.flat();
+            const overallMean = allValues.reduce((a, b) => a + b, 0) / allValues.length;
+            
+            // Calculate group statistics
+            const groupStats = groups.map(group => calculateDescriptiveStats(group));
+            
+            // Calculate SSB (between groups) and SSW (within groups)
+            let ssb = 0;
+            let ssw = 0;
+            
+            groups.forEach((group, i) => {
+                const groupMean = groupStats[i].mean;
+                ssb += group.length * Math.pow(groupMean - overallMean, 2);
+                
+                group.forEach(value => {
+                    ssw += Math.pow(value - groupMean, 2);
+                });
+            });
+            
+            const dfb = groups.length - 1;
+            const dfw = allValues.length - groups.length;
+            const msb = ssb / dfb;
+            const msw = ssw / dfw;
+            
+            // F-statistic
+            const f = msb / msw;
+            
+            // Calculate p-value (approximation)
+            const pValue = calculatePValue(Math.sqrt(f), dfb + dfw);
+            
+            return {
+                f,
+                dfb,
+                dfw,
+                pValue,
+                ssb,
+                ssw,
+                msb,
+                msw,
+                groupMeans: groupStats.map(stats => stats.mean),
+                groupSizes: groups.map(group => group.length)
+            };
+        }
+        
+        // Update chart with scatter plot data
+        function updateScatterChart(xData, yData, regression = null) {
+            if (!statChart) initChart();
+            
+            // Prepare data points
+            const dataPoints = [];
+            for (let i = 0; i < xData.length; i++) {
+                dataPoints.push({x: xData[i], y: yData[i]});
+            }
+            
+            // Create datasets
+            const datasets = [
+                {
+                    label: 'Data Points',
+                    data: dataPoints,
+                    backgroundColor: 'rgba(96, 165, 250, 0.7)',
+                    borderColor: 'rgba(96, 165, 250, 1)',
+                    pointRadius: 6,
+                    pointHoverRadius: 8,
+                    pointBorderWidth: 2,
+                    pointBorderColor: '#ffffff'
+                }
+            ];
+            
+            // Add regression line if available
+            if (regression && !regression.error) {
+                const regressionLine = [];
+                const xMin = Math.min(...xData);
+                const xMax = Math.max(...xData);
+                
+                regressionLine.push({
+                    x: xMin,
+                    y: regression.intercept + regression.slope * xMin
+                });
+                
+                regressionLine.push({
+                    x: xMax,
+                    y: regression.intercept + regression.slope * xMax
+                });
+                
+                datasets.push({
+                    label: `Regression Line: ${regression.equation}`,
+                    data: regressionLine,
+                    backgroundColor: 'rgba(239, 68, 68, 0)',
+                    borderColor: 'rgba(239, 68, 68, 1)',
+                    borderWidth: 3,
+                    pointRadius: 0,
+                    fill: false,
+                    type: 'line',
+                    tension: 0
+                });
+            }
+            
+            // Update chart
+            statChart.data.datasets = datasets;
+            statChart.options.scales.x.title.text = 'X (Independent Variable)';
+            statChart.options.scales.y.title.text = 'Y (Dependent Variable)';
+            statChart.type = 'scatter';
+            statChart.update();
+        }
+        
+        // Update chart with bar chart for group comparisons
+        function updateBarChart(groups, labels = []) {
+            if (!statChart) initChart();
+            
+            // Calculate group statistics
+            const groupStats = groups.map(group => calculateDescriptiveStats(group));
+            const groupMeans = groupStats.map(stats => stats.mean);
+            const groupErrors = groupStats.map(stats => stats.stdError);
+            
+            // Use provided labels or create default ones
+            const chartLabels = labels.length > 0 ? labels : groups.map((_, i) => `Group ${i+1}`);
+            
+            // Create datasets
+            const datasets = [
+                {
+                    label: 'Group Means',
+                    data: groupMeans,
+                    backgroundColor: [
+                        'rgba(96, 165, 250, 0.7)',
+                        'rgba(239, 68, 68, 0.7)',
+                        'rgba(34, 197, 94, 0.7)',
+                        'rgba(245, 158, 11, 0.7)',
+                        'rgba(168, 85, 247, 0.7)'
+                    ],
+                    borderColor: [
+                        'rgba(96, 165, 250, 1)',
+                        'rgba(239, 68, 68, 1)',
+                        'rgba(34, 197, 94, 1)',
+                        'rgba(245, 158, 11, 1)',
+                        'rgba(168, 85, 247, 1)'
+                    ],
+                    borderWidth: 2,
+                    barPercentage: 0.7
+                }
+            ];
+            
+            // Update chart
+            statChart.data.labels = chartLabels;
+            statChart.data.datasets = datasets;
+            statChart.options.scales.x.title.text = 'Groups';
+            statChart.options.scales.y.title.text = 'Mean Value';
+            statChart.type = 'bar';
+            statChart.update();
+        }
+        
+        // Update chart with histogram
+        function updateHistogram(data) {
+            if (!statChart) initChart();
+            
+            // Calculate histogram bins
+            const min = Math.min(...data);
+            const max = Math.max(...data);
+            const range = max - min;
+            const binCount = Math.min(10, Math.ceil(Math.sqrt(data.length)));
+            const binWidth = range / binCount;
+            
+            // Create bins
+            const bins = Array(binCount).fill(0);
+            const binLabels = [];
+            
+            for (let i = 0; i < binCount; i++) {
+                const binStart = min + i * binWidth;
+                const binEnd = min + (i + 1) * binWidth;
+                binLabels.push(`${binStart.toFixed(1)}-${binEnd.toFixed(1)}`);
+                
+                // Count values in this bin
+                bins[i] = data.filter(value => value >= binStart && value < binEnd).length;
+            }
+            
+            // Include max value in the last bin
+            bins[binCount - 1] += data.filter(value => value === max).length;
+            
+            // Create dataset
+            const datasets = [
+                {
+                    label: 'Frequency',
+                    data: bins,
+                    backgroundColor: 'rgba(96, 165, 250, 0.7)',
+                    borderColor: 'rgba(96, 165, 250, 1)',
+                    borderWidth: 1
+                }
+            ];
+            
+            // Update chart
+            statChart.data.labels = binLabels;
+            statChart.data.datasets = datasets;
+            statChart.options.scales.x.title.text = 'Value Range';
+            statChart.options.scales.y.title.text = 'Frequency';
+            statChart.type = 'bar';
+            statChart.update();
+        }
+        
+        // Format results for display
+        function formatResults(results, analysisType) {
+            let output = '';
+            
+            if (results.error) {
+                output = `Error: ${results.error}`;
+                return output;
+            }
+            
+            switch(analysisType) {
+                case 'descriptive':
+                    output = `📊 Descriptive Statistics:\n`;
+                    output += `========================\n`;
+                    output += `Sample size (n): ${results.n}\n`;
+                    output += `Mean: ${results.mean.toFixed(4)}\n`;
+                    output += `Median: ${results.median.toFixed(4)}\n`;
+                    output += `Standard Deviation: ${results.stdDev.toFixed(4)}\n`;
+                    output += `Variance: ${results.variance.toFixed(4)}\n`;
+                    output += `Minimum: ${results.min.toFixed(4)}\n`;
+                    output += `Maximum: ${results.max.toFixed(4)}\n`;
+                    output += `Range: ${results.range.toFixed(4)}\n`;
+                    output += `First Quartile (Q1): ${results.q1.toFixed(4)}\n`;
+                    output += `Third Quartile (Q3): ${results.q3.toFixed(4)}\n`;
+                    output += `Standard Error: ${results.stdError.toFixed(4)}\n`;
+                    break;
+                    
+                case 'linear-regression':
+                    output = `📈 Linear Regression Results:\n`;
+                    output += `==========================\n`;
+                    output += `Regression Equation: ${results.equation}\n`;
+                    output += `R-squared: ${results.rSquared.toFixed(4)}\n`;
+                    output += `Slope: ${results.slope.toFixed(4)} (95% CI: [${results.slopeCI[0].toFixed(4)}, ${results.slopeCI[1].toFixed(4)}])\n`;
+                    output += `Intercept: ${results.intercept.toFixed(4)} (95% CI: [${results.interceptCI[0].toFixed(4)}, ${results.interceptCI[1].toFixed(4)}])\n`;
+                    output += `Standard Error: ${results.stdError.toFixed(4)}\n`;
+                    output += `p-value: ${results.pValue.toFixed(4)}\n`;
+                    
+                    if (results.pValue < 0.05) {
+                        output += `\n✅ Conclusion: The relationship is statistically significant (p < 0.05).\n`;
+                    } else {
+                        output += `\n❌ Conclusion: The relationship is not statistically significant (p >= 0.05).\n`;
+                    }
+                    break;
+                    
+                case 'ttest-one':
+                case 'ttest-two':
+                case 'paired':
+                    output = `⚖️ ${results.test} Results:\n`;
+                    output += `==========================\n`;
+                    
+                    if (results.test === 'One-Sample T-Test') {
+                        output += `Sample Mean: ${results.mean.toFixed(4)}\n`;
+                        output += `Hypothesized Mean: ${results.hypothesizedMean.toFixed(4)}\n`;
+                        output += `Difference: ${results.difference.toFixed(4)}\n`;
+                    } else {
+                        output += `Group 1 Mean: ${results.mean1.toFixed(4)}\n`;
+                        output += `Group 2 Mean: ${results.mean2.toFixed(4)}\n`;
+                        output += `Difference: ${results.difference.toFixed(4)}\n`;
+                    }
+                    
+                    output += `t-statistic: ${results.t.toFixed(4)}\n`;
+                    output += `Degrees of Freedom: ${results.df}\n`;
+                    output += `p-value: ${results.pValue.toFixed(4)}\n`;
+                    
+                    const alpha = parseFloat(significanceLevel.value);
+                    if (results.pValue < alpha) {
+                        output += `\n✅ Conclusion: Reject the null hypothesis (p < ${alpha}).\n`;
+                    } else {
+                        output += `\n❌ Conclusion: Fail to reject the null hypothesis (p >= ${alpha}).\n`;
+                    }
+                    break;
+                    
+                case 'anova-oneway':
+                    output = `📊 One-Way ANOVA Results:\n`;
+                    output += `========================\n`;
+                    output += `F-statistic: ${results.f.toFixed(4)}\n`;
+                    output += `Between-groups DF: ${results.dfb}\n`;
+                    output += `Within-groups DF: ${results.dfw}\n`;
+                    output += `p-value: ${results.pValue.toFixed(6)}\n`;
+                    
+                    output += `\nGroup Means:\n`;
+                    results.groupMeans.forEach((mean, i) => {
+                        output += `Group ${i+1}: ${mean.toFixed(4)} (n=${results.groupSizes[i]})\n`;
+                    });
+                    
+                    output += `\nSum of Squares:\n`;
+                    output += `Between groups: ${results.ssb.toFixed(4)}\n`;
+                    output += `Within groups: ${results.ssw.toFixed(4)}\n`;
+                    output += `Total: ${(results.ssb + results.ssw).toFixed(4)}\n`;
+                    
+                    if (results.pValue < 0.05) {
+                        output += `\n✅ Conclusion: At least one group mean is significantly different (p < 0.05).\n`;
+                    } else {
+                        output += `\n❌ Conclusion: No significant difference between group means (p >= 0.05).\n`;
+                    }
+                    break;
+                    
+                case 'correlation':
+                    output = `🔗 Correlation Analysis:\n`;
+                    output += `========================\n`;
+                    output += `Pearson's r: ${results.correlation.toFixed(4)}\n`;
+                    output += `Sample size: ${results.n}\n`;
+                    output += `p-value: ${results.pValue.toFixed(4)}\n`;
+                    
+                    if (Math.abs(results.correlation) > 0.7) {
+                        output += `Strength: Strong correlation\n`;
+                    } else if (Math.abs(results.correlation) > 0.3) {
+                        output += `Strength: Moderate correlation\n`;
+                    } else {
+                        output += `Strength: Weak correlation\n`;
+                    }
+                    
+                    if (results.correlation > 0) {
+                        output += `Direction: Positive\n`;
+                    } else {
+                        output += `Direction: Negative\n`;
+                    }
+                    break;
+            }
+            
+            return output;
+        }
+        
+        // Handle tab switching
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const tabId = tab.getAttribute('data-tab');
+                
+                // Update active tab
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                
+                // Update active tab content
+                tabContents.forEach(content => {
+                    content.classList.remove('active');
+                    if (content.id === `${tabId}-tab`) {
+                        content.classList.add('active');
+                    }
+                });
+                
+                // Focus on first input in active tab
+                setTimeout(() => {
+                    const activeInput = document.querySelector(`#${tabId}-tab .data-input`);
+                    if (activeInput) {
+                        activeInput.focus();
+                    }
+                }, 100);
+            });
+        });
+        
+        // Handle analysis button clicks
+        analysisButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Set active button
+                analysisButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+                
+                const analysisType = button.getAttribute('data-analysis');
+                const data = parseData(dataInput.value);
+                
+                let results = {};
+                
+                switch(analysisType) {
+                    case 'descriptive':
+                        if (data.length === 0) {
+                            results = { error: "Please enter data first" };
+                        } else {
+                            results = calculateDescriptiveStats(data);
+                            updateHistogram(data);
+                        }
+                        break;
+                        
+                    case 'linear-regression':
+                        // Parse data for regression (expecting two lines)
+                        const lines = dataInput.value.split('\n').filter(line => line.trim() !== '');
+                        if (lines.length < 2) {
+                            results = { error: "For regression, enter X values on first line and Y values on second line" };
+                        } else {
+                            const xData = parseData(lines[0]);
+                            const yData = parseData(lines[1]);
+                            
+                            if (xData.length !== yData.length) {
+                                results = { error: "X and Y must have the same number of values" };
+                            } else {
+                                results = linearRegression(xData, yData);
+                                updateScatterChart(xData, yData, results);
+                            }
+                        }
+                        break;
+                        
+                    case 'ttest-one':
+                        if (data.length === 0) {
+                            results = { error: "Please enter data first" };
+                        } else {
+                            results = performTTest(data, null, 0, 'one-sample');
+                            updateHistogram(data);
+                        }
+                        break;
+                        
+                    case 'ttest-two':
+                        // Parse data for two-sample t-test (expecting two lines)
+                        const groups = parseMultipleGroups(dataInput.value);
+                        if (groups.length < 2) {
+                            results = { error: "For two-sample t-test, enter each group on a separate line" };
+                        } else {
+                            results = performTTest(groups[0], groups[1], 0, 'two-sample');
+                            const groupLabels = groupInput.value.split(',').map(l => l.trim()).filter(l => l !== '');
+                            updateBarChart([groups[0], groups[1]], groupLabels);
+                        }
+                        break;
+                        
+                    case 'anova-oneway':
+                        const anovaGroups = parseMultipleGroups(dataInput.value);
+                        if (anovaGroups.length < 2) {
+                            results = { error: "For ANOVA, enter at least 2 groups on separate lines" };
+                        } else {
+                            results = performANOVA(anovaGroups);
+                            const anovaLabels = groupInput.value.split(',').map(l => l.trim()).filter(l => l !== '');
+                            updateBarChart(anovaGroups, anovaLabels);
+                        }
+                        break;
+                        
+                    case 'correlation':
+                        // Parse data for correlation (expecting two lines)
+                        const corrLines = dataInput.value.split('\n').filter(line => line.trim() !== '');
+                        if (corrLines.length < 2) {
+                            results = { error: "For correlation, enter X values on first line and Y values on second line" };
+                        } else {
+                            const xData = parseData(corrLines[0]);
+                            const yData = parseData(corrLines[1]);
+                            
+                            if (xData.length !== yData.length) {
+                                results = { error: "X and Y must have the same number of values" };
+                            } else {
+                                // Calculate correlation
+                                const regression = linearRegression(xData, yData);
+                                const correlation = Math.sqrt(regression.rSquared) * (regression.slope > 0 ? 1 : -1);
+                                
+                                results = {
+                                    correlation,
+                                    n: xData.length,
+                                    pValue: regression.pValue
+                                };
+                                
+                                updateScatterChart(xData, yData, regression);
+                            }
+                        }
+                        break;
+                }
+                
+                // Display results
+                resultsContent.textContent = formatResults(results, analysisType);
+            });
+        });
+        
+        // Handle sample data buttons
+        sampleButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const sampleType = button.getAttribute('data-sample');
+                
+                switch(sampleType) {
+                    case 'regression':
+                        dataInput.value = "1, 2, 3, 4, 5, 6, 7, 8, 9, 10\n2.1, 3.8, 5.2, 7.1, 8.9, 10.5, 12.3, 14.2, 16.1, 17.9";
+                        groupInput.value = "X, Y";
+                        break;
+                        
+                    case 'ttest':
+                        dataInput.value = "12.5, 15.3, 14.2, 13.8, 16.1, 14.9, 13.5, 15.7\n14.8, 16.2, 15.7, 16.5, 17.1, 15.9, 16.8, 17.3";
+                        groupInput.value = "Control, Treatment";
+                        break;
+                        
+                    case 'anova':
+                        dataInput.value = "12, 14, 15, 13, 16, 14, 13\n18, 20, 19, 21, 17, 20, 19\n25, 23, 24, 22, 26, 24, 23";
+                        groupInput.value = "Group A, Group B, Group C";
+                        break;
+                        
+                    case 'clear':
+                        dataInput.value = "";
+                        groupInput.value = "";
+                        resultsContent.textContent = "Select an analysis to see results here.";
+                        if (statChart) {
+                            statChart.data.datasets = [];
+                            statChart.update();
+                        }
+                        break;
+                }
+                
+                // Focus on data input
+                dataInput.focus();
+            });
+        });
+        
+        // Handle test type change for hypothesis testing
+        testType.addEventListener('change', () => {
+            const type = testType.value;
+            
+            if (type === 'one-sample') {
+                hypothesisData2Container.style.display = 'none';
+            } else {
+                hypothesisData2Container.style.display = 'block';
+            }
+        });
+        
+        // Handle ANOVA groups count change
+        anovaGroupsCount.addEventListener('change', () => {
+            const count = parseInt(anovaGroupsCount.value);
+            
+            // Clear existing inputs
+            anovaInputs.innerHTML = '';
+            
+            // Create new inputs
+            for (let i = 0; i < count; i++) {
+                const div = document.createElement('div');
+                div.className = 'data-input-container';
+                
+                const label = document.createElement('label');
+                label.className = 'data-input-label';
+                label.textContent = `Group ${i+1} Data:`;
+                
+                const textarea = document.createElement('textarea');
+                textarea.className = 'anova-data data-input';
+                textarea.rows = 2;
+                textarea.placeholder = `Group ${i+1} data, e.g.: ${12 + i*5}, ${14 + i*5}, ${15 + i*5}, ${13 + i*5}, ${16 + i*5}`;
+                
+                div.appendChild(label);
+                div.appendChild(textarea);
+                anovaInputs.appendChild(div);
+            }
+        });
+        
+        // Run regression analysis
+        runRegression.addEventListener('click', () => {
+            const xData = parseData(regressionX.value);
+            const yData = parseData(regressionY.value);
+            
+            if (xData.length === 0 || yData.length === 0) {
+                resultsContent.textContent = "Error: Please enter both X and Y values";
+                return;
+            }
+            
+            if (xData.length !== yData.length) {
+                resultsContent.textContent = "Error: X and Y must have the same number of values";
+                return;
+            }
+            
+            const results = linearRegression(xData, yData);
+            resultsContent.textContent = formatResults(results, 'linear-regression');
+            
+            // Update chart
+            updateScatterChart(xData, yData, results);
+            
+            // Switch to results tab
+            document.querySelector('.tab[data-tab="input"]').click();
+        });
+        
+        // Clear regression data
+        clearRegression.addEventListener('click', () => {
+            regressionX.value = "";
+            regressionY.value = "";
+            regressionX.focus();
+        });
+        
+        // Run hypothesis test
+        runHypothesis.addEventListener('click', () => {
+            const data1 = parseData(hypothesisData1.value);
+            const data2 = testType.value !== 'one-sample' ? parseData(hypothesisData2.value) : null;
+            const mean = parseFloat(hypothesizedMean.value);
+            
+            if (data1.length === 0) {
+                resultsContent.textContent = "Error: Please enter data for Group 1";
+                return;
+            }
+            
+            if (testType.value !== 'one-sample' && (!data2 || data2.length === 0)) {
+                resultsContent.textContent = "Error: Please enter data for Group 2";
+                return;
+            }
+            
+            const results = performTTest(data1, data2, mean, testType.value);
+            resultsContent.textContent = formatResults(results, testType.value === 'one-sample' ? 'ttest-one' : testType.value);
+            
+            // Update chart
+            if (testType.value === 'one-sample') {
+                updateHistogram(data1);
+            } else {
+                const groupLabels = ['Group 1', 'Group 2'];
+                updateBarChart([data1, data2], groupLabels);
+            }
+            
+            // Switch to results tab
+            document.querySelector('.tab[data-tab="input"]').click();
+        });
+        
+        // Clear hypothesis data
+        clearHypothesis.addEventListener('click', () => {
+            hypothesisData1.value = "";
+            hypothesisData2.value = "";
+            hypothesisData1.focus();
+        });
+        
+        // Run ANOVA
+        runAnova.addEventListener('click', () => {
+            const anovaDataInputs = document.querySelectorAll('.anova-data');
+            const groups = [];
+            
+            anovaDataInputs.forEach(input => {
+                const data = parseData(input.value);
+                if (data.length > 0) {
+                    groups.push(data);
+                }
+            });
+            
+            if (groups.length < 2) {
+                resultsContent.textContent = "Error: ANOVA requires at least 2 groups with data";
+                return;
+            }
+            
+            const results = performANOVA(groups);
+            resultsContent.textContent = formatResults(results, 'anova-oneway');
+            
+            // Update chart
+            const labels = groups.map((_, i) => `Group ${i+1}`);
+            updateBarChart(groups, labels);
+            
+            // Switch to results tab
+            document.querySelector('.tab[data-tab="input"]').click();
+        });
+        
+        // Clear ANOVA data
+        clearAnova.addEventListener('click', () => {
+            const anovaDataInputs = document.querySelectorAll('.anova-data');
+            anovaDataInputs.forEach(input => {
+                input.value = "";
+            });
+            anovaDataInputs[0].focus();
+        });
+        
+        // Initialize chart and set up on load
+        window.addEventListener('DOMContentLoaded', () => {
+            initChart();
+            dataInput.focus();
+            
+            // Set initial sample data
+            sampleButtons[0].click(); // Click regression sample
+        });
+    </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Statistical Analyzer",
+  "description": "Online statistical analyzer tool to perform regression analysis, hypothesis testing, and ANOVA quickly and accurately.",
+  "applicationCategory": "UtilityApplication",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<!-- ================= HELP & INFORMATION SECTION ================= -->
+<section class="converter-section" style="margin-top:40px;border-radius:20px;">
+
+<h2 class="section-title">
+    <i class="fas fa-question-circle"></i> Help & Information
+</h2>
+
+<!-- ================= WHAT IS THIS TOOL ================= -->
+<div style="margin-bottom:30px;">
+    <h3 style="color:#4cc9f0;border-bottom:2px solid #415a77;padding-bottom:8px;">
+        <i class="fas fa-info-circle"></i> What Is This Tool?
+    </h3>
+    <div style="background:#1b263b;padding:20px;border-radius:10px;border:1px solid #415a77;">
+        <p style="color:#caf0f8;line-height:1.6;">
+            The Statistical Analyzer Tool is designed to perform advanced statistical analysis including regression analysis, hypothesis testing, and ANOVA. It helps users analyze data, identify relationships between variables, and make data-driven decisions with accurate results. This tool is ideal for students, researchers, and data analysts who need quick and reliable statistical insights without complex software.
+        </p>
+    </div>
+</div>
+
+<!-- ================= HOW IT WORKS ================= -->
+<div style="margin-bottom:30px;">
+    <h3 style="color:#4cc9f0;border-bottom:2px solid #415a77;padding-bottom:8px;">
+        <i class="fas fa-cogs"></i> How It Works
+    </h3>
+    <div style="background:#1b263b;padding:20px;border-radius:10px;border:1px solid #415a77;">
+        <ul style="color:#caf0f8;line-height:1.7;margin-left:20px;">
+            <li>Enter the dataset values, seperated by comma</li>
+            <li>Select the method</li>
+            <li>Click the calculate button</li>
+            <li>Calculted value is displayed instantly</li>
+        </ul>
+    </div>
+</div>
+
+<!-- ================= WHY USE IT ================= -->
+<div style="margin-bottom:30px;">
+    <h3 style="color:#4cc9f0;border-bottom:2px solid #415a77;padding-bottom:8px;">
+        <i class="fas fa-star"></i> Why Use This Tool?
+    </h3>
+    <div style="background:rgba(76,201,240,.05);padding:25px;border-radius:10px;border-left:4px solid #4cc9f0;">
+        <ul style="color:#caf0f8;line-height:1.7;margin-left:20px;">
+            <li>100% free and easy to use</li>
+            <li>Fast and accurate currency conversion</li>
+            <li>Works on desktop and mobile devices</li>
+            <li>No signup or login required</li>
+            <li>Students, researchers, analysts, and professionals</li>
+        </ul>
+    </div>
+</div>
+
+<!-- ================= FAQ SECTION (ALL OPEN) ================= -->
+<div style="margin-bottom:30px;">
+    <h3 style="color:#4cc9f0;border-bottom:2px solid #415a77;padding-bottom:8px;">
+        <i class="fas fa-comments"></i> Frequently Asked Questions
+    </h3>
+
+    <div class="faq-container" style="background:#1b263b;border-radius:10px;overflow:hidden;">
+
+        <div class="faq-item active">
+            <button class="faq-question">
+                What analyses does this tool perform?
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+                <p>It performs regression analysis, hypothesis testing (such as t-tests), and Analysis of Variance (ANOVA).</p>
+            </div>
+        </div>
+
+        <div class="faq-item active">
+            <button class="faq-question">
+                Is this tool free to use?
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+                <p>Yes, the tool is completely free with no usage limits.</p>
+            </div>
+        </div>
+
+        <div class="faq-item active">
+            <button class="faq-question">
+                Do I need prior statistical knowledge to use it?
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+                <p>You can use it for estimates, but final rates should be verified with your bankBasic understanding of statistics is helpful, but the tool is designed to be user-friendly for beginners as well..</p>
+            </div>
+        </div>
+
+        <div class="faq-item active">
+            <button class="faq-question">
+                Does it work on mobile devices?
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+                <p>Yes, this tool is fully responsive and mobile-friendly.</p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- ================= TRY OTHER TOOLS ================= -->
+<div style="margin-bottom:40px;">
+    <h3 style="color:#4cc9f0;border-bottom:2px solid #415a77;padding-bottom:8px;">
+        <i class="fas fa-tools"></i> Try Our Other Tools
+    </h3>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;">
+
+        <div class="tool-card">
+            <i class="fas fa-calculator"></i>
+            <h4>Loan Calculator</h4>
+            <p>Perform advanced financial and loan calculations.</p>
+            <a href="https://numeratools.blogspot.com/p/loan-calculator-payment-amortization.html" style="display:inline-block;margin-top:10px;background:#4361ee;color:#fff;padding:10px 20px;border-radius:25px;text-decoration:none;font-weight:600;">
+                Open Tool
+            </a>
+        </div>
+
+        <div class="tool-card">
+            <i class="fas fa-chart-line"></i>
+            <h4>Password generator</h4>
+            <p>Create strong passwords easily.</p>
+            <a href="https://numeratools.blogspot.com/p/password-generator-margin-0-padding-0.html" style="display:inline-block;margin-top:10px;background:#4361ee;color:#fff;padding:10px 20px;border-radius:25px;text-decoration:none;font-weight:600;">
+                Open Tool
+            </a>
+        </div>
+
+        <div class="tool-card">
+            <i class="fas fa-file-invoice-dollar"></i>
+            <h4>Probability simulator</h4>
+            <p>Estimate multiple outcomes fo a single event.</p>
+            <a href="https://numeratools.blogspot.com/p/probability-simulator-statistical.html" style="display:inline-block;margin-top:10px;background:#4361ee;color:#fff;padding:10px 20px;border-radius:25px;text-decoration:none;font-weight:600;">
+                Open Tool
+            </a>
+        </div>
+
+    </div>
+</div>
+
+</section>
+
+<!-- ================= CSS ================= -->
+<style>
+.faq-question{
+    width:100%;
+    background:none;
+    border:none;
+    padding:20px;
+    color:#caf0f8;
+    font-weight:600;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    cursor:pointer;
+}
+.faq-answer{
+    padding:10px 20px 20px;
+    color:#8d99ae;
+    line-height:1.6;
+}
+.tool-card{
+    background:#1b263b;
+    border:1px solid #415a77;
+    border-radius:10px;
+    padding:20px;
+    text-decoration:none;
+    color:#caf0f8;
+    transition:.3s;
+}
+.tool-card:hover{
+    transform:translateY(-5px);
+    border-color:#4cc9f0;
+}
+.tool-card i{
+    font-size:1.4rem;
+    color:#4cc9f0;
+    margin-bottom:10px;
+    display:block;
+}
+.tool-card a{
+    transition:.3s;
+}
+.tool-card a:hover{
+    background:#3a56d4;
+}
+</style>

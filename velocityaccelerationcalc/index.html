@@ -1,0 +1,527 @@
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Kinematics Pro | Velocity & Acceleration Calculator</title>
+  <style>
+    
+    /* main card */
+    .calculator-card {
+      max-width: 780px;
+      width: 100%;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(0px);
+      border-radius: 2.5rem;
+      box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.3), 0 4px 12px rgba(0, 0, 0, 0.05);
+      overflow: hidden;
+      transition: all 0.2s ease;
+    }
+
+    /* header section */
+    .app-header {
+      background: #0b2b44;
+      padding: 1.6rem 2rem;
+      color: white;
+    }
+
+    .app-header h1 {
+      font-size: 1.9rem;
+      font-weight: 600;
+      letter-spacing: -0.3px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .app-header h1 span {
+      background: #ffb74d;
+      font-size: 1rem;
+      padding: 0.2rem 0.8rem;
+      border-radius: 40px;
+      color: #1e2a3a;
+      font-weight: 500;
+    }
+
+    .app-header p {
+      margin-top: 0.5rem;
+      opacity: 0.85;
+      font-size: 0.95rem;
+    }
+
+    /* main content */
+    .form-container {
+      padding: 2rem 2rem 1.8rem;
+    }
+
+    /* input grid */
+    .inputs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.4rem;
+      margin-bottom: 2rem;
+    }
+
+    .input-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .input-field label {
+      font-weight: 600;
+      color: #1f3b4c;
+      font-size: 0.9rem;
+      letter-spacing: -0.2px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .input-field label i {
+      font-style: normal;
+      font-weight: 500;
+      background: #eef2f8;
+      padding: 2px 8px;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      color: #0b2b44;
+    }
+
+    .input-field input {
+      background: #f8fafd;
+      border: 1.5px solid #dce5ec;
+      border-radius: 1.2rem;
+      padding: 0.85rem 1rem;
+      font-size: 1rem;
+      font-weight: 500;
+      transition: all 0.2s;
+      outline: none;
+      color: #0a1c2a;
+    }
+
+    .input-field input:focus {
+      border-color: #2c7da0;
+      box-shadow: 0 0 0 3px rgba(44, 125, 160, 0.2);
+      background: white;
+    }
+
+    .input-field input::placeholder {
+      color: #9aabb8;
+      font-weight: 400;
+    }
+
+    /* button group */
+    .action-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      justify-content: center;
+    }
+
+    .calc-btn {
+      background: #1f6392;
+      border: none;
+      padding: 0.8rem 1.6rem;
+      border-radius: 3rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: white;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      flex: 1 0 auto;
+      min-width: 150px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .calc-btn:hover {
+      background: #0e4b6e;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+    }
+
+    .calc-btn:active {
+      transform: translateY(1px);
+    }
+
+    .reset-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: space-between;
+      margin-bottom: 2rem;
+      border-top: 1px solid #e2edf2;
+      padding-top: 1.5rem;
+    }
+
+    .secondary-btn {
+      background: #eef2f8;
+      color: #1f4e6e;
+      border: 1px solid #cbdbe0;
+      box-shadow: none;
+    }
+
+    .secondary-btn:hover {
+      background: #e2e9f2;
+      color: #0a3146;
+      transform: translateY(-1px);
+    }
+
+    /* results panel */
+    .results-panel {
+      background: #f1f6fc;
+      border-radius: 1.8rem;
+      padding: 1.3rem 1.6rem;
+      margin-top: 0.5rem;
+    }
+
+    .results-title {
+      font-weight: 700;
+      color: #0f3b4f;
+      margin-bottom: 1rem;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-left: 4px solid #2c7da0;
+      padding-left: 14px;
+    }
+
+    .result-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+    }
+
+    .result-item {
+      background: white;
+      border-radius: 1.3rem;
+      padding: 1rem 1.2rem;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+      transition: all 0.1s;
+      border: 1px solid #e2edf2;
+    }
+
+    .result-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 600;
+      color: #5f7f95;
+      margin-bottom: 0.5rem;
+    }
+
+    .result-value {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #124263;
+      word-break: break-word;
+      line-height: 1.2;
+    }
+
+    .result-value small {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #6482a0;
+    }
+
+    .error-message-style {
+      color: #c7362b;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .formula-note {
+      margin-top: 1.2rem;
+      font-size: 0.7rem;
+      text-align: center;
+      color: #5f7c95;
+      border-top: 1px solid #e0edf3;
+      padding-top: 1rem;
+    }
+
+    footer {
+      background: #f9fbfd;
+      padding: 0.8rem 2rem;
+      text-align: center;
+      font-size: 0.7rem;
+      color: #6b8aa5;
+      border-top: 1px solid #e4eef5;
+    }
+
+    @media (max-width: 550px) {
+      body {
+        padding: 1rem;
+      }
+      .form-container {
+        padding: 1.5rem;
+      }
+      .result-value {
+        font-size: 1.3rem;
+      }
+      .calc-btn {
+        padding: 0.7rem 1rem;
+        font-size: 0.85rem;
+      }
+      .app-header h1 {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="calculator-card">
+  <div class="app-header">
+    <h1>
+      ⚡ Velocity / Acceleration 
+      <span>Kinematics Pro</span>
+    </h1>
+    <p>Solve for final velocity, acceleration, or displacement using kinematics equations</p>
+  </div>
+
+  <div class="form-container">
+    <!-- Input fields grid -->
+    <div class="inputs-grid">
+      <div class="input-field">
+        <label>🚀 Initial Velocity (u) <i>m/s</i></label>
+        <input type="number" id="u" step="any" placeholder="e.g., 0, 5.5" autofocus>
+      </div>
+      <div class="input-field">
+        <label>🎯 Final Velocity (v) <i>m/s</i></label>
+        <input type="number" id="v" step="any" placeholder="e.g., 19.6, 30">
+      </div>
+      <div class="input-field">
+        <label>📈 Acceleration (a) <i>m/s²</i></label>
+        <input type="number" id="a" step="any" placeholder="e.g., 9.8, -2">
+      </div>
+      <div class="input-field">
+        <label>⏱️ Time (t) <i>seconds</i></label>
+        <input type="number" id="t" step="any" placeholder="e.g., 2, 5.5">
+      </div>
+    </div>
+
+    <!-- Main calculation buttons -->
+    <div class="action-buttons">
+      <button class="calc-btn" id="btnFinalVelocity">➡️ Final Velocity (v = u + a·t)</button>
+      <button class="calc-btn" id="btnAcceleration">📊 Acceleration (a = Δv / t)</button>
+      <button class="calc-btn" id="btnDisplacement">📍 Displacement (s = u·t + ½·a·t²)</button>
+    </div>
+
+    <!-- Reset & Example buttons -->
+    <div class="reset-group">
+      <button class="calc-btn secondary-btn" id="resetBtn">🗑️ Clear all fields</button>
+      <button class="calc-btn secondary-btn" id="exampleBtn">✨ Load example (free fall)</button>
+    </div>
+
+    <!-- Results section -->
+    <div class="results-panel">
+      <div class="results-title">
+        📐 Calculated results
+      </div>
+      <div class="result-cards">
+        <div class="result-item">
+          <div class="result-label">FINAL VELOCITY (v)</div>
+          <div class="result-value" id="resultFinalVelocity">— <small>m/s</small></div>
+        </div>
+        <div class="result-item">
+          <div class="result-label">ACCELERATION (a)</div>
+          <div class="result-value" id="resultAcceleration">— <small>m/s²</small></div>
+        </div>
+        <div class="result-item">
+          <div class="result-label">DISPLACEMENT (Δx)</div>
+          <div class="result-value" id="resultDisplacement">— <small>m</small></div>
+        </div>
+      </div>
+      <div class="formula-note">
+        ⚡ v = u + a·t  |  a = (v - u)/t  |  s = u·t + ½·a·t²  |  First input autofocus enabled
+      </div>
+    </div>
+  </div>
+  <footer>
+    Kinematic calculator • Real‑time validation • responsive design
+  </footer>
+</div>
+
+<script>
+  (function() {
+    // DOM elements
+    const uInput = document.getElementById('u');
+    const vInput = document.getElementById('v');
+    const aInput = document.getElementById('a');
+    const tInput = document.getElementById('t');
+
+    const resultFinalVel = document.getElementById('resultFinalVelocity');
+    const resultAccel = document.getElementById('resultAcceleration');
+    const resultDisp = document.getElementById('resultDisplacement');
+
+    // Helper: get numeric value from input, returns NaN if empty or invalid
+    function getNumber(id) {
+      const element = document.getElementById(id);
+      if (!element) return NaN;
+      let val = element.value.trim();
+      if (val === "") return NaN;
+      const num = parseFloat(val);
+      return isNaN(num) ? NaN : num;
+    }
+
+    // Helper: update result element with formatted value or error
+    function setResult(element, value, unit, isError = false) {
+      if (isError || value === null || (typeof value === 'number' && isNaN(value))) {
+        element.innerHTML = `<span class="error-message-style">⚠️ Invalid input</span> <small>${unit}</small>`;
+        return;
+      }
+      if (typeof value === 'number') {
+        // Format to 4 decimal places but trim trailing zeros
+        let formatted = value.toFixed(6).replace(/\.?0+$/, '');
+        if (formatted.endsWith('.')) formatted = formatted.slice(0, -1);
+        element.innerHTML = `${formatted} <small>${unit}</small>`;
+      } else {
+        element.innerHTML = `— <small>${unit}</small>`;
+      }
+    }
+
+    // Compute FINAL VELOCITY using u, a, t
+    function computeFinalVelocity() {
+      const u = getNumber('u');
+      const a = getNumber('a');
+      const t = getNumber('t');
+      
+      if (isNaN(u) || isNaN(a) || isNaN(t)) {
+        setResult(resultFinalVel, null, 'm/s', true);
+        return;
+      }
+      const v = u + a * t;
+      // guard against extreme floating issues, show value
+      setResult(resultFinalVel, v, 'm/s', false);
+    }
+
+    // Compute ACCELERATION using u, v, t
+    function computeAcceleration() {
+      const u = getNumber('u');
+      const v = getNumber('v');
+      const t = getNumber('t');
+      
+      if (isNaN(u) || isNaN(v) || isNaN(t)) {
+        setResult(resultAccel, null, 'm/s²', true);
+        return;
+      }
+      if (t === 0) {
+        resultAccel.innerHTML = `<span class="error-message-style">⛔ Time cannot be zero</span> <small>m/s²</small>`;
+        return;
+      }
+      const a = (v - u) / t;
+      setResult(resultAccel, a, 'm/s²', false);
+    }
+
+    // Compute DISPLACEMENT using u, a, t
+    function computeDisplacement() {
+      const u = getNumber('u');
+      const a = getNumber('a');
+      const t = getNumber('t');
+      
+      if (isNaN(u) || isNaN(a) || isNaN(t)) {
+        setResult(resultDisp, null, 'm', true);
+        return;
+      }
+      // s = u*t + (1/2)*a*t^2
+      const s = u * t + 0.5 * a * t * t;
+      setResult(resultDisp, s, 'm', false);
+    }
+
+    // Clear all inputs and reset results to neutral state
+    function resetAllFields() {
+      uInput.value = '';
+      vInput.value = '';
+      aInput.value = '';
+      tInput.value = '';
+      
+      // reset result displays to empty placeholder
+      resultFinalVel.innerHTML = '— <small>m/s</small>';
+      resultAccel.innerHTML = '— <small>m/s²</small>';
+      resultDisplacement.innerHTML = '— <small>m</small>';
+      
+      // Set focus to first input (autofocus behavior)
+      uInput.focus();
+    }
+
+    // Load realistic example: free fall from rest, u=0, a=9.8, t=2, then v=19.6
+    function loadExample() {
+      uInput.value = '0';
+      vInput.value = '19.6';       // initial final velocity to demonstrate acceleration compute
+      aInput.value = '9.8';
+      tInput.value = '2';
+      
+      // Optionally also show computed results for consistency? We'll just fill fields,
+      // but not auto-calculate (user can click any button). However to be intuitive,
+      // we optionally prefill results if needed, but better not to override expectations.
+      // But we also reset results to keep clean
+      resultFinalVel.innerHTML = '— <small>m/s</small>';
+      resultAccel.innerHTML = '— <small>m/s²</small>';
+      resultDisplacement.innerHTML = '— <small>m</small>';
+      
+      // Focus remains on first input
+      uInput.focus();
+    }
+
+    // Attach event listeners to buttons
+    document.getElementById('btnFinalVelocity').addEventListener('click', () => {
+      computeFinalVelocity();
+    });
+    document.getElementById('btnAcceleration').addEventListener('click', () => {
+      computeAcceleration();
+    });
+    document.getElementById('btnDisplacement').addEventListener('click', () => {
+      computeDisplacement();
+    });
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      resetAllFields();
+    });
+    document.getElementById('exampleBtn').addEventListener('click', () => {
+      loadExample();
+    });
+
+    // Additional UX: pressing Enter in any input? not mandatory but nice: optional improvement
+    // Allow Enter key on any field to trigger a contextual compute? Instead, we can add 'keypress' 
+    // but better not to interfere, but we attach a global helper? Not needed to keep clean.
+    // However we allow quick compute: just optional but focus and smooth.
+    // Also ensures that input fields accept numeric with step any.
+    
+    // To provide more fluid feedback, we add also event listeners for realtime? 
+    // Not required, but we keep only button-based to avoid confusion. But we also ensure
+    // that initial focus is set explicitly, though autofocus attribute already ensures that,
+    // but after reset or example we also set focus (done).
+    
+    // For extra robustness, when page loads, ensure first input autofocus (attribute works)
+    // plus fallback:
+    window.addEventListener('DOMContentLoaded', () => {
+      // Autofocus attribute already present, but for safety with dynamic JS:
+      if (uInput && document.activeElement !== uInput) {
+        uInput.focus();
+      }
+      // initial result placeholders are neutral.
+      // Also prefill no numbers by default (clean state), but we keep empty.
+      // However we could also set placeholder values for better onboarding.
+      // But better to leave empty: user experience with clear example button.
+      // Ensure final velocity and acceleration results are ready but empty.
+    });
+    
+    // little extra: highlight any invalid states visually with border? optional, not needed.
+    // Add proper precision handling for large numbers: no issues.
+
+    // Edge protection: manually show messages when inputs produce huge numbers, but toFixed handles.
+    // For acceleration compute we also check division by zero already.
+    // Also if time is negative, it's allowed mathematically, but we just compute.
+    // Add additional warning for negative time? not needed.
+
+    // After any compute, we preserve focus on the field that was used? no, but fine.
+    // Also add small touch: user can press 'example' to see typical physics.
+  })();
+</script>
+</body>

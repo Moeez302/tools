@@ -1,0 +1,1009 @@
+
+<head>
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI Calculator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+       
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background-color: #f8f9fa;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(to right, #00b4db, #0083b0);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+        }
+        
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .calculator-section {
+            padding: 30px;
+        }
+        
+        .input-group {
+            margin-bottom: 25px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #0c2461;
+            font-size: 1.1rem;
+        }
+        
+        .input-with-icon {
+            position: relative;
+            margin-bottom: 20px;
+        }
+        
+        .input-with-icon i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #0083b0;
+            font-size: 1.2rem;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 15px 15px 15px 50px;
+            font-size: 1.1rem;
+            border: 2px solid #00b4db;
+            border-radius: 10px;
+            background-color: white;
+            color: #333;
+            transition: all 0.3s;
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: #0c2461;
+            box-shadow: 0 0 0 3px rgba(0, 180, 219, 0.3);
+        }
+        
+        .unit-select {
+            width: 80px;
+            padding-left: 10px;
+            margin-left: 10px;
+        }
+        
+        .input-row {
+            display: flex;
+            align-items: flex-end;
+            gap: 15px;
+        }
+        
+        .input-row .input-with-icon {
+            flex: 1;
+            margin-bottom: 0;
+        }
+        
+        .calculate-btn {
+            background: linear-gradient(to right, #00b4db, #0083b0);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 20px;
+            transition: all 0.3s;
+        }
+        
+        .calculate-btn:hover {
+            background: linear-gradient(to right, #0083b0, #006a8e);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .calculate-btn:active {
+            transform: translateY(0);
+        }
+        
+        .result-section {
+            background: linear-gradient(to right, #00b4db, #0083b0);
+            border-radius: 10px;
+            padding: 25px;
+            color: white;
+            text-align: center;
+            margin-top: 30px;
+            display: none;
+        }
+        
+        .result-section.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .bmi-value {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin: 10px 0;
+        }
+        
+        .bmi-category {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .bmi-category-icon {
+            font-size: 2rem;
+        }
+        
+        .bmi-table {
+            margin-top: 30px;
+            width: 100%;
+            border-collapse: collapse;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .bmi-table th {
+            background-color: #0c2461;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        .bmi-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .bmi-table tr:nth-child(even) {
+            background-color: #f0f8ff;
+        }
+        
+        .bmi-table tr:nth-child(odd) {
+            background-color: white;
+        }
+        
+        .bmi-table tr:hover {
+            background-color: #e8f4fc;
+        }
+        
+        .bmi-table tr.current-category {
+            background-color: #00b4db;
+            color: white;
+            font-weight: 600;
+        }
+        
+        .category-indicator {
+            display: inline-block;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+        
+        .category-underweight { background-color: #3498db; }
+        .category-normal { background-color: #2ecc71; }
+        .category-overweight { background-color: #f39c12; }
+        .category-obese { background-color: #e74c3c; }
+        
+        .bmi-description {
+            margin-top: 15px;
+            font-size: 1rem;
+            line-height: 1.5;
+            opacity: 0.9;
+        }
+        
+        .error-message {
+            color: #e74c3c;
+            font-size: 0.9rem;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        .how-to-use-section {
+            padding: 30px;
+            background-color: #e8f4fc;
+            border-top: 3px solid #00b4db;
+        }
+        
+        .how-to-use-section h2 {
+            color: #0c2461;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #00b4db;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .how-to-use-content {
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+        
+        .how-to-use-content ul {
+            margin-left: 20px;
+            margin-top: 15px;
+        }
+        
+        .how-to-use-content li {
+            margin-bottom: 12px;
+            color: #0c2461;
+            padding-left: 5px;
+        }
+        
+        .how-to-use-content strong {
+            color: #0083b0;
+        }
+        
+        .tip-box {
+            background-color: #00b4db;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border-left: 5px solid #0c2461;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                border-radius: 10px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .calculator-section, .how-to-use-section {
+                padding: 20px;
+            }
+            
+            .input-row {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 15px;
+            }
+            
+            .unit-select {
+                width: 100%;
+                margin-left: 0;
+                margin-top: 5px;
+            }
+            
+            .bmi-value {
+                font-size: 2.8rem;
+            }
+            
+            .how-to-use-content {
+                padding: 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .bmi-table {
+                font-size: 0.9rem;
+            }
+            
+            .bmi-table th,
+            .bmi-table td {
+                padding: 10px;
+            }
+            
+            .how-to-use-content ul {
+                margin-left: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>BMI Calculator</h1>
+            <p class="subtitle">Calculate your Body Mass Index using your weight and height</p>
+        </header>
+        
+        <section class="calculator-section">
+            <!-- Weight Input (First - with autofocus) -->
+            <div class="input-group">
+                <label for="weight-input">
+                    <i class="fas fa-weight-hanging"></i> Weight
+                </label>
+                <div class="input-row">
+                    <div class="input-with-icon">
+                        <i class="fas fa-weight-scale"></i>
+                        <input type="number" id="weight-input" placeholder="Enter your weight" step="0.1" min="20" max="300" autofocus>
+                    </div>
+                    <select id="weight-unit" class="unit-select">
+                        <option value="kg">kg</option>
+                        <option value="lbs">lbs</option>
+                    </select>
+                </div>
+                <div class="error-message" id="weight-error">Please enter a valid weight (20-300)</div>
+            </div>
+            
+            <!-- Height Input (Second) -->
+            <div class="input-group">
+                <label for="height-input">
+                    <i class="fas fa-ruler-vertical"></i> Height
+                </label>
+                <div class="input-row">
+                    <div class="input-with-icon">
+                        <i class="fas fa-ruler"></i>
+                        <input type="number" id="height-input" placeholder="Enter your height" step="0.1" min="50" max="250">
+                    </div>
+                    <select id="height-unit" class="unit-select">
+                        <option value="cm">cm</option>
+                        <option value="m">m</option>
+                        <option value="in">inches</option>
+                        <option value="ft">feet</option>
+                    </select>
+                </div>
+                <div class="error-message" id="height-error">Please enter a valid height (50-250)</div>
+            </div>
+            
+            <button class="calculate-btn" id="calculate-bmi-btn">
+                <i class="fas fa-calculator"></i> Calculate BMI
+            </button>
+            
+            <div class="result-section" id="result-section">
+                <h3>Your BMI Result</h3>
+                <div class="bmi-value" id="bmi-value">--</div>
+                <div class="bmi-category">
+                    <span class="bmi-category-icon" id="bmi-category-icon"></span>
+                    <span id="bmi-category-text">Enter your details above</span>
+                </div>
+                <p class="bmi-description" id="bmi-description">Your BMI category and health information will appear here after calculation.</p>
+                
+                <table class="bmi-table">
+                    <thead>
+                        <tr>
+                            <th width="50">Category</th>
+                            <th>BMI Range</th>
+                            <th>Health Risk</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr id="underweight-row">
+                            <td><span class="category-indicator category-underweight"></span>Underweight</td>
+                            <td>&lt; 18.5</td>
+                            <td>Increased health risk</td>
+                        </tr>
+                        <tr id="normal-row">
+                            <td><span class="category-indicator category-normal"></span>Normal</td>
+                            <td>18.5 - 24.9</td>
+                            <td>Lowest health risk</td>
+                        </tr>
+                        <tr id="overweight-row">
+                            <td><span class="category-indicator category-overweight"></span>Overweight</td>
+                            <td>25 - 29.9</td>
+                            <td>Increased health risk</td>
+                        </tr>
+                        <tr id="obese-row">
+                            <td><span class="category-indicator category-obese"></span>Obese</td>
+                            <td>≥ 30</td>
+                            <td>High health risk</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        
+        <section class="how-to-use-section">
+            <h2><i class="fas fa-info-circle"></i> How to Use This Calculator</h2>
+            <div class="how-to-use-content">
+                <p>Follow these simple steps to calculate your Body Mass Index (BMI):</p>
+                <ul>
+                    <li><strong>Step 1:</strong> Enter your weight in the first input field. The cursor will automatically focus here when the page loads.</li>
+                    <li><strong>Step 2:</strong> Select your weight unit (kilograms or pounds) from the dropdown menu next to the weight input.</li>
+                    <li><strong>Step 3:</strong> Enter your height in the second input field.</li>
+                    <li><strong>Step 4:</strong> Select your height unit (centimeters, meters, inches, or feet) from the dropdown menu.</li>
+                    <li><strong>Step 5:</strong> Click the "Calculate BMI" button or press Enter in any input field to calculate your BMI.</li>
+                    <li><strong>Step 6:</strong> View your BMI result and see where you fall on the BMI scale in the comparison table.</li>
+                </ul>
+                
+                <div class="tip-box">
+                    <p><i class="fas fa-lightbulb"></i> <strong>Tip for Accurate Results:</strong> For the most accurate BMI calculation:</p>
+                    <ul style="margin-left: 20px; margin-top: 8px;">
+                        <li>Measure your height without shoes</li>
+                        <li>Measure your weight with minimal clothing</li>
+                        <li>Use consistent units for all measurements</li>
+                    </ul>
+                </div>
+                
+                <p style="margin-top: 20px; color: #0c2461; font-weight: 600;">
+                    <i class="fas fa-chart-line"></i> The BMI scale helps you understand if your weight is in a healthy range for your height.
+                </p>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // DOM Elements
+        const weightInput = document.getElementById('weight-input');
+        const heightInput = document.getElementById('height-input');
+        const heightUnit = document.getElementById('height-unit');
+        const weightUnit = document.getElementById('weight-unit');
+        const calculateBtn = document.getElementById('calculate-bmi-btn');
+        const resultSection = document.getElementById('result-section');
+        const bmiValue = document.getElementById('bmi-value');
+        const bmiCategoryText = document.getElementById('bmi-category-text');
+        const bmiCategoryIcon = document.getElementById('bmi-category-icon');
+        const bmiDescription = document.getElementById('bmi-description');
+        const weightError = document.getElementById('weight-error');
+        const heightError = document.getElementById('height-error');
+        
+        // BMI category rows
+        const underweightRow = document.getElementById('underweight-row');
+        const normalRow = document.getElementById('normal-row');
+        const overweightRow = document.getElementById('overweight-row');
+        const obeseRow = document.getElementById('obese-row');
+        
+        // Track if user has calculated before (for auto-scroll)
+        let hasCalculated = false;
+        
+        // BMI categories with descriptions
+        const bmiCategories = [
+            { 
+                min: 0, 
+                max: 18.4, 
+                category: "Underweight", 
+                icon: "fa-solid fa-person-walking", 
+                color: "#3498db", 
+                description: "You may need to gain weight. Consider consulting a healthcare provider for guidance on healthy weight gain.",
+                row: underweightRow,
+                className: "underweight"
+            },
+            { 
+                min: 18.5, 
+                max: 24.9, 
+                category: "Normal Weight", 
+                icon: "fa-solid fa-heart", 
+                color: "#2ecc71", 
+                description: "Your weight is within the healthy range. Maintain your current lifestyle with balanced nutrition and regular exercise.",
+                row: normalRow,
+                className: "normal"
+            },
+            { 
+                min: 25, 
+                max: 29.9, 
+                category: "Overweight", 
+                icon: "fa-solid fa-exclamation-triangle", 
+                color: "#f39c12", 
+                description: "You may need to lose weight. Consider making lifestyle changes like improving diet and increasing physical activity.",
+                row: overweightRow,
+                className: "overweight"
+            },
+            { 
+                min: 30, 
+                max: 100, 
+                category: "Obese", 
+                icon: "fa-solid fa-triangle-exclamation", 
+                color: "#e74c3c", 
+                description: "Your health may be at risk. It's advisable to consult a healthcare provider for a weight management plan.",
+                row: obeseRow,
+                className: "obese"
+            }
+        ];
+        
+        // Initialize with focus on weight input
+        function initialize() {
+            // Set default values (empty)
+            weightInput.value = '';
+            heightInput.value = '';
+            
+            // Set autofocus on weight input
+            weightInput.focus();
+            
+            // Hide result section initially
+            resultSection.style.display = 'none';
+        }
+        
+        // Show error message
+        function showError(element, message) {
+            element.textContent = message;
+            element.style.display = 'block';
+        }
+        
+        // Hide error message
+        function hideError(element) {
+            element.style.display = 'none';
+        }
+        
+        // Validate inputs
+        function validateInputs() {
+            let isValid = true;
+            const weight = parseFloat(weightInput.value);
+            const height = parseFloat(heightInput.value);
+            
+            // Validate weight
+            if (isNaN(weight) || weight < 20 || weight > 300) {
+                showError(weightError, 'Please enter a valid weight (20-300)');
+                isValid = false;
+            } else {
+                hideError(weightError);
+            }
+            
+            // Validate height
+            if (isNaN(height) || height < 50 || height > 250) {
+                showError(heightError, 'Please enter a valid height (50-250)');
+                isValid = false;
+            } else {
+                hideError(heightError);
+            }
+            
+            return isValid;
+        }
+        
+        // Convert height to meters based on unit
+        function convertHeightToMeters(height, unit) {
+            switch(unit) {
+                case 'cm':
+                    return height / 100; // cm to meters
+                case 'm':
+                    return height; // already in meters
+                case 'in':
+                    return height * 0.0254; // inches to meters
+                case 'ft':
+                    return height * 0.3048; // feet to meters
+                default:
+                    return height / 100; // default to cm conversion
+            }
+        }
+        
+        // Convert weight to kg based on unit
+        function convertWeightToKg(weight, unit) {
+            switch(unit) {
+                case 'kg':
+                    return weight; // already in kg
+                case 'lbs':
+                    return weight * 0.453592; // lbs to kg
+                default:
+                    return weight; // default to kg
+            }
+        }
+        
+        // Calculate BMI from height and weight
+        function calculateBMI() {
+            const height = parseFloat(heightInput.value);
+            const weight = parseFloat(weightInput.value);
+            const heightUnitValue = heightUnit.value;
+            const weightUnitValue = weightUnit.value;
+            
+            // Convert to standard units
+            const heightInMeters = convertHeightToMeters(height, heightUnitValue);
+            const weightInKg = convertWeightToKg(weight, weightUnitValue);
+            
+            // Calculate BMI: weight (kg) / height (m)²
+            const bmi = weightInKg / (heightInMeters * heightInMeters);
+            return bmi;
+        }
+        
+        // Get BMI category
+        function getBMICategory(bmi) {
+            for (const category of bmiCategories) {
+                if (bmi >= category.min && bmi <= category.max) {
+                    return category;
+                }
+            }
+            return bmiCategories[0]; // Default to underweight
+        }
+        
+        // Update BMI table highlighting
+        function updateTableHighlight(activeCategory) {
+            // Remove highlight from all rows
+            bmiCategories.forEach(cat => {
+                cat.row.classList.remove('current-category');
+            });
+            
+            // Add highlight to current category row
+            activeCategory.row.classList.add('current-category');
+        }
+        
+        // Update result display
+        function updateResultDisplay(bmi, category) {
+            // Update BMI value
+            bmiValue.textContent = bmi.toFixed(1);
+            
+            // Update category
+            bmiCategoryText.textContent = category.category;
+            bmiCategoryIcon.innerHTML = `<i class="${category.icon}"></i>`;
+            
+            // Update description
+            bmiDescription.textContent = category.description;
+            
+            // Update result section background color
+            resultSection.style.background = `linear-gradient(to right, ${category.color}, ${category.color}dd)`;
+            
+            // Update table highlighting
+            updateTableHighlight(category);
+            
+            // Show result section
+            resultSection.classList.add('show');
+            resultSection.style.display = 'block';
+        }
+        
+        // Scroll to result section
+        function scrollToResult() {
+            // Smooth scroll to result section
+            setTimeout(() => {
+                resultSection.scrollIntoView({ 
+                    behavior: 'smooth', 
+                    block: 'center'
+                });
+            }, 100);
+        }
+        
+        // Calculate and display BMI
+        function calculateAndDisplayBMI() {
+            // Validate inputs
+            if (!validateInputs()) {
+                return;
+            }
+            
+            // Calculate BMI
+            const bmi = calculateBMI();
+            
+            // Get BMI category
+            const category = getBMICategory(bmi);
+            
+            // Update UI
+            updateResultDisplay(bmi, category);
+            
+            // Scroll to result if user has calculated before
+            if (hasCalculated) {
+                scrollToResult();
+            } else {
+                // First calculation, set flag for next time
+                hasCalculated = true;
+            }
+        }
+        
+        // Event Listeners
+        calculateBtn.addEventListener('click', function() {
+            calculateAndDisplayBMI();
+        });
+        
+        // Allow pressing Enter in inputs to calculate
+        weightInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                calculateAndDisplayBMI();
+            }
+        });
+        
+        heightInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                calculateAndDisplayBMI();
+            }
+        });
+        
+        // Clear errors when user starts typing
+        weightInput.addEventListener('input', () => {
+            hideError(weightError);
+        });
+        
+        heightInput.addEventListener('input', () => {
+            hideError(heightError);
+        });
+        
+        // Initialize when page loads
+        window.addEventListener('DOMContentLoaded', function() {
+            initialize();
+        });
+    </script>
+  <script type="application/ld+json">
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/bmi-calculator.schema.json",
+  "title": "BMI Calculator Input Schema",
+  "description": "Schema for Body Mass Index (BMI) calculation",
+  "type": "object",
+  "required": ["weight", "height", "unit"],
+  "properties": {
+    "weight": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 500,
+      "description": "User weight"
+    },
+    "height": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 3,
+      "description": "User height"
+    },
+    "unit": {
+      "type": "string",
+      "enum": ["metric", "imperial"],
+      "description": "Measurement system used"
+    },
+    "age": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 120,
+      "description": "Optional age of the user"
+    },
+    "gender": {
+      "type": "string",
+      "enum": ["male", "female", "other"],
+      "description": "Optional gender field"
+    }
+  },
+  "additionalProperties": false
+}
+</script>
+<!-- ================= HELP & INFORMATION SECTION ================= -->
+<section class="converter-section" style="margin-top:40px;border-radius:20px;">
+
+<h2 class="section-title">
+    <i class="fas fa-question-circle"></i> Help & Information
+</h2>
+
+<!-- ================= WHAT IS THIS TOOL ================= -->
+<div style="margin-bottom:30px;">
+    <h3 style="color:#4cc9f0;border-bottom:2px solid #415a77;padding-bottom:8px;">
+        <i class="fas fa-info-circle"></i> What Is This Tool?
+    </h3>
+    <div style="background:#1b263b;padding:20px;border-radius:10px;border:1px solid #415a77;">
+        <p style="color:#caf0f8;line-height:1.6;">
+           The BMI Calculator helps you measure your Body Mass Index using your height and weight. It provides a quick way to understand whether you are underweight, normal weight, overweight, or obese based on standard BMI categories. This tool is useful for basic health assessment and fitness tracking.
+    </div>
+</div>
+
+
+
+<!-- ================= WHY USE IT ================= -->
+<div style="margin-bottom:30px;">
+    <h3 style="color:#4cc9f0;border-bottom:2px solid #415a77;padding-bottom:8px;">
+        <i class="fas fa-star"></i> Why Use This Tool?
+    </h3>
+    <div style="background:rgba(76,201,240,.05);padding:25px;border-radius:10px;border-left:4px solid #4cc9f0;">
+        <ul style="color:#caf0f8;line-height:1.7;margin-left:20px;">
+            <li>100% free and easy to use</li>
+            <li>Fast and accurate currency conversion</li>
+            <li>Works on desktop and mobile devices</li>
+            <li>No signup or login required</li>
+            <li>Useful for health and fitness planning</li>
+        </ul>
+    </div>
+</div>
+
+<!-- ================= FAQ SECTION (ALL OPEN) ================= -->
+<div style="margin-bottom:30px;">
+    <h3 style="color:#4cc9f0;border-bottom:2px solid #415a77;padding-bottom:8px;">
+        <i class="fas fa-comments"></i> Frequently Asked Questions
+    </h3>
+
+    <div class="faq-container" style="background:#1b263b;border-radius:10px;overflow:hidden;">
+
+        <div class="faq-item active">
+            <button class="faq-question">
+               What is BMI?
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+                <p>BMI (Body Mass Index) is a value calculated from a person’s height and weight to assess body weight status.</p>
+            </div>
+        </div>
+
+        <div class="faq-item active">
+            <button class="faq-question">
+                Is the BMI Calculator free to use?
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+                <p>Yes, it is completely free and works online without registration.</p>
+            </div>
+        </div>
+
+        <div class="faq-item active">
+            <button class="faq-question">
+                Is BMI accurate for everyone?
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+                <p>BMI is a general indicator and may not be accurate for athletes, children, or people with high muscle mass.</p>
+            </div>
+        </div>
+
+        <div class="faq-item active">
+            <button class="faq-question">
+                Does it work on mobile devices?
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+                <p>Yes, this tool is fully responsive and mobile-friendly.</p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- ================= TRY OTHER TOOLS ================= -->
+<div style="margin-bottom:40px;">
+    <h3 style="color:#4cc9f0;border-bottom:2px solid #415a77;padding-bottom:8px;">
+        <i class="fas fa-tools"></i> Try Our Other Tools
+    </h3>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;">
+
+        <div class="tool-card">
+            <i class="fas fa-calculator"></i>
+            <h4>Financial Calculator</h4>
+            <p>Perform advanced financial and loan calculations.</p>
+            <a href="https://numeratools.blogspot.com/p/password-generator-margin-0-padding-0.html" style="display:inline-block;margin-top:10px;background:#4361ee;color:#fff;padding:10px 20px;border-radius:25px;text-decoration:none;font-weight:600;">
+                Open Tool
+            </a>
+        </div>
+
+        <div class="tool-card">
+            <i class="fas fa-chart-line"></i>
+            <h4>Investment Planner</h4>
+            <p>Plan investments and estimate long-term returns.</p>
+            <a href="#" style="display:inline-block;margin-top:10px;background:#4361ee;color:#fff;padding:10px 20px;border-radius:25px;text-decoration:none;font-weight:600;">
+                Open Tool
+            </a>
+        </div>
+
+        <div class="tool-card">
+            <i class="fas fa-file-invoice-dollar"></i>
+            <h4>Invoice Generator</h4>
+            <p>Create professional invoices in multiple currencies.</p>
+            <a href="#" style="display:inline-block;margin-top:10px;background:#4361ee;color:#fff;padding:10px 20px;border-radius:25px;text-decoration:none;font-weight:600;">
+                Open Tool
+            </a>
+        </div>
+
+    </div>
+</div>
+
+</section>
+
+<!-- ================= CSS ================= -->
+<style>
+.faq-question{
+    width:100%;
+    background:none;
+    border:none;
+    padding:20px;
+    color:#caf0f8;
+    font-weight:600;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    cursor:pointer;
+}
+.faq-answer{
+    padding:10px 20px 20px;
+    color:#8d99ae;
+    line-height:1.6;
+}
+.tool-card{
+    background:#1b263b;
+    border:1px solid #415a77;
+    border-radius:10px;
+    padding:20px;
+    text-decoration:none;
+    color:#caf0f8;
+    transition:.3s;
+}
+.tool-card:hover{
+    transform:translateY(-5px);
+    border-color:#4cc9f0;
+}
+.tool-card i{
+    font-size:1.4rem;
+    color:#4cc9f0;
+    margin-bottom:10px;
+    display:block;
+}
+.tool-card a{
+    transition:.3s;
+}
+.tool-card a:hover{
+    background:#3a56d4;
+}
+</style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "BMI Calculator",
+  "url": "https://numeratools.blogspot.com/p/bmi-calculator_31.html",
+  "applicationCategory": "Health",
+  "description": "A free online BMI Calculator that helps you calculate your Body Mass Index (BMI) based on your height and weight.",
+  "creator": {
+    "@type": "Organization",
+    "name": "Numeratool",
+    "url": "https://numeratools.blogspot.com"
+  },
+  "operatingSystem": "Web",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+ <!-- ================= TRY OTHER TOOLS ================= -->
+  <div style="margin-bottom:40px;">
+      <h3 style="color:#4cc9f0;border-bottom:2px solid #415a77;padding-bottom:8px;">
+          <i class="fas fa-tools"></i> Try Our Other Tools
+      </h3>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;">
+
+          <div class="tool-card" style="background:#1b263b;padding:20px;border-radius:10px;border:1px solid #415a77;">
+              <i class="fas fa-calculator" style="font-size:28px;color:#4cc9f0;"></i>
+              <h4 style="color:#caf0f8;margin-top:10px;">Unit converter</h4>
+              <p style="color:#caf0f8;">Calculate values in any units easily.</p>
+              <a href="https://numeratools.blogspot.com/p/universal-unit-converter.html" style="display:inline-block;margin-top:10px;background:#4361ee;color:#fff;padding:10px 20px;border-radius:25px;text-decoration:none;font-weight:600;">
+                  Open Tool
+              </a>
+          </div>
+
+          <div class="tool-card" style="background:#1b263b;padding:20px;border-radius:10px;border:1px solid #415a77;">
+              <i class="fas fa-chart-line" style="font-size:28px;color:#4cc9f0;"></i>
+              <h4 style="color:#caf0f8;margin-top:10px;">Word counter</h4>
+              <p style="color:#caf0f8;">Count words in your essay,sentence paragraph etc.</p>
+              <a href="https://numeratools.blogspot.com/p/word-counter-root-primary-blue-1a5f7a.html" style="display:inline-block;margin-top:10px;background:#4361ee;color:#fff;padding:10px 20px;border-radius:25px;text-decoration:none;font-weight:600;">
+                  Open Tool
+              </a>
+          </div>
+
+          <div class="tool-card" style="background:#1b263b;padding:20px;border-radius:10px;border:1px solid #415a77;">
+              <i class="fas fa-file-invoice-dollar" style="font-size:28px;color:#4cc9f0;"></i>
+              <h4 style="color:#caf0f8;margin-top:10px;">Statistical analyzer</h4>
+              <p style="color:#caf0f8;">Perform regression,hypothesis testing and ANOVA.</p>
+              <a href="https://numeratools.blogspot.com/p/statistical-analyzer_19.html" style="display:inline-block;margin-top:10px;background:#4361ee;color:#fff;padding:10px 20px;border-radius:25px;text-decoration:none;font-weight:600;">
+                  Open Tool
+              </a>
+          </div>
+
+      </div>
+  </div>
+
+</section>

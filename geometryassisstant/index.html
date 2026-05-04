@@ -1,0 +1,1462 @@
+
+<head>
+      
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Free Geometry Assistant tool to calculate area, perimeter, volume of shapes, and visualize them online. Fast, accurate, and interactive." />
+
+    <title>Geometry Assistant - Shape Calculator & Visualizer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+       
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px 0;
+            border-bottom: 1px solid #1e4976;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            color: #00bcd4;
+            display: inline-block;
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            color: #80deea;
+            margin-bottom: 20px;
+        }
+
+        .tool-card {
+            background: #132f4c;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid #1e4976;
+        }
+
+        .tool-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .tool-title {
+            font-size: 1.8rem;
+            color: #00bcd4;
+        }
+
+        .category {
+            background: #00838f;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .tool-description {
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            color: #e3f2fd;
+        }
+
+        .geometry-controls {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .control-group {
+            background: #0a1929;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #1e4976;
+        }
+
+        .control-group h3 {
+            color: #00bcd4;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .input-row {
+            margin-bottom: 15px;
+        }
+
+        .input-row label {
+            display: block;
+            margin-bottom: 5px;
+            color: #80deea;
+            font-weight: 500;
+        }
+
+        .input-row input {
+            width: 100%;
+            padding: 12px 15px;
+            background: #132f4c;
+            border: 1px solid #1e4976;
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .input-row input:focus {
+            border-color: #00bcd4;
+            box-shadow: 0 0 0 2px rgba(0, 188, 212, 0.2);
+        }
+
+        .shape-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .shape-option {
+            background: #0a1929;
+            border: 2px solid #1e4976;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .shape-option:hover {
+            background: #1e4976;
+            transform: translateY(-3px);
+        }
+
+        .shape-option.active {
+            background: #00838f;
+            border-color: #00bcd4;
+        }
+
+        .shape-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: #80deea;
+        }
+
+        .shape-name {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .controls {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+            margin-bottom: 30px;
+        }
+
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .calculate-btn {
+            background: #00838f;
+            color: white;
+        }
+
+        .calculate-btn:hover {
+            background: #006064;
+            transform: translateY(-2px);
+        }
+
+        .clear-btn {
+            background: #2d2d30;
+            color: #f0f8ff;
+            border: 1px solid #3e3e42;
+        }
+
+        .clear-btn:hover {
+            background: #3e3e42;
+        }
+
+        .visualization-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .canvas-container {
+            background: #0a1929;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #1e4976;
+            height: 400px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .canvas-container h3 {
+            color: #00bcd4;
+            margin-bottom: 15px;
+        }
+
+        #geometryCanvas {
+            background: #132f4c;
+            border-radius: 8px;
+            width: 100%;
+            height: calc(100% - 40px);
+        }
+
+        .results-section {
+            background: #0a1929;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #1e4976;
+            height: 400px;
+            overflow-y: auto;
+        }
+
+        .results-section h3 {
+            color: #00bcd4;
+            margin-bottom: 15px;
+        }
+
+        .properties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .property-card {
+            background: #1e4976;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #00bcd4;
+        }
+
+        .property-title {
+            font-size: 0.9rem;
+            color: #80deea;
+            margin-bottom: 5px;
+        }
+
+        .property-value {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .trigonometry-section {
+            margin-top: 30px;
+            background: #0a1929;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #1e4976;
+        }
+
+        .trigonometry-section h3 {
+            color: #00bcd4;
+            margin-bottom: 15px;
+        }
+
+        .angle-inputs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .trig-results {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .trig-value {
+            background: #1e4976;
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .trig-label {
+            font-size: 0.8rem;
+            color: #80deea;
+            margin-bottom: 5px;
+        }
+
+        .trig-result {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .how-to-use {
+            background: #132f4c;
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid #1e4976;
+        }
+
+        .how-to-use h2 {
+            color: #00bcd4;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .step {
+            background: #0a1929;
+            padding: 20px;
+            border-radius: 10px;
+            border-top: 4px solid #00838f;
+        }
+
+        .step-number {
+            display: inline-block;
+            width: 35px;
+            height: 35px;
+            background: #00838f;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 35px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .step-title {
+            color: #80deea;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .shapes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .shape-card {
+            background: #0a1929;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #1e4976;
+            text-align: center;
+        }
+
+        .shape-card i {
+            font-size: 2.5rem;
+            color: #00bcd4;
+            margin-bottom: 15px;
+        }
+
+        .shape-card h4 {
+            color: #80deea;
+            margin-bottom: 10px;
+        }
+
+        .example-code {
+            font-family: 'Courier New', monospace;
+            background: #0a1929;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 25px 0;
+            font-size: 0.95rem;
+            color: #ffffff;
+            overflow-x: auto;
+            border: 1px solid #1e4976;
+        }
+
+        .note {
+            background: #2d2d30;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin-top: 25px;
+            border-radius: 0 8px 8px 0;
+            color: #ffffff;
+        }
+
+        .formula-display {
+            background: #0a1929;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border: 1px solid #1e4976;
+            font-family: 'Courier New', monospace;
+            color: #80deea;
+        }
+
+        @media (max-width: 992px) {
+            .geometry-controls {
+                grid-template-columns: 1fr;
+            }
+            
+            .visualization-section {
+                grid-template-columns: 1fr;
+            }
+            
+            .canvas-container, .results-section {
+                height: 350px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .tool-card, .how-to-use {
+                padding: 20px;
+            }
+            
+            .tool-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .shape-selector {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .controls {
+                flex-direction: column;
+            }
+            
+            button {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .canvas-container, .results-section {
+                height: 300px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .tool-title {
+                font-size: 1.5rem;
+            }
+            
+            .shape-selector {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .steps, .shapes-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .canvas-container, .results-section {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-shapes"></i> Geometry Assistant</h1>
+            <p class="tagline">Calculate geometric properties, solve trigonometry problems, and visualize shapes</p>
+        </header>
+
+        <main>
+            <div class="tool-card">
+                <div class="tool-header">
+                    <h2 class="tool-title">Geometry Calculator & Visualizer</h2>
+                    <span class="category">Math</span>
+                </div>
+                
+                <p class="tool-description">
+                    This tool calculates geometric properties, solves trigonometry problems, and visualizes 2D shapes. 
+                    Select a shape, enter dimensions, and get instant calculations with visual representation.
+                </p>
+                
+                <div class="geometry-controls">
+                    <div class="control-group">
+                        <h3><i class="fas fa-draw-polygon"></i> Select Shape</h3>
+                        
+                        <div class="shape-selector">
+                            <div class="shape-option active" data-shape="triangle">
+                                <div class="shape-icon"><i class="fas fa-play"></i></div>
+                                <div class="shape-name">Triangle</div>
+                            </div>
+                            <div class="shape-option" data-shape="circle">
+                                <div class="shape-icon"><i class="fas fa-circle"></i></div>
+                                <div class="shape-name">Circle</div>
+                            </div>
+                            <div class="shape-option" data-shape="square">
+                                <div class="shape-icon"><i class="fas fa-square"></i></div>
+                                <div class="shape-name">Square</div>
+                            </div>
+                            <div class="shape-option" data-shape="rectangle">
+                                <div class="shape-icon"><i class="fas fa-square-full"></i></div>
+                                <div class="shape-name">Rectangle</div>
+                            </div>
+                            <div class="shape-option" data-shape="polygon">
+                                <div class="shape-icon"><i class="fas fa-draw-polygon"></i></div>
+                                <div class="shape-name">Polygon</div>
+                            </div>
+                            <div class="shape-option" data-shape="ellipse">
+                                <div class="shape-icon"><i class="fas fa-egg"></i></div>
+                                <div class="shape-name">Ellipse</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="control-group" id="shapeParameters">
+                        <h3><i class="fas fa-ruler-combined"></i> Shape Parameters</h3>
+                        
+                        <div class="input-row" id="param1Row">
+                            <label for="param1">Base (b)</label>
+                            <input type="number" id="param1" value="10" min="1" max="1000" step="0.1" autofocus>
+                        </div>
+                        
+                        <div class="input-row" id="param2Row">
+                            <label for="param2">Height (h)</label>
+                            <input type="number" id="param2" value="8" min="1" max="1000" step="0.1">
+                        </div>
+                        
+                        <div class="input-row" id="param3Row" style="display: none;">
+                            <label for="param3">Side 3</label>
+                            <input type="number" id="param3" value="6" min="1" max="1000" step="0.1">
+                        </div>
+                        
+                        <div class="input-row" id="angleRow" style="display: none;">
+                            <label for="angle">Angle (θ)</label>
+                            <input type="number" id="angle" value="45" min="1" max="179" step="1">
+                        </div>
+                        
+                        <div class="input-row" id="sidesRow" style="display: none;">
+                            <label for="sides">Number of Sides</label>
+                            <input type="number" id="sides" value="6" min="3" max="20" step="1">
+                        </div>
+                        
+                        <div class="formula-display" id="formulaDisplay">
+                            Area = ½ × b × h = ½ × 10 × 8 = 40
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="controls">
+                    <button class="calculate-btn" id="calculateBtn">
+                        <i class="fas fa-calculator"></i> Calculate Geometry
+                    </button>
+                    <button class="clear-btn" id="clearBtn">
+                        <i class="fas fa-broom"></i> Clear All
+                    </button>
+                </div>
+                
+                <div class="visualization-section">
+                    <div class="canvas-container">
+                        <h3><i class="fas fa-eye"></i> Shape Visualization</h3>
+                        <canvas id="geometryCanvas" width="500" height="300"></canvas>
+                    </div>
+                    
+                    <div class="results-section">
+                        <h3><i class="fas fa-chart-bar"></i> Geometric Properties</h3>
+                        
+                        <div class="properties-grid">
+                            <div class="property-card">
+                                <div class="property-title">Area</div>
+                                <div class="property-value" id="areaValue">40.00</div>
+                            </div>
+                            <div class="property-card">
+                                <div class="property-title">Perimeter</div>
+                                <div class="property-value" id="perimeterValue">24.00</div>
+                            </div>
+                            <div class="property-card">
+                                <div class="property-title">Type</div>
+                                <div class="property-value" id="shapeType">Triangle</div>
+                            </div>
+                            <div class="property-card">
+                                <div class="property-title">Vertices</div>
+                                <div class="property-value" id="verticesCount">3</div>
+                            </div>
+                        </div>
+                        
+                        <div class="trigonometry-section" id="trigSection">
+                            <h3><i class="fas fa-superscript"></i> Trigonometry Results</h3>
+                            
+                            <div class="angle-inputs">
+                                <div class="input-row">
+                                    <label for="angleA">Angle A (degrees)</label>
+                                    <input type="number" id="angleA" value="36.87" step="0.01">
+                                </div>
+                                <div class="input-row">
+                                    <label for="angleB">Angle B (degrees)</label>
+                                    <input type="number" id="angleB" value="53.13" step="0.01">
+                                </div>
+                            </div>
+                            
+                            <div class="trig-results">
+                                <div class="trig-value">
+                                    <div class="trig-label">sin(A)</div>
+                                    <div class="trig-result" id="sinA">0.60</div>
+                                </div>
+                                <div class="trig-value">
+                                    <div class="trig-label">cos(A)</div>
+                                    <div class="trig-result" id="cosA">0.80</div>
+                                </div>
+                                <div class="trig-value">
+                                    <div class="trig-label">tan(A)</div>
+                                    <div class="trig-result" id="tanA">0.75</div>
+                                </div>
+                                <div class="trig-value">
+                                    <div class="trig-label">Angle C</div>
+                                    <div class="trig-result" id="angleC">90.00°</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="how-to-use">
+                <h2><i class="fas fa-info-circle"></i> How to Use Geometry Assistant</h2>
+                <p>Follow these steps to calculate geometric properties and visualize shapes:</p>
+                
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <h3 class="step-title">Select Shape</h3>
+                        <p class="step-description">Choose from triangle, circle, square, rectangle, polygon, or ellipse using the shape icons.</p>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <h3 class="step-title">Enter Dimensions</h3>
+                        <p class="step-description">Input the required measurements for your selected shape. The input fields will automatically adjust based on the shape.</p>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <h3 class="step-title">Calculate Properties</h3>
+                        <p class="step-description">Click "Calculate Geometry" to compute area, perimeter, and other properties. The formula used will be displayed.</p>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <h3 class="step-title">Visualize & Analyze</h3>
+                        <p class="step-description">View the shape visualization and explore trigonometry results for triangles and polygons.</p>
+                    </div>
+                </div>
+                
+                <h3 style="margin-top: 30px; color: #00bcd4;">Supported Geometric Shapes:</h3>
+                
+                <div class="shapes-grid">
+                    <div class="shape-card">
+                        <i class="fas fa-play"></i>
+                        <h4>Triangle</h4>
+                        <p>Area = ½ × base × height</p>
+                        <p>Perimeter = a + b + c</p>
+                    </div>
+                    
+                    <div class="shape-card">
+                        <i class="fas fa-circle"></i>
+                        <h4>Circle</h4>
+                        <p>Area = π × radius²</p>
+                        <p>Circumference = 2 × π × radius</p>
+                    </div>
+                    
+                    <div class="shape-card">
+                        <i class="fas fa-square"></i>
+                        <h4>Square</h4>
+                        <p>Area = side²</p>
+                        <p>Perimeter = 4 × side</p>
+                    </div>
+                    
+                    <div class="shape-card">
+                        <i class="fas fa-draw-polygon"></i>
+                        <h4>Regular Polygon</h4>
+                        <p>Area = ¼ × n × s² × cot(π/n)</p>
+                        <p>Perimeter = n × s</p>
+                    </div>
+                </div>
+                
+                <h3 style="margin-top: 30px; color: #00bcd4;">Trigonometry Formulas:</h3>
+                <div class="example-code">
+// Right Triangle Trigonometry
+sin(θ) = opposite / hypotenuse
+cos(θ) = adjacent / hypotenuse
+tan(θ) = opposite / adjacent
+
+// Pythagorean Theorem
+a² + b² = c²
+
+// Law of Sines
+a/sin(A) = b/sin(B) = c/sin(C)
+
+// Law of Cosines
+c² = a² + b² - 2ab·cos(C)</div>
+                
+                <div class="note">
+                    <p><strong>Note:</strong> All measurements are in consistent units. For polygons with more than 3 sides, the tool assumes regular polygons (all sides and angles equal). Trigonometry calculations are available for triangles.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // DOM elements
+        const shapeOptions = document.querySelectorAll('.shape-option');
+        const param1Input = document.getElementById('param1');
+        const param2Input = document.getElementById('param2');
+        const param3Input = document.getElementById('param3');
+        const angleInput = document.getElementById('angle');
+        const sidesInput = document.getElementById('sides');
+        const param1Row = document.getElementById('param1Row');
+        const param2Row = document.getElementById('param2Row');
+        const param3Row = document.getElementById('param3Row');
+        const angleRow = document.getElementById('angleRow');
+        const sidesRow = document.getElementById('sidesRow');
+        const formulaDisplay = document.getElementById('formulaDisplay');
+        const calculateBtn = document.getElementById('calculateBtn');
+        const clearBtn = document.getElementById('clearBtn');
+        const canvas = document.getElementById('geometryCanvas');
+        const ctx = canvas.getContext('2d');
+        const areaValue = document.getElementById('areaValue');
+        const perimeterValue = document.getElementById('perimeterValue');
+        const shapeType = document.getElementById('shapeType');
+        const verticesCount = document.getElementById('verticesCount');
+        const trigSection = document.getElementById('trigSection');
+        const angleAInput = document.getElementById('angleA');
+        const angleBInput = document.getElementById('angleB');
+        const sinA = document.getElementById('sinA');
+        const cosA = document.getElementById('cosA');
+        const tanA = document.getElementById('tanA');
+        const angleC = document.getElementById('angleC');
+        
+        // Current shape state
+        let currentShape = 'triangle';
+        let shapeData = {
+            triangle: { area: 0, perimeter: 0, vertices: 3 },
+            circle: { area: 0, perimeter: 0, vertices: 0 },
+            square: { area: 0, perimeter: 0, vertices: 4 },
+            rectangle: { area: 0, perimeter: 0, vertices: 4 },
+            polygon: { area: 0, perimeter: 0, vertices: 6 },
+            ellipse: { area: 0, perimeter: 0, vertices: 0 }
+        };
+        
+        // Auto-focus the first parameter input on page load
+        window.addEventListener('load', () => {
+            param1Input.focus();
+            updateParameterUI();
+            drawShape();
+            calculateGeometry();
+        });
+        
+        // Shape selection
+        shapeOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                // Remove active class from all options
+                shapeOptions.forEach(opt => opt.classList.remove('active'));
+                // Add active class to clicked option
+                option.classList.add('active');
+                // Update current shape
+                currentShape = option.dataset.shape;
+                shapeType.textContent = currentShape.charAt(0).toUpperCase() + currentShape.slice(1);
+                // Update UI and recalculate
+                updateParameterUI();
+                drawShape();
+                calculateGeometry();
+                // Focus on first parameter
+                param1Input.focus();
+            });
+        });
+        
+        // Update parameter UI based on selected shape
+        function updateParameterUI() {
+            const param1Label = document.querySelector('label[for="param1"]');
+            const param2Label = document.querySelector('label[for="param2"]');
+            
+            // Reset all rows
+            param3Row.style.display = 'none';
+            angleRow.style.display = 'none';
+            sidesRow.style.display = 'none';
+            trigSection.style.display = currentShape === 'triangle' ? 'block' : 'none';
+            
+            switch(currentShape) {
+                case 'triangle':
+                    param1Label.textContent = 'Base (b)';
+                    param2Label.textContent = 'Height (h)';
+                    param1Input.value = 10;
+                    param2Input.value = 8;
+                    param3Row.style.display = 'block';
+                    param3Input.value = 6;
+                    verticesCount.textContent = '3';
+                    break;
+                    
+                case 'circle':
+                    param1Label.textContent = 'Radius (r)';
+                    param2Label.textContent = 'Not used';
+                    param1Input.value = 5;
+                    param2Input.value = '';
+                    param2Input.disabled = true;
+                    verticesCount.textContent = '∞';
+                    break;
+                    
+                case 'square':
+                    param1Label.textContent = 'Side (a)';
+                    param2Label.textContent = 'Not used';
+                    param1Input.value = 8;
+                    param2Input.value = '';
+                    param2Input.disabled = true;
+                    verticesCount.textContent = '4';
+                    break;
+                    
+                case 'rectangle':
+                    param1Label.textContent = 'Length (l)';
+                    param2Label.textContent = 'Width (w)';
+                    param1Input.value = 12;
+                    param2Input.value = 8;
+                    param2Input.disabled = false;
+                    verticesCount.textContent = '4';
+                    break;
+                    
+                case 'polygon':
+                    param1Label.textContent = 'Side Length (s)';
+                    param2Label.textContent = 'Not used';
+                    param1Input.value = 6;
+                    param2Input.value = '';
+                    param2Input.disabled = true;
+                    sidesRow.style.display = 'block';
+                    verticesCount.textContent = sidesInput.value;
+                    break;
+                    
+                case 'ellipse':
+                    param1Label.textContent = 'Major Axis (a)';
+                    param2Label.textContent = 'Minor Axis (b)';
+                    param1Input.value = 10;
+                    param2Input.value = 6;
+                    param2Input.disabled = false;
+                    verticesCount.textContent = '∞';
+                    break;
+            }
+            
+            // Update formula display
+            updateFormulaDisplay();
+        }
+        
+        // Update formula display based on current shape
+        function updateFormulaDisplay() {
+            const p1 = parseFloat(param1Input.value) || 0;
+            const p2 = parseFloat(param2Input.value) || 0;
+            const p3 = parseFloat(param3Input.value) || 0;
+            const sides = parseInt(sidesInput.value) || 6;
+            
+            let formula = '';
+            
+            switch(currentShape) {
+                case 'triangle':
+                    formula = `Area = ½ × b × h = ½ × ${p1} × ${p2} = ${(0.5 * p1 * p2).toFixed(2)}`;
+                    break;
+                case 'circle':
+                    formula = `Area = π × r² = π × ${p1}² = ${(Math.PI * p1 * p1).toFixed(2)}`;
+                    break;
+                case 'square':
+                    formula = `Area = a² = ${p1}² = ${(p1 * p1).toFixed(2)}`;
+                    break;
+                case 'rectangle':
+                    formula = `Area = l × w = ${p1} × ${p2} = ${(p1 * p2).toFixed(2)}`;
+                    break;
+                case 'polygon':
+                    const apothem = p1 / (2 * Math.tan(Math.PI / sides));
+                    formula = `Area = ¼ × n × s² × cot(π/n) = ¼ × ${sides} × ${p1}² × cot(π/${sides})`;
+                    break;
+                case 'ellipse':
+                    formula = `Area = π × a × b = π × ${p1} × ${p2} = ${(Math.PI * p1 * p2).toFixed(2)}`;
+                    break;
+            }
+            
+            formulaDisplay.textContent = formula;
+        }
+        
+        // Draw the current shape on canvas
+        function drawShape() {
+            // Clear canvas
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Set drawing styles
+            ctx.strokeStyle = '#00bcd4';
+            ctx.fillStyle = 'rgba(0, 188, 212, 0.2)';
+            ctx.lineWidth = 3;
+            
+            // Center of canvas
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+            
+            // Get parameters
+            const p1 = parseFloat(param1Input.value) || 1;
+            const p2 = parseFloat(param2Input.value) || 1;
+            const p3 = parseFloat(param3Input.value) || 1;
+            const sides = parseInt(sidesInput.value) || 6;
+            
+            // Scale factor to fit shape in canvas
+            let scale = 1;
+            
+            switch(currentShape) {
+                case 'triangle':
+                    scale = Math.min(150 / p1, 150 / p2);
+                    drawTriangle(centerX, centerY, p1 * scale, p2 * scale, p3 * scale);
+                    break;
+                    
+                case 'circle':
+                    scale = Math.min(150 / p1, 150 / p1);
+                    drawCircle(centerX, centerY, p1 * scale);
+                    break;
+                    
+                case 'square':
+                    scale = 150 / p1;
+                    drawSquare(centerX, centerY, p1 * scale);
+                    break;
+                    
+                case 'rectangle':
+                    scale = Math.min(150 / p1, 100 / p2);
+                    drawRectangle(centerX, centerY, p1 * scale, p2 * scale);
+                    break;
+                    
+                case 'polygon':
+                    scale = 120 / p1;
+                    drawPolygon(centerX, centerY, p1 * scale, sides);
+                    break;
+                    
+                case 'ellipse':
+                    scale = Math.min(150 / p1, 100 / p2);
+                    drawEllipse(centerX, centerY, p1 * scale, p2 * scale);
+                    break;
+            }
+            
+            // Draw coordinate axes
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.2)';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(0, centerY);
+            ctx.lineTo(canvas.width, centerY);
+            ctx.moveTo(centerX, 0);
+            ctx.lineTo(centerX, canvas.height);
+            ctx.stroke();
+        }
+        
+        // Drawing functions for each shape
+        function drawTriangle(centerX, centerY, base, height, side3) {
+            const x1 = centerX - base/2;
+            const y1 = centerY + height/2;
+            const x2 = centerX + base/2;
+            const y2 = centerY + height/2;
+            // Calculate third point to make a right triangle
+            const x3 = centerX - base/2;
+            const y3 = centerY - height/2;
+            
+            ctx.beginPath();
+            ctx.moveTo(x1, y1);
+            ctx.lineTo(x2, y2);
+            ctx.lineTo(x3, y3);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+            
+            // Label sides
+            ctx.fillStyle = '#80deea';
+            ctx.font = '12px Arial';
+            ctx.fillText('b', centerX, centerY + height/2 + 15);
+            ctx.fillText('h', centerX - base/2 - 10, centerY);
+            ctx.fillText('c', centerX, centerY - height/4);
+        }
+        
+        function drawCircle(centerX, centerY, radius) {
+            ctx.beginPath();
+            ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+            
+            // Draw radius line
+            ctx.beginPath();
+            ctx.moveTo(centerX, centerY);
+            ctx.lineTo(centerX + radius, centerY);
+            ctx.stroke();
+            
+            // Label radius
+            ctx.fillStyle = '#80deea';
+            ctx.font = '12px Arial';
+            ctx.fillText('r', centerX + radius/2, centerY - 10);
+        }
+        
+        function drawSquare(centerX, centerY, side) {
+            const x = centerX - side/2;
+            const y = centerY - side/2;
+            
+            ctx.beginPath();
+            ctx.rect(x, y, side, side);
+            ctx.fill();
+            ctx.stroke();
+            
+            // Label side
+            ctx.fillStyle = '#80deea';
+            ctx.font = '12px Arial';
+            ctx.fillText('a', centerX, centerY - side/2 - 10);
+        }
+        
+        function drawRectangle(centerX, centerY, length, width) {
+            const x = centerX - length/2;
+            const y = centerY - width/2;
+            
+            ctx.beginPath();
+            ctx.rect(x, y, length, width);
+            ctx.fill();
+            ctx.stroke();
+            
+            // Label sides
+            ctx.fillStyle = '#80deea';
+            ctx.font = '12px Arial';
+            ctx.fillText('l', centerX, centerY - width/2 - 10);
+            ctx.fillText('w', centerX + length/2 + 10, centerY);
+        }
+        
+        function drawPolygon(centerX, centerY, sideLength, sides) {
+            const radius = sideLength / (2 * Math.sin(Math.PI / sides));
+            
+            ctx.beginPath();
+            for (let i = 0; i < sides; i++) {
+                const angle = (i * 2 * Math.PI / sides) - Math.PI / 2;
+                const x = centerX + radius * Math.cos(angle);
+                const y = centerY + radius * Math.sin(angle);
+                
+                if (i === 0) {
+                    ctx.moveTo(x, y);
+                } else {
+                    ctx.lineTo(x, y);
+                }
+            }
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+            
+            // Label side
+            ctx.fillStyle = '#80deea';
+            ctx.font = '12px Arial';
+            ctx.fillText('s', centerX + radius, centerY);
+        }
+        
+        function drawEllipse(centerX, centerY, a, b) {
+            ctx.beginPath();
+            ctx.ellipse(centerX, centerY, a, b, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+            
+            // Draw axes
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.5)';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(centerX - a, centerY);
+            ctx.lineTo(centerX + a, centerY);
+            ctx.moveTo(centerX, centerY - b);
+            ctx.lineTo(centerX, centerY + b);
+            ctx.stroke();
+            
+            // Label axes
+            ctx.fillStyle = '#80deea';
+            ctx.font = '12px Arial';
+            ctx.fillText('a', centerX + a/2, centerY - 10);
+            ctx.fillText('b', centerX + 10, centerY - b/2);
+        }
+        
+        // Calculate geometry based on current shape and parameters
+        function calculateGeometry() {
+            const p1 = parseFloat(param1Input.value) || 0;
+            const p2 = parseFloat(param2Input.value) || 0;
+            const p3 = parseFloat(param3Input.value) || 0;
+            const sides = parseInt(sidesInput.value) || 6;
+            
+            let area = 0;
+            let perimeter = 0;
+            
+            switch(currentShape) {
+                case 'triangle':
+                    // For right triangle
+                    area = 0.5 * p1 * p2;
+                    // Using Pythagorean theorem for hypotenuse if it's a right triangle
+                    const hypotenuse = Math.sqrt(p1*p1 + p2*p2);
+                    perimeter = p1 + p2 + hypotenuse;
+                    break;
+                    
+                case 'circle':
+                    area = Math.PI * p1 * p1;
+                    perimeter = 2 * Math.PI * p1; // Circumference
+                    break;
+                    
+                case 'square':
+                    area = p1 * p1;
+                    perimeter = 4 * p1;
+                    break;
+                    
+                case 'rectangle':
+                    area = p1 * p2;
+                    perimeter = 2 * (p1 + p2);
+                    break;
+                    
+                case 'polygon':
+                    // Area of regular polygon: (1/4) * n * s^2 * cot(π/n)
+                    area = 0.25 * sides * p1 * p1 * (1 / Math.tan(Math.PI / sides));
+                    perimeter = sides * p1;
+                    break;
+                    
+                case 'ellipse':
+                    area = Math.PI * p1 * p2;
+                    // Approximation for ellipse perimeter (Ramanujan's formula)
+                    const h = Math.pow(p1 - p2, 2) / Math.pow(p1 + p2, 2);
+                    perimeter = Math.PI * (p1 + p2) * (1 + (3*h) / (10 + Math.sqrt(4 - 3*h)));
+                    break;
+            }
+            
+            // Update UI
+            areaValue.textContent = area.toFixed(2);
+            perimeterValue.textContent = perimeter.toFixed(2);
+            
+            // Update shape data
+            shapeData[currentShape].area = area;
+            shapeData[currentShape].perimeter = perimeter;
+            
+            // Calculate trigonometry for triangles
+            if (currentShape === 'triangle') {
+                calculateTrigonometry(p1, p2);
+            }
+            
+            // Update formula display
+            updateFormulaDisplay();
+        }
+        
+        // Calculate trigonometry for right triangle
+        function calculateTrigonometry(base, height) {
+            // For a right triangle with base and height
+            const hypotenuse = Math.sqrt(base*base + height*height);
+            
+            // Angle A (opposite to height)
+            const angleARad = Math.asin(height / hypotenuse);
+            const angleADeg = angleARad * 180 / Math.PI;
+            
+            // Angle B (opposite to base)
+            const angleBDeg = 90 - angleADeg;
+            
+            // Update angle inputs
+            angleAInput.value = angleADeg.toFixed(2);
+            angleBInput.value = angleBDeg.toFixed(2);
+            
+            // Update trig values
+            sinA.textContent = Math.sin(angleARad).toFixed(2);
+            cosA.textContent = Math.cos(angleARad).toFixed(2);
+            tanA.textContent = Math.tan(angleARad).toFixed(2);
+            angleC.textContent = '90.00°';
+        }
+        
+        // Calculate button click handler
+        calculateBtn.addEventListener('click', () => {
+            drawShape();
+            calculateGeometry();
+        });
+        
+        // Clear button click handler
+        clearBtn.addEventListener('click', () => {
+            // Reset all inputs to default based on current shape
+            updateParameterUI();
+            drawShape();
+            calculateGeometry();
+            param1Input.focus();
+        });
+        
+        // Update visualization and calculations when parameters change
+        param1Input.addEventListener('input', () => {
+            drawShape();
+            calculateGeometry();
+        });
+        
+        param2Input.addEventListener('input', () => {
+            drawShape();
+            calculateGeometry();
+        });
+        
+        param3Input.addEventListener('input', () => {
+            drawShape();
+            calculateGeometry();
+        });
+        
+        sidesInput.addEventListener('input', () => {
+            verticesCount.textContent = sidesInput.value;
+            drawShape();
+            calculateGeometry();
+        });
+        
+        angleAInput.addEventListener('input', () => {
+            const angleA = parseFloat(angleAInput.value) || 0;
+            const angleB = 90 - angleA;
+            angleBInput.value = angleB.toFixed(2);
+            
+            // Update trig values
+            const angleARad = angleA * Math.PI / 180;
+            sinA.textContent = Math.sin(angleARad).toFixed(2);
+            cosA.textContent = Math.cos(angleARad).toFixed(2);
+            tanA.textContent = Math.tan(angleARad).toFixed(2);
+        });
+        
+        angleBInput.addEventListener('input', () => {
+            const angleB = parseFloat(angleBInput.value) || 0;
+            const angleA = 90 - angleB;
+            angleAInput.value = angleA.toFixed(2);
+            
+            // Update trig values
+            const angleARad = angleA * Math.PI / 180;
+            sinA.textContent = Math.sin(angleARad).toFixed(2);
+            cosA.textContent = Math.cos(angleARad).toFixed(2);
+            tanA.textContent = Math.tan(angleARad).toFixed(2);
+        });
+        
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey && e.key === 'Enter') {
+                calculateBtn.click();
+            }
+            if (e.key === 'Escape') {
+                clearBtn.click();
+            }
+        });
+    </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Geometry Assistant",
+  "description": "Online geometry assistant tool to calculate area, perimeter, volume of shapes and visualize them interactively.",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+  <!-- ================= HELP & INFORMATION SECTION ================= -->
+<section class="converter-section" style="margin-top:40px;border-radius:20px;">
+
+<h2 class="section-title">
+    <i class="fas fa-question-circle"></i> Help & Information
+</h2>
+
+<!-- ================= WHAT IS THIS TOOL ================= -->
+<div style="margin-bottom:30px;">
+    <h3 style="color:#4cc9f0;border-bottom:2px solid #415a77;padding-bottom:8px;">
+        <i class="fas fa-info-circle"></i> What Is This Tool?
+    </h3>
+    <div style="background:#1b263b;padding:20px;border-radius:10px;border:1px solid #415a77;">
+        <p style="color:#caf0f8;line-height:1.6;">
+           The Geometry Assistant – Shape Calculator & Visualizer helps users calculate geometric properties and visually understand different shapes. It allows you to compute area, perimeter, volume, and other measurements while providing clear visual representations. This tool is ideal for students, teachers, and anyone working with geometry who wants accurate calculations with better understanding.
+    </div>
+</div>
+
+<!-- ================= HOW IT WORKS ================= -->
+<div style="margin-bottom:30px;">
+    <h3 style="color:#4cc9f0;border-bottom:2px solid #415a77;padding-bottom:8px;">
+        <i class="fas fa-cogs"></i> How It Works
+    </h3>
+    <div style="background:#1b263b;padding:20px;border-radius:10px;border:1px solid #415a77;">
+        <ul style="color:#caf0f8;line-height:1.7;margin-left:20px;">
+            <li>Select the desired shape</li>
+            <li>Enter values of parametres</li>
+            <li>Click the calculate geometry button</li>
+            <li>Calculated value is displayed instantly</li>
+        </ul>
+    </div>
+</div>
+
+<!-- ================= WHY USE IT ================= -->
+<div style="margin-bottom:30px;">
+    <h3 style="color:#4cc9f0;border-bottom:2px solid #415a77;padding-bottom:8px;">
+        <i class="fas fa-star"></i> Why Use This Tool?
+    </h3>
+    <div style="background:rgba(76,201,240,.05);padding:25px;border-radius:10px;border-left:4px solid #4cc9f0;">
+        <ul style="color:#caf0f8;line-height:1.7;margin-left:20px;">
+            <li>100% free and easy to use</li>
+            <li>Fast and accurate currency conversion</li>
+            <li>Works on desktop and mobile devices</li>
+            <li>No signup or login required</li>
+            <li>Useful for teachers and students</li>
+        </ul>
+    </div>
+</div>
+
+<!-- ================= FAQ SECTION (ALL OPEN) ================= -->
+<div style="margin-bottom:30px;">
+    <h3 style="color:#4cc9f0;border-bottom:2px solid #415a77;padding-bottom:8px;">
+        <i class="fas fa-comments"></i> Frequently Asked Questions
+    </h3>
+
+    <div class="faq-container" style="background:#1b263b;border-radius:10px;overflow:hidden;">
+
+        <div class="faq-item active">
+            <button class="faq-question">
+               What can this Geometry Assistant calculate?
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+                <p>It can calculate properties such as area, perimeter, circumference, surface area, and volume for various 2D shapes.</p>
+            </div>
+        </div>
+
+        <div class="faq-item active">
+            <button class="faq-question">
+                Is this tool free to use?
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+                <p>Yes, the tool is completely free with no usage limits.</p>
+            </div>
+        </div>
+
+        <div class="faq-item active">
+            <button class="faq-question">
+                Does this tool include visualizations?
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+                <p>Yes, it provides visual representations of shapes to help users better understand geometric concepts.</p>
+            </div>
+        </div>
+
+        <div class="faq-item active">
+            <button class="faq-question">
+                Does it work on mobile devices?
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+                <p>Yes, this tool is fully responsive and mobile-friendly.</p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- ================= TRY OTHER TOOLS ================= -->
+<div style="margin-bottom:40px;">
+    <h3 style="color:#4cc9f0;border-bottom:2px solid #415a77;padding-bottom:8px;">
+        <i class="fas fa-tools"></i> Try Our Other Tools
+    </h3>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;">
+
+        <div class="tool-card">
+            <i class="fas fa-calculator"></i>
+            <h4>Word counter</h4>
+            <p>Calculate words in your essays,sentences,paragraphs etc.</p>
+            <a href="https://numeratools.blogspot.com/p/word-counter-root-primary-blue-1a5f7a.html" style="display:inline-block;margin-top:10px;background:#4361ee;color:#fff;padding:10px 20px;border-radius:25px;text-decoration:none;font-weight:600;">
+                Open Tool
+            </a>
+        </div>
+
+        <div class="tool-card">
+            <i class="fas fa-chart-line"></i>
+            <h4>Statistical analyzer</h4>
+            <p>Perform regression,hypothesis testing and ANOVA.</p>
+            <a href="https://numeratools.blogspot.com/p/statistical-analyzer_19.html" style="display:inline-block;margin-top:10px;background:#4361ee;color:#fff;padding:10px 20px;border-radius:25px;text-decoration:none;font-weight:600;">
+                Open Tool
+            </a>
+        </div>
+
+        <div class="tool-card">
+            <i class="fas fa-file-invoice-dollar"></i>
+            <h4>Password Generator</h4>
+            <p>Create strong passwords in seconds.</p>
+            <a href="https://numeratools.blogspot.com/p/password-generator-margin-0-padding-0.html" style="display:inline-block;margin-top:10px;background:#4361ee;color:#fff;padding:10px 20px;border-radius:25px;text-decoration:none;font-weight:600;">
+                Open Tool
+            </a>
+        </div>
+
+    </div>
+</div>
+
+</section>
+
+<!-- ================= CSS ================= -->
+<style>
+.faq-question{
+    width:100%;
+    background:none;
+    border:none;
+    padding:20px;
+    color:#caf0f8;
+    font-weight:600;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    cursor:pointer;
+}
+.faq-answer{
+    padding:10px 20px 20px;
+    color:#8d99ae;
+    line-height:1.6;
+}
+.tool-card{
+    background:#1b263b;
+    border:1px solid #415a77;
+    border-radius:10px;
+    padding:20px;
+    text-decoration:none;
+    color:#caf0f8;
+    transition:.3s;
+}
+.tool-card:hover{
+    transform:translateY(-5px);
+    border-color:#4cc9f0;
+}
+.tool-card i{
+    font-size:1.4rem;
+    color:#4cc9f0;
+    margin-bottom:10px;
+    display:block;
+}
+.tool-card a{
+    transition:.3s;
+}
+.tool-card a:hover{
+    background:#3a56d4;
+}
+</style>

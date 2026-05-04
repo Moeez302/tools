@@ -1,0 +1,755 @@
+
+<head>
+      
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XML Generator</title>
+    <style>
+       
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            padding: 20px;
+            background: rgba(5, 50, 80, 0.8);
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-left: 5px solid #00b7eb;
+        }
+        
+        h1 {
+            color: #4dc9ff;
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+        }
+        
+        .subtitle {
+            color: #a6e5ff;
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .form-container, .preview-container {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(10, 60, 100, 0.8);
+            border-radius: 10px;
+            padding: 20px;
+            border-top: 5px solid #00b7eb;
+        }
+        
+        .section-title {
+            color: #4dc9ff;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #0088cc;
+            font-size: 1.5rem;
+        }
+        
+        .input-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #a6e5ff;
+        }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 5px;
+            border: 2px solid #0077aa;
+            background: white;
+            color: #0a558c;
+            font-size: 1rem;
+        }
+        
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #00b7eb;
+            box-shadow: 0 0 5px rgba(0, 183, 235, 0.5);
+        }
+        
+        #keywords {
+            border-color: #00b7eb;
+            box-shadow: 0 0 3px rgba(0, 183, 235, 0.3);
+        }
+        
+        textarea {
+            height: 100px;
+            resize: vertical;
+        }
+        
+        .buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            flex: 1;
+            transition: all 0.2s;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        #generate-btn {
+            background: #0088cc;
+            color: white;
+        }
+        
+        #generate-btn:hover {
+            background: #0077bb;
+        }
+        
+        #reset-btn {
+            background: #0a558c;
+            color: white;
+            border: 2px solid #0077aa;
+        }
+        
+        #reset-btn:hover {
+            background: #094674;
+        }
+        
+        #copy-btn {
+            background: #006994;
+            color: white;
+            margin-top: 10px;
+            width: 100%;
+        }
+        
+        #copy-btn:hover {
+            background: #005a7a;
+        }
+        
+        #xml-output {
+            background: #0a2d4a;
+            color: #a6e5ff;
+            padding: 15px;
+            border-radius: 5px;
+            min-height: 300px;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+            border: 2px solid #0077aa;
+            overflow: auto;
+        }
+        
+        .instructions {
+            background: rgba(5, 50, 80, 0.8);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            border-left: 5px solid #00b7eb;
+        }
+        
+        .instructions h2 {
+            color: #4dc9ff;
+            margin-bottom: 15px;
+        }
+        
+        .instructions ol {
+            padding-left: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .instructions li {
+            margin-bottom: 8px;
+        }
+        
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #00b7eb;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 5px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            display: none;
+            z-index: 1000;
+        }
+        
+        .notification.show {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+        
+        .notification.error {
+            background: #ff5252;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                flex-direction: column;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>XML Generator</h1>
+            <p class="subtitle">Create XML documents with keywords and metadata. Fill in the form and generate your XML.</p>
+        </header>
+        
+        <div class="content">
+            <div class="form-container">
+                <h2 class="section-title">XML Configuration</h2>
+                <div class="input-group">
+                    <label for="keywords">Keywords (comma separated) *</label>
+                    <input type="text" id="keywords" autofocus placeholder="xml, data, web, api">
+                </div>
+                
+                <div class="input-group">
+                    <label for="title">Document Title</label>
+                    <input type="text" id="title" placeholder="My XML Document">
+                </div>
+                
+                <div class="input-group">
+                    <label for="author">Author Name</label>
+                    <input type="text" id="author" placeholder="John Doe">
+                </div>
+                
+                <div class="input-group">
+                    <label for="description">Description</label>
+                    <textarea id="description" placeholder="Description of the XML document"></textarea>
+                </div>
+                
+                <div class="input-group">
+                    <label for="version">XML Version</label>
+                    <select id="version">
+                        <option value="1.0">1.0</option>
+                        <option value="1.1">1.1</option>
+                    </select>
+                </div>
+                
+                <div class="input-group">
+                    <label for="encoding">Encoding</label>
+                    <select id="encoding">
+                        <option value="UTF-8">UTF-8</option>
+                        <option value="UTF-16">UTF-16</option>
+                        <option value="ISO-8859-1">ISO-8859-1</option>
+                    </select>
+                </div>
+                
+                <div class="input-group">
+                    <label for="root-element">Root Element Name</label>
+                    <input type="text" id="root-element" value="data">
+                </div>
+                
+                <div class="buttons">
+                    <button type="button" id="generate-btn">Generate XML</button>
+                    <button type="button" id="reset-btn">Reset Form</button>
+                </div>
+            </div>
+            
+            <div class="preview-container">
+                <h2 class="section-title">XML Preview</h2>
+                <div id="xml-output">
+                    Your generated XML will appear here.
+                </div>
+                <button type="button" id="copy-btn">Copy to Clipboard</button>
+            </div>
+        </div>
+        
+        <div class="instructions">
+            <h2>How to Use</h2>
+            <ol>
+                <li>Enter keywords in the first field (this field has autofocus)</li>
+                <li>Fill in other fields as needed (all except keywords are optional)</li>
+                <li>Click "Generate XML" to create your XML document</li>
+                <li>Preview the XML on the right side</li>
+                <li>Use "Copy to Clipboard" to save your XML</li>
+                <li>Use "Reset Form" to clear all fields</li>
+            </ol>
+            <p><strong>Color Scheme:</strong> Blue and Cyan theme as requested.</p>
+        </div>
+        
+        <div class="notification" id="notification">Notification</div>
+    </div>
+
+    <script>
+        // DOM elements
+        const generateBtn = document.getElementById('generate-btn');
+        const resetBtn = document.getElementById('reset-btn');
+        const copyBtn = document.getElementById('copy-btn');
+        const xmlOutput = document.getElementById('xml-output');
+        const notification = document.getElementById('notification');
+        const keywordsInput = document.getElementById('keywords');
+        
+        // Set autofocus on keywords input
+        keywordsInput.focus();
+        
+        // Generate XML function
+        function generateXML() {
+            // Get all form values
+            const keywords = keywordsInput.value.trim();
+            const title = document.getElementById('title').value.trim();
+            const author = document.getElementById('author').value.trim();
+            const description = document.getElementById('description').value.trim();
+            const version = document.getElementById('version').value;
+            const encoding = document.getElementById('encoding').value;
+            let rootElement = document.getElementById('root-element').value.trim();
+            
+            // Set default root element if empty
+            if (!rootElement) {
+                rootElement = 'data';
+                document.getElementById('root-element').value = 'data';
+            }
+            
+            // Validate keywords
+            if (!keywords) {
+                showNotification('Please enter at least one keyword', 'error');
+                keywordsInput.focus();
+                return;
+            }
+            
+            // Split keywords into array
+            const keywordArray = keywords.split(',').map(k => k.trim()).filter(k => k);
+            
+            // Start building XML
+            let xml = `<?xml version="${version}" encoding="${encoding}"?>\n`;
+            xml += `<!-- Generated by XML Generator -->\n\n`;
+            xml += `<${rootElement}>\n\n`;
+            
+            // Add metadata if provided
+            if (title) {
+                xml += `    <title>${escapeXML(title)}</title>\n`;
+            }
+            
+            if (author) {
+                xml += `    <author>${escapeXML(author)}</author>\n`;
+            }
+            
+            if (description) {
+                xml += `    <description>${escapeXML(description)}</description>\n`;
+            }
+            
+            // Add keywords section
+            xml += `\n    <keywords>\n`;
+            keywordArray.forEach(keyword => {
+                xml += `        <keyword>${escapeXML(keyword)}</keyword>\n`;
+            });
+            xml += `    </keywords>\n`;
+            
+            // Add generation info
+            xml += `\n    <generation-info>\n`;
+            xml += `        <date>${new Date().toLocaleDateString()}</date>\n`;
+            xml += `        <time>${new Date().toLocaleTimeString()}</time>\n`;
+            xml += `        <tool>XML Generator</tool>\n`;
+            xml += `    </generation-info>\n\n`;
+            
+            xml += `</${rootElement}>`;
+            
+            // Display XML in preview
+            xmlOutput.textContent = xml;
+            
+            // Show success message
+            showNotification('XML generated successfully!');
+        }
+        
+        // Reset form function
+        function resetForm() {
+            // Clear all form inputs
+            keywordsInput.value = '';
+            document.getElementById('title').value = '';
+            document.getElementById('author').value = '';
+            document.getElementById('description').value = '';
+            document.getElementById('version').value = '1.0';
+            document.getElementById('encoding').value = 'UTF-8';
+            document.getElementById('root-element').value = 'data';
+            
+            // Reset preview
+            xmlOutput.textContent = 'Your generated XML will appear here.';
+            
+            // Focus back on keywords
+            keywordsInput.focus();
+            
+            // Show notification
+            showNotification('Form has been reset');
+        }
+        
+        // Copy to clipboard function
+        function copyToClipboard() {
+            const xmlText = xmlOutput.textContent;
+            
+            // Check if there's XML to copy
+            if (!xmlText || xmlText === 'Your generated XML will appear here.') {
+                showNotification('Please generate XML first', 'error');
+                return;
+            }
+            
+            // Copy to clipboard
+            if (navigator.clipboard && window.isSecureContext) {
+                // Use modern clipboard API
+                navigator.clipboard.writeText(xmlText)
+                    .then(() => {
+                        showNotification('XML copied to clipboard!');
+                    })
+                    .catch(err => {
+                        console.error('Clipboard error:', err);
+                        fallbackCopy(xmlText);
+                    });
+            } else {
+                // Fallback for older browsers
+                fallbackCopy(xmlText);
+            }
+        }
+        
+        // Fallback copy function for older browsers
+        function fallbackCopy(text) {
+            const textArea = document.createElement('textarea');
+            textArea.value = text;
+            textArea.style.position = 'fixed';
+            textArea.style.left = '-999999px';
+            textArea.style.top = '-999999px';
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            
+            try {
+                const successful = document.execCommand('copy');
+                if (successful) {
+                    showNotification('XML copied to clipboard!');
+                } else {
+                    showNotification('Failed to copy. Please try again.', 'error');
+                }
+            } catch (err) {
+                console.error('Fallback copy error:', err);
+                showNotification('Copy failed. Please select and copy manually.', 'error');
+            }
+            
+            document.body.removeChild(textArea);
+        }
+        
+        // Escape XML special characters
+        function escapeXML(text) {
+            if (!text) return '';
+            return text.replace(/[<>&'"]/g, function(match) {
+                switch(match) {
+                    case '<': return '&lt;';
+                    case '>': return '&gt;';
+                    case '&': return '&amp;';
+                    case '\'': return '&apos;';
+                    case '"': return '&quot;';
+                    default: return match;
+                }
+            });
+        }
+        
+        // Show notification function
+        function showNotification(message, type = 'success') {
+            notification.textContent = message;
+            
+            // Set background color based on type
+            if (type === 'error') {
+                notification.classList.add('error');
+            } else {
+                notification.classList.remove('error');
+            }
+            
+            // Show notification
+            notification.classList.add('show');
+            
+            // Hide after 3 seconds
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+        
+        // Add event listeners
+        generateBtn.addEventListener('click', generateXML);
+        resetBtn.addEventListener('click', resetForm);
+        copyBtn.addEventListener('click', copyToClipboard);
+        
+        // Pre-fill with sample data for testing
+        window.addEventListener('load', function() {
+            keywordsInput.value = 'xml, generator, web, data';
+            document.getElementById('title').value = 'Sample XML Document';
+            document.getElementById('author').value = 'XML Tool';
+            document.getElementById('description').value = 'This is a sample XML document generated for testing purposes.';
+            
+            // Auto-generate XML on page load
+            setTimeout(generateXML, 100);
+        });
+        
+        // Allow Enter key to generate XML when in keywords field
+        keywordsInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                generateXML();
+            }
+        });
+    </script>
+<!-- ================= HELP & INFORMATION SECTION ================= -->
+<section class="converter-section" style="margin-top:40px;border-radius:20px;">
+
+<h2 class="section-title">
+    <i class="fas fa-question-circle"></i> Help & Information
+</h2>
+
+<!-- ================= WHAT IS THIS TOOL ================= -->
+<div style="margin-bottom:30px;">
+    <h3 style="color:#4cc9f0;border-bottom:2px solid #415a77;padding-bottom:8px;">
+        <i class="fas fa-info-circle"></i> What Is This Tool?
+    </h3>
+    <div style="background:#1b263b;padding:20px;border-radius:10px;border:1px solid #415a77;">
+        <p style="color:#caf0f8;line-height:1.6;">
+           The XML Generator is a simple online tool that helps you create structured XML files quickly and easily. Whether you need XML for websites, feeds, or data exchange, this tool allows you to generate well-formatted XML without manual coding. It’s perfect for developers, content managers, and anyone working with structured data.
+        </p>
+    </div>
+</div>
+
+
+
+<!-- ================= WHY USE IT ================= -->
+<div style="margin-bottom:30px;">
+    <h3 style="color:#4cc9f0;border-bottom:2px solid #415a77;padding-bottom:8px;">
+        <i class="fas fa-star"></i> Why Use This Tool?
+    </h3>
+    <div style="background:rgba(76,201,240,.05);padding:25px;border-radius:10px;border-left:4px solid #4cc9f0;">
+        <ul style="color:#caf0f8;line-height:1.7;margin-left:20px;">
+            <li>100% free and easy to use</li>
+            <li>Fast and accurate currency conversion</li>
+            <li>Works on desktop and mobile devices</li>
+            <li>No signup or login required</li>
+            <li>Useful for developers, content managers, and anyone working with structured data</li>
+        </ul>
+    </div>
+</div>
+
+<!-- ================= FAQ SECTION (ALL OPEN) ================= -->
+<div style="margin-bottom:30px;">
+    <h3 style="color:#4cc9f0;border-bottom:2px solid #415a77;padding-bottom:8px;">
+        <i class="fas fa-comments"></i> Frequently Asked Questions
+    </h3>
+
+    <div class="faq-container" style="background:#1b263b;border-radius:10px;overflow:hidden;">
+
+        <div class="faq-item active">
+            <button class="faq-question">
+                What does the XML Generator do?
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+                <p>It creates properly formatted XML files based on your input, saving time and avoiding manual errors.</p>
+            </div>
+        </div>
+
+        <div class="faq-item active">
+            <button class="faq-question">
+                Is this tool free to use?
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+                <p>Yes, the tool is completely free with no usage limits.</p>
+            </div>
+        </div>
+
+        <div class="faq-item active">
+            <button class="faq-question">
+               Who can use the XML Generator?
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+                <p>Web developers, content managers, data analysts, and anyone who needs XML for websites or applications.</p>
+            </div>
+        </div>
+
+        <div class="faq-item active">
+            <button class="faq-question">
+                Does it work on mobile devices?
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+                <p>Yes, this tool is fully responsive and mobile-friendly.</p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- ================= TRY OTHER TOOLS ================= -->
+<div style="margin-bottom:40px;">
+    <h3 style="color:#4cc9f0;border-bottom:2px solid #415a77;padding-bottom:8px;">
+        <i class="fas fa-tools"></i> Try Our Other Tools
+    </h3>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;">
+
+        <div class="tool-card">
+            <i class="fas fa-calculator"></i>
+            <h4>Financial Calculator</h4>
+            <p>Perform advanced financial and loan calculations.</p>
+            <a href="https://numeratools.blogspot.com/p/password-generator-margin-0-padding-0.html" style="display:inline-block;margin-top:10px;background:#4361ee;color:#fff;padding:10px 20px;border-radius:25px;text-decoration:none;font-weight:600;">
+                Open Tool
+            </a>
+        </div>
+
+        <div class="tool-card">
+            <i class="fas fa-chart-line"></i>
+            <h4>Investment Planner</h4>
+            <p>Plan investments and estimate long-term returns.</p>
+            <a href="#" style="display:inline-block;margin-top:10px;background:#4361ee;color:#fff;padding:10px 20px;border-radius:25px;text-decoration:none;font-weight:600;">
+                Open Tool
+            </a>
+        </div>
+
+        <div class="tool-card">
+            <i class="fas fa-file-invoice-dollar"></i>
+            <h4>Invoice Generator</h4>
+            <p>Create professional invoices in multiple currencies.</p>
+            <a href="#" style="display:inline-block;margin-top:10px;background:#4361ee;color:#fff;padding:10px 20px;border-radius:25px;text-decoration:none;font-weight:600;">
+                Open Tool
+            </a>
+        </div>
+
+    </div>
+</div>
+
+</section>
+
+<!-- ================= CSS ================= -->
+<style>
+.faq-question{
+    width:100%;
+    background:none;
+    border:none;
+    padding:20px;
+    color:#caf0f8;
+    font-weight:600;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    cursor:pointer;
+}
+.faq-answer{
+    padding:10px 20px 20px;
+    color:#8d99ae;
+    line-height:1.6;
+}
+.tool-card{
+    background:#1b263b;
+    border:1px solid #415a77;
+    border-radius:10px;
+    padding:20px;
+    text-decoration:none;
+    color:#caf0f8;
+    transition:.3s;
+}
+.tool-card:hover{
+    transform:translateY(-5px);
+    border-color:#4cc9f0;
+}
+.tool-card i{
+    font-size:1.4rem;
+    color:#4cc9f0;
+    margin-bottom:10px;
+    display:block;
+}
+.tool-card a{
+    transition:.3s;
+}
+.tool-card a:hover{
+    background:#3a56d4;
+}
+</style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "XML Generator Tool",
+  "url": "https://numeratools.blogspot.com/p/xml-generator_29.html",
+  "applicationCategory": "DeveloperTool",
+  "description": "An easy-to-use online XML Generator that helps create XML files for websites, sitemaps, and other purposes.",
+  "creator": {
+    "@type": "Organization",
+    "name": "Numeratools",
+    "url": "https://www.numeratools.blogspot.com"
+  },
+  "operatingSystem": "Web",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+ <!-- ================= TRY OTHER TOOLS ================= -->
+  <div style="margin-bottom:40px;">
+      <h3 style="color:#4cc9f0;border-bottom:2px solid #415a77;padding-bottom:8px;">
+          <i class="fas fa-tools"></i> Try Our Other Tools
+      </h3>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;">
+
+          <div class="tool-card" style="background:#1b263b;padding:20px;border-radius:10px;border:1px solid #415a77;">
+              <i class="fas fa-calculator" style="font-size:28px;color:#4cc9f0;"></i>
+              <h4 style="color:#caf0f8;margin-top:10px;">Unit converter</h4>
+              <p style="color:#caf0f8;">Calculate values in any units easily.</p>
+              <a href="https://numeratools.blogspot.com/p/universal-unit-converter.html" style="display:inline-block;margin-top:10px;background:#4361ee;color:#fff;padding:10px 20px;border-radius:25px;text-decoration:none;font-weight:600;">
+                  Open Tool
+              </a>
+          </div>
+
+          <div class="tool-card" style="background:#1b263b;padding:20px;border-radius:10px;border:1px solid #415a77;">
+              <i class="fas fa-chart-line" style="font-size:28px;color:#4cc9f0;"></i>
+              <h4 style="color:#caf0f8;margin-top:10px;">Word counter</h4>
+              <p style="color:#caf0f8;">Count words in your essay,sentence paragraph etc.</p>
+              <a href="https://numeratools.blogspot.com/p/word-counter-root-primary-blue-1a5f7a.html" style="display:inline-block;margin-top:10px;background:#4361ee;color:#fff;padding:10px 20px;border-radius:25px;text-decoration:none;font-weight:600;">
+                  Open Tool
+              </a>
+          </div>
+
+          <div class="tool-card" style="background:#1b263b;padding:20px;border-radius:10px;border:1px solid #415a77;">
+              <i class="fas fa-file-invoice-dollar" style="font-size:28px;color:#4cc9f0;"></i>
+              <h4 style="color:#caf0f8;margin-top:10px;">Password Generator</h4>
+              <p style="color:#caf0f8;">Create strong passwords in seconds.</p>
+              <a href="https://numeratools.blogspot.com/p/password-generator-margin-0-padding-0.html" style="display:inline-block;margin-top:10px;background:#4361ee;color:#fff;padding:10px 20px;border-radius:25px;text-decoration:none;font-weight:600;">
+                  Open Tool
+              </a>
+          </div>
+
+      </div>
+  </div>
+
+</section>
